@@ -219,10 +219,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
   private perspectiveResizeObserver?: ResizeObserver
   private perspectiveLoad = 0
 
-  // set once a selection is drawn: the image stays frozen until the selection is reset
-  @state()
-  private isSelectionLocked = false
-
   get isMobileOrTablet() {
     return mobileAndTabletCheck()
   }
@@ -289,10 +285,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
   }
 
   override updated(changed: PropertyValues<this>) {
-    // e.g. the parent cancels the crop: don't stay frozen
-    if (changed.has("cropMode") || changed.has("src")) {
-      this.isSelectionLocked = false
-    }
     if (changed.has("cropMode")) {
       this.observePerspectiveSize()
     }
@@ -439,7 +431,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
       <button
         class="link-button"
         @click=${this.fitImageToContainer}
-        ?disabled=${this.isSelectionLocked}
         title=${msg("Center image")}
         aria-label=${msg("Center image")}
       >
@@ -457,7 +448,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
       <button
         class="link-button"
         @click=${() => this.rotateImage(-90)}
-        ?disabled=${this.isSelectionLocked}
         title=${msg("Rotate image to the left")}
         aria-label=${msg("Rotate image to the left")}
       >
@@ -466,7 +456,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
       <button
         class="link-button"
         @click=${() => this.rotateImage(90)}
-        ?disabled=${this.isSelectionLocked}
         title=${msg("Rotate image to the right")}
         aria-label=${msg("Rotate image to the right")}
       >
@@ -663,7 +652,6 @@ export class ZoomableImage extends MessageDisplayMixinElement {
    * Resets the selection.
    */
   resetSelection() {
-    this.isSelectionLocked = false
     this.resetMessage()
     if (this.cropMode === CropMode.POLYGON) {
       this.resetPerspectiveCorners()
@@ -1170,12 +1158,7 @@ export class ZoomableImage extends MessageDisplayMixinElement {
             style=${styleMap(this.size)}
             scale-step=${this.scaleStep}
             aria-label=${msg("Image canvas")}
-            ?disabled=${this.isCanvasDisabled || this.isSelectionLocked}
-            @actionend=${() => {
-              // without the built-in buttons there is no reset button to unlock
-              this.isSelectionLocked =
-                this.cropMode === CropMode.CROP && !this.hideCropActions && this.hasSelection()
-            }}
+            ?disabled=${this.isCanvasDisabled}
           >
             <cropper-image
               src=${this.src}
