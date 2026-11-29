@@ -289,6 +289,10 @@ export class ZoomableImage extends MessageDisplayMixinElement {
   }
 
   override updated(changed: PropertyValues<this>) {
+    // e.g. the parent cancels the crop: don't stay frozen
+    if (changed.has("cropMode") || changed.has("src")) {
+      this.isSelectionLocked = false
+    }
     if (changed.has("cropMode")) {
       this.observePerspectiveSize()
     }
