@@ -18,7 +18,7 @@ import {
 import { getRobotoffImageUrl } from "../../signals/robotoff"
 import { localized, msg } from "@lit/localize"
 import { FLEX } from "../../styles/utils"
-import type { CropResult } from "../../types"
+import type { CropperImageBoundingBox, CropResult } from "../../types"
 import * as ZoomableImage from "../shared/zoomable-image"
 import {
   cropImageBoundingBoxToRobotoffBoundingBox,
@@ -117,7 +117,13 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * @returns {boolean} True if loading, false otherwise
    */
   get isLoading() {
-    return Boolean(this.loading) || this.cropMode === ZoomableImage.CropMode.CROP
+    return Boolean(this.loading) || this.cropMode === ZoomableImage.CropMode.POLYGON
+  }
+
+  // Last computed bounding box, with the values it was computed from
+  private boundingBoxCache?: {
+    key: string
+    value: CropperImageBoundingBox
   }
 
   /**
@@ -126,16 +132,23 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    */
   get boundingBox() {
     const robotoffBoundingBox = this.data?.bounding_box
-    const boundingBox =
-      robotoffBoundingBox && this.image
-        ? robotoffBoundingBoxToCropImageBoundingBox(
-            robotoffBoundingBox,
-            this.image.naturalWidth,
-            this.image.naturalHeight
-          )
-        : { x: 0, y: 0, width: 0, height: 0 }
+    const width = this.image?.naturalWidth ?? 0
+    const height = this.image?.naturalHeight ?? 0
+    const key = JSON.stringify([robotoffBoundingBox, width, height])
 
-    return boundingBox
+    // Keep the same object while nothing changes: zoomable-image resets the polygon
+    // corners whenever it receives a new bounding box
+    if (this.boundingBoxCache?.key !== key) {
+      this.boundingBoxCache = {
+        key,
+        value:
+          robotoffBoundingBox && this.image
+            ? robotoffBoundingBoxToCropImageBoundingBox(robotoffBoundingBox, width, height)
+            : { x: 0, y: 0, width: 0, height: 0 },
+      }
+    }
+
+    return this.boundingBoxCache.value
   }
 
   /**
@@ -276,7 +289,7 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * @returns {TemplateResult} The template for the crop buttons
    */
   renderCropButtons() {
-    if (this.cropMode === ZoomableImage.CropMode.CROP) {
+    if (this.cropMode === ZoomableImage.CropMode.POLYGON) {
       const isLoading = Boolean(this.loading)
       return html`
             <loading-button
@@ -388,9 +401,9 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    */
   toggleCropMode() {
     this.cropMode =
-      this.cropMode === ZoomableImage.CropMode.CROP
+      this.cropMode === ZoomableImage.CropMode.POLYGON
         ? ZoomableImage.CropMode.CROP_READ
-        : ZoomableImage.CropMode.CROP
+        : ZoomableImage.CropMode.POLYGON
   }
 
   /**
@@ -401,7 +414,8 @@ export class RobotoffIngredientDetectionForm extends LitElement {
     this.data = { ...this.data, ...data }
   }
   /**
-   * Handles the crop save event
+   * Handles the crop save event.
+   * Robotoff only stores rectangles, so a polygon crop is saved as its enclosing box.
    * @param {CustomEvent<CropResult>} event - The crop save event
    */
   onCropSave(event: CustomEvent<CropResult>) {
