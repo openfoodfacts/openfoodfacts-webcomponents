@@ -133,6 +133,8 @@ export class ImageCrop extends LitElement {
     if (!newBoundingBox) {
       return
     }
+    // keep the height when the preview is removed, so the page doesn't jump
+    this.style.minHeight = `${this.offsetHeight}px`
     let result: ImageCropResult
     try {
       result = await this.buildResult(newBoundingBox, rotation, corners)
