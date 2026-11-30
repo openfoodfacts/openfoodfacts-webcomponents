@@ -1106,9 +1106,11 @@
       </trans-unit>
 <trans-unit id="s7678aabf7b3cf1df">
   <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+  <target state="translated">À nos lecteurs (<x id="0" equiv-text="${country}"/>) : rejoignez les <x id="1" equiv-text="${count}"/> personnes qui permettent à Open Food Facts de rester gratuit.</target>
 </trans-unit>
 <trans-unit id="s94890927bf9b19c9">
   <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
+  <target state="translated">À nos lecteurs (<x id="0" equiv-text="${country}"/>) : rejoignez les personnes qui permettent à Open Food Facts de rester gratuit.</target>
 </trans-unit>
     </body>
   </file>
