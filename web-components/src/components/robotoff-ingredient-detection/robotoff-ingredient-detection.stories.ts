@@ -1,26 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
+import { html } from "lit"
 import "./robotoff-ingredient-detection"
-import { Polygon as ImageCropPolygon } from "../image-crop/image-crop.stories"
 
-const meta: Meta = {
+type CropStoryArgs = { polygonCrop: boolean }
+
+const meta: Meta<CropStoryArgs> = {
   title: "Components/Robotoff/Ingredient Detection",
   component: "robotoff-ingredient-detection",
   parameters: {
     layout: "centered",
   },
+  args: { polygonCrop: false },
+  render: ({ polygonCrop }) => html`
+    <robotoff-ingredient-detection .polygonCrop=${polygonCrop}></robotoff-ingredient-detection>
+  `,
 }
 export default meta
 
-type Story = StoryObj
+type Story = StoryObj<CropStoryArgs>
 
-export const Basic: Story = {
-  args: {},
-}
+export const Basic: Story = {}
 
-/** Polygon image cropper: move the four corners around an angled ingredient label. */
+/** Use “I'll propose a better crop” to edit the four corners in the Robotoff flow. */
 export const Polygon: Story = {
-  ...ImageCropPolygon,
-  args: { ...ImageCropPolygon.args, "show-buttons": true },
-  // The cropper is full width, so it needs a layout that does not shrink it
-  parameters: { layout: "padded" },
+  args: { polygonCrop: true },
 }

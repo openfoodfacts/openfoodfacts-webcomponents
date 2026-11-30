@@ -78,6 +78,10 @@ export class RobotoffIngredientDetectionForm extends LitElement {
   @property({ type: Object, reflect: true })
   insight?: IngredientDetectionInsight
 
+  /** Enable four-corner selection when proposing a better crop. */
+  @property({ type: Boolean, attribute: "polygon-crop" })
+  polygonCrop = false
+
   /**
    * Current crop mode
    * @type {ZoomableImage.CropMode}
@@ -117,7 +121,14 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * @returns {boolean} True if loading, false otherwise
    */
   get isLoading() {
-    return Boolean(this.loading) || this.cropMode === ZoomableImage.CropMode.POLYGON
+    return Boolean(this.loading) || this.isEditingCrop
+  }
+
+  private get isEditingCrop() {
+    return (
+      this.cropMode === ZoomableImage.CropMode.CROP ||
+      this.cropMode === ZoomableImage.CropMode.POLYGON
+    )
   }
 
   // Last computed bounding box, with the values it was computed from
@@ -289,17 +300,16 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * @returns {TemplateResult} The template for the crop buttons
    */
   renderCropButtons() {
-    if (this.cropMode === ZoomableImage.CropMode.POLYGON) {
+    if (this.isEditingCrop) {
       const isLoading = Boolean(this.loading)
       return html`
-            <loading-button
-              css-classes="button cappucino-button"
-              .disabled=${isLoading}
-              @click="${this.toggleCropMode}"
-              label="${msg("Cancel crop")}"
-            ></loading-button>
-          </div>
-        `
+        <loading-button
+          css-classes="button cappucino-button"
+          .disabled=${isLoading}
+          @click=${this.toggleCropMode}
+          label=${msg("Cancel crop")}
+        ></loading-button>
+      `
     }
     return html`
       <loading-button
@@ -400,10 +410,8 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * Toggles the crop mode between read and edit modes
    */
   toggleCropMode() {
-    this.cropMode =
-      this.cropMode === ZoomableImage.CropMode.POLYGON
-        ? ZoomableImage.CropMode.CROP_READ
-        : ZoomableImage.CropMode.POLYGON
+    const { CROP, CROP_READ, POLYGON } = ZoomableImage.CropMode
+    this.cropMode = this.isEditingCrop ? CROP_READ : this.polygonCrop ? POLYGON : CROP
   }
 
   /**
