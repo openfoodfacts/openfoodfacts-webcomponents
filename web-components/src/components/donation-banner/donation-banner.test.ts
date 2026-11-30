@@ -1018,12 +1018,26 @@ describe("donation-banner variants", () => {
       expect(text(element)).toContain("Cancel any time.")
     })
 
-    it("shows neutral copy for any other country or none", async () => {
-      const none = await mountVariant("campaign", { amounts: "5,10" })
-      expect(text(none)).not.toContain("To our readers in France")
+    it("names any other country in the headline, without the French tax line", async () => {
+      const element = await mountVariant("campaign", { amounts: "5,10", country: "de" })
+      expect(text(element)).toContain("To our readers in Germany")
+      expect(text(element)).not.toContain("Tax deductible")
+    })
 
-      const german = await mountVariant("campaign", { amounts: "5,10", country: "de" })
-      expect(text(german)).not.toContain("To our readers in France")
+    it("writes the country name in the banner's language", async () => {
+      languageCode.set("fr")
+      const element = await mountVariant("campaign", { country: "mx" })
+      expect(text(element)).toContain("Mexique")
+    })
+
+    it("shows neutral copy for no country or an unknown code", async () => {
+      const none = await mountVariant("campaign", { amounts: "5,10" })
+      expect(text(none)).not.toContain("To our readers in")
+
+      for (const country of ["world", "zz", "xx", "f"]) {
+        const element = await mountVariant("campaign", { amounts: "5,10", country })
+        expect(text(element)).not.toContain("To our readers in")
+      }
     })
 
     it("never reads the countryCode signal", async () => {
