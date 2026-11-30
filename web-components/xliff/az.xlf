@@ -998,9 +998,9 @@
         <source>We still need €120,000 to finish 2026!</source>
         <target state="final">2026-cı ili başa vurmaq üçün hələ də 120.000 avroya ehtiyacımız var!</target>
       </trans-unit>
-      <trans-unit id="s4b2638408d2e3aa8" approved="yes">
+      <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
-        <target state="final">Açıq Qida Faktları himayədarı olun</target>
+        <target state="translated">Open Food Facts himayədarı olun</target>
       </trans-unit>
       <trans-unit id="s12b36eaac15a1c74" approved="yes">
         <source>If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!</source>
