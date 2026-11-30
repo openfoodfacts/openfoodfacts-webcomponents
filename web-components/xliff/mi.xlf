@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="translated">Ka utua āu koha i ngā mahi o ia rā o tō mātou rōpū kore-huamoni:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="translated">kia noho motuhake i te ahumahi kai,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="translated">kia whakauru i te hapori o ngā kirirarau ngākau nui,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="translated">kia tautoko i te kōkiri o te rangahau hauora tūmatanui.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="translated">E TAUTOKO ANA AHAU</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="translated">Kati</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="needs-translation">Other</target>
+        <target state="translated">Ētahi atu</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -1016,103 +1016,103 @@
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="translated">Tautoko</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">Tino rongonui</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/marama</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">kotahi noa</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">Kua koha kē ahau</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">He rōpū kore-huamoni a Open Food Facts. Kāore he pānui hokohoko, kāore he pūtea ahumahi, e 4.6 miriona ngā hua e puritia tuwheratia ana e ngā kaitūao. E hiahia ana mātou ki te <x id="0" equiv-text="${goal}"/> hei whakahaere i ngā tūmau me tētahi kaihangarau i te tau <x id="1" equiv-text="${this.currentYear}"/>. Mēnā i rapu koe i tētahi mea i tēnei rā, mā te €3 i te marama e koreutu ai mō te tau kotahi.</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">He rōpū kore-huamoni a Open Food Facts. Kāore he pānui hokohoko, kāore he pūtea ahumahi, e 4.6 miriona ngā hua e puritia tuwheratia ana e ngā kaitūao. Mēnā i rapu koe i tētahi mea i tēnei rā, mā te €3 i te marama e koreutu ai mō te tau kotahi.</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">Ka taea te tango i te tāke ki Wīwī: ko te utu mō <x id="0" equiv-text="${amount}"/> ki a koe he <x id="1" equiv-text="${net}"/>. Whakakore i ngā wā katoa.</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">Whakakore i ngā wā katoa.</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">Rīhiti mā te īmēra.</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">Hoatu <x id="0" equiv-text="${amount}"/> i te marama</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">Mā te €3 i te marama e pērā tonu ai.</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">Whakakore i ngā wā katoa</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">Kaua ināianei</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated">Hoatu <x id="0" equiv-text="${amount}"/>/marama</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated">kua kohia o te <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated"><x id="0" equiv-text="${fmtCount}"/> ngā kaitautoko</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated">tae noa ki <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Ki ā mātou kaipānui i Wīwī: hono atu ki ngā tāngata <x id="0" equiv-text="${count}"/> e pupuri koreutu ana i a Open Food Facts.</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="translated">Ki ā mātou kaipānui i Wīwī: hono atu ki ngā tāngata e pupuri koreutu ana i a Open Food Facts.</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Hono atu ki ngā tāngata <x id="0" equiv-text="${count}"/> e pupuri koreutu ana i a Open Food Facts.</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">Hono atu ki ngā tāngata e pupuri koreutu ana i a Open Food Facts.</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">Hono atu ki ngā tāngata <x id="0" equiv-text="${count}"/> e pupuri koreutu ana i tēnei.</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">Hono atu ki ngā tāngata e pupuri koreutu ana i tēnei.</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">Mā te <x id="0" equiv-text="${amount}"/> i te marama e pērā tonu ai.</target>
       </trans-unit>
     </body>
   </file>

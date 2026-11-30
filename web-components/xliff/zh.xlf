@@ -68,27 +68,27 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="translated">您的捐款将用于资助我们非营利协会的日常运营：</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="translated">保持独立于食品行业，</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="translated">凝聚热心公民社区，</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="translated">支持公共卫生研究的发展。</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="translated">我支持</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
-        <target state="needs-translation">group photo donation <x id="0" equiv-text="${this.currentYear}"/></target>
+        <target state="translated">捐款团队合照 <x id="0" equiv-text="${this.currentYear}"/></target>
       </trans-unit>
       <trans-unit id="s000d98595e959c1e">
         <source>Get It On Google Play</source>
@@ -984,15 +984,15 @@
       </trans-unit>
       <trans-unit id="sb18dd702b5f51223">
         <source><x id="0" equiv-text="${missing}"/> short</source>
-        <target state="needs-translation"><x id="0" equiv-text="${missing}"/> short</target>
+        <target state="translated">还差 <x id="0" equiv-text="${missing}"/></target>
       </trans-unit>
       <trans-unit id="s4e037fb4937e78d2">
         <source>of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated">目标 <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
       <trans-unit id="sfb6c2292955d4453">
         <source>Fundraiser progress</source>
-        <target state="needs-translation">Fundraiser progress</target>
+        <target state="translated">筹款进度</target>
       </trans-unit>
       <trans-unit id="s8966e013dce8891f">
         <source>We still need €120,000 to finish 2026!</source>
@@ -1008,11 +1008,11 @@
       </trans-unit>
       <trans-unit id="s9488434f64291951">
         <source>keeping our database open and available to all,</source>
-        <target state="needs-translation">keeping our database open and available to all,</target>
+        <target state="translated">保持我们的数据库开放并面向所有人免费提供，</target>
       </trans-unit>
       <trans-unit id="s1639c60919d39401">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="needs-translation">technical infrastructure (website/mobile app) and a small permanent team</target>
+        <target state="translated">技术基础设施（网站/移动应用）和一支小型专职团队</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
@@ -1020,99 +1020,99 @@
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">最受欢迎</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/月</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">单次</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">我已捐款</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts 是一家非营利组织。无广告、不接受行业资金，460 万件产品数据由志愿者共同维护并保持开放。<x id="1" equiv-text="${this.currentYear}"/> 年我们需要 <x id="0" equiv-text="${goal}"/> 来维持服务器运行并聘请一名工程师。如果您今天查询了产品信息，每月 €3 即可让平台免费运行一年。</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts 是一家非营利组织。无广告、不接受行业资金，460 万件产品数据由志愿者共同维护并保持开放。如果您今天查询了产品信息，每月 €3 即可让平台免费运行一年。</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">在法国可享税收抵扣：<x id="0" equiv-text="${amount}"/> 实际仅需 <x id="1" equiv-text="${net}"/>。可随时取消。</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">可随时取消。</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">通过电子邮件发送收据。</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">每月捐赠 <x id="0" equiv-text="${amount}"/></target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">每月 €3 即可让它继续免费。</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">可随时取消</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">暂不</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated">捐赠 <x id="0" equiv-text="${amount}"/>/月</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated">已筹集（目标 <x id="0" equiv-text="${goal}"/>）</target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated"><x id="0" equiv-text="${fmtCount}"/> 位支持者</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated">截止至 <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">致法国的读者：加入 <x id="0" equiv-text="${count}"/> 位共同维护 Open Food Facts 免费开放的人士。</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="translated">致法国的读者：加入共同维护 Open Food Facts 免费开放的行列。</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">加入 <x id="0" equiv-text="${count}"/> 位共同维护 Open Food Facts 免费开放的人士。</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">加入共同维护 Open Food Facts 免费开放的行列。</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">加入 <x id="0" equiv-text="${count}"/> 位共同维护本平台免费开放的人士。</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">加入共同维护本平台免费开放的行列。</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">每月 <x id="0" equiv-text="${amount}"/> 即可让它继续免费。</target>
       </trans-unit>
     </body>
   </file>

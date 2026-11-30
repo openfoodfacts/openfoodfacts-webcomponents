@@ -88,7 +88,7 @@
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
-        <target state="needs-translation">group photo donation <x id="0" equiv-text="${this.currentYear}"/></target>
+        <target state="translated">ཚོགས་པའི་འདྲ་པར་ཞལ་འདེབས། <x id="0" equiv-text="${this.currentYear}"/></target>
       </trans-unit>
       <trans-unit id="s000d98595e959c1e">
         <source>Get It On Google Play</source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="translated">སྒོ་རྒྱག</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -984,15 +984,15 @@
       </trans-unit>
       <trans-unit id="sb18dd702b5f51223">
         <source><x id="0" equiv-text="${missing}"/> short</source>
-        <target state="needs-translation"><x id="0" equiv-text="${missing}"/> short</target>
+        <target state="translated"><x id="0" equiv-text="${missing}"/> ཉུང་བ།</target>
       </trans-unit>
       <trans-unit id="s4e037fb4937e78d2">
         <source>of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated"><x id="0" equiv-text="${goal}"/> ནས།</target>
       </trans-unit>
       <trans-unit id="sfb6c2292955d4453">
         <source>Fundraiser progress</source>
-        <target state="needs-translation">Fundraiser progress</target>
+        <target state="translated">མ་དངུལ་བསྡུ་རུབ་ཀྱི་འཕེལ་རིམ།</target>
       </trans-unit>
       <trans-unit id="s8966e013dce8891f">
         <source>We still need €120,000 to finish 2026!</source>
@@ -1008,111 +1008,111 @@
       </trans-unit>
       <trans-unit id="s9488434f64291951">
         <source>keeping our database open and available to all,</source>
-        <target state="needs-translation">keeping our database open and available to all,</target>
+        <target state="translated">ང་ཚོའི་གཞི་གྲངས་མཛོད་ཚང་མར་སྒོ་ཕྱེ་སྟེ་བེད་སྤྱོད་གཏོང་ཐུབ་པར་ཉར་བ།</target>
       </trans-unit>
       <trans-unit id="s1639c60919d39401">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="needs-translation">technical infrastructure (website/mobile app) and a small permanent team</target>
+        <target state="translated">ལག་རྩལ་རྨང་གཞིའི་འཛུགས་སྐྲུན། (དྲ་ཚིགས་/ཁ་པར་མཉེན་ཆས།) དང་རྒྱུན་འཇགས་ལས་བྱེད་ཚོགས་ཆུང་།</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="translated">རྒྱབ་སྐྱོར།</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">དར་ཁྱབ་ཆེ་ཤོས།</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/ཟླ་བ།</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">ཐེངས་གཅིག</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">ངས་ཞལ་འདེབས་ཕུལ་ཟིན།</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts ནི་ཁེ་མེད་ཚོགས་པ་ཞིག་ཡིན། ཁྱབ་བསྒྲགས་མེད་ལ། བཟོ་ལས་ཚོང་ཁང་གི་དངུལ་ཡང་མེད། དང་བླངས་པ་ཚོས་ཐོན་རྫས་ས་ཡ་ 4.6 སྒོ་ཕྱེ་ནས་ཉར་ཡོད། <x id="1" equiv-text="${this.currentYear}"/> ལོར་ཞབས་ཞུ་འཕྲུལ་ཆས་དང་བཟོ་སྐྲུན་པ་གཅིག་གཉེར་བར་ང་ཚོར་ <x id="0" equiv-text="${goal}"/> དགོས། གལ་ཏེ་ཁྱེད་ཀྱིས་དེ་རིང་དངོས་པོ་ཞིག་བཙལ་ཡོད་ན། ཟླ་རེར་ €3 ཡིས་ལོ་གཅིག་རིང་རིན་མེད་དུ་ཉར་ཐུབ།</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts ནི་ཁེ་མེད་ཚོགས་པ་ཞིག་ཡིན། ཁྱབ་བསྒྲགས་མེད་ལ། བཟོ་ལས་ཚོང་ཁང་གི་དངུལ་ཡང་མེད། དང་བླངས་པ་ཚོས་ཐོན་རྫས་ས་ཡ་ 4.6 སྒོ་ཕྱེ་ནས་ཉར་ཡོད། གལ་ཏེ་ཁྱེད་ཀྱིས་དེ་རིང་དངོས་པོ་ཞིག་བཙལ་ཡོད་ན། ཟླ་རེར་ €3 ཡིས་ལོ་གཅིག་རིང་རིན་མེད་དུ་ཉར་ཐུབ།</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">ཧྥ་རན་སིར་ཁྲལ་འཐེན་ཆོག་པ། <x id="0" equiv-text="${amount}"/> ལ་ཁྱེད་ཀྱི་འགྲོ་གྲོན་ <x id="1" equiv-text="${net}"/> ཡིན། དུས་ནམ་ཡང་ཕྱིར་འཐེན་བྱེད་ཆོག</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">དུས་ནམ་ཡང་ཕྱིར་འཐེན་བྱེད་ཆོག</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">གློག་འཕྲིན་བརྒྱུད་འཛིན་ཡིག</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">ཟླ་རེར་ <x id="0" equiv-text="${amount}"/> སྤྲོད།</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">ཟླ་རེར་ €3 ཡིས་དེ་ལྟར་ཉར་ཐུབ།</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">དུས་ནམ་ཡང་ཕྱིར་འཐེན་བྱེད་ཆོག</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">ད་ལྟ་མིན།</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated"><x id="0" equiv-text="${amount}"/>/ཟླ་རེར་སྤྲོད།</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated"><x id="0" equiv-text="${goal}"/> ནས་བསྡུས་ཟིན་པ།</target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated">རྒྱབ་སྐྱོར་བ་ <x id="0" equiv-text="${fmtCount}"/></target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated"><x id="0" equiv-text="${day}"/> བར།</target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">ཧྥ་རན་སིར་ཡོད་པའི་ང་ཚོའི་ཀློག་པ་པོ་ཚོར། Open Food Facts རིན་མེད་དུ་ཉར་མཁན་མི་ <x id="0" equiv-text="${count}"/> དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="translated">ཧྥ་རན་སིར་ཡོད་པའི་ང་ཚོའི་ཀློག་པ་པོ་ཚོར། Open Food Facts རིན་མེད་དུ་ཉར་མཁན་ཚོ་དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts རིན་མེད་དུ་ཉར་མཁན་མི་ <x id="0" equiv-text="${count}"/> དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts རིན་མེད་དུ་ཉར་མཁན་ཚོ་དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">འདི་རིན་མེད་དུ་ཉར་མཁན་མི་ <x id="0" equiv-text="${count}"/> དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">འདི་རིན་མེད་དུ་ཉར་མཁན་ཚོ་དང་མཉམ་དུ་ཞུགས།</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">ཟླ་རེར་ <x id="0" equiv-text="${amount}"/> ཡིས་དེ་ལྟར་ཉར་ཐུབ།</target>
       </trans-unit>
     </body>
   </file>
