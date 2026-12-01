@@ -68,27 +68,27 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="translated">سىزنىڭ ئىئانىڭىز پايدا ئالمايدىغان جەمئىيىتىمىزنىڭ كۈندىلىك مەشغۇلاتىنى مەبلەغ بىلەن تەمىنلەيدۇ:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="translated">يېمەكلىك سانائىتىدىن مۇستەقىل تۇرۇش،</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="translated">پىداكار پۇقرالار جامائىتىنى سەپەرۋەر قىلىش،</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="translated">ئاممىۋى سەھىيە تەتقىقاتىنىڭ تەرەققىياتىنى قوللاش.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="translated">مەن قوللايمەن</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
-        <target state="needs-translation">group photo donation <x id="0" equiv-text="${this.currentYear}"/></target>
+        <target state="translated">كوللېكتىپ رەسىم ئىئانىسى <x id="0" equiv-text="${this.currentYear}"/></target>
       </trans-unit>
       <trans-unit id="s000d98595e959c1e">
         <source>Get It On Google Play</source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="translated">تاقاش</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="needs-translation">Other</target>
+        <target state="translated">باشقا</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -984,15 +984,15 @@
       </trans-unit>
       <trans-unit id="sb18dd702b5f51223">
         <source><x id="0" equiv-text="${missing}"/> short</source>
-        <target state="needs-translation"><x id="0" equiv-text="${missing}"/> short</target>
+        <target state="translated"><x id="0" equiv-text="${missing}"/> كەم</target>
       </trans-unit>
       <trans-unit id="s4e037fb4937e78d2">
         <source>of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated"><x id="0" equiv-text="${goal}"/> نىشانىدىن</target>
       </trans-unit>
       <trans-unit id="sfb6c2292955d4453">
         <source>Fundraiser progress</source>
-        <target state="needs-translation">Fundraiser progress</target>
+        <target state="translated">ئىئانە توپلاش ئەھۋالى</target>
       </trans-unit>
       <trans-unit id="s8966e013dce8891f">
         <source>We still need €120,000 to finish 2026!</source>
@@ -1008,111 +1008,111 @@
       </trans-unit>
       <trans-unit id="s9488434f64291951">
         <source>keeping our database open and available to all,</source>
-        <target state="needs-translation">keeping our database open and available to all,</target>
+        <target state="translated">ساندانىمىزنى ئوچۇق ۋە ھەممەيلەننىڭ ئىشلىتىشىگە قولايلىق قىلىپ ساقلاش،</target>
       </trans-unit>
       <trans-unit id="s1639c60919d39401">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="needs-translation">technical infrastructure (website/mobile app) and a small permanent team</target>
+        <target state="translated">تېخنىكىلىق ئۇل ئەسلىھە (تور بېكەت/يانفون ئەپى) ۋە كىچىك دائىملىق گۇرۇپپا</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="translated">قوللاش</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">ئەڭ ئالقىشقا ئېرىشكەن</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/ئاي</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">بىر قېتىملىق</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">مەن ئاللىبۇرۇن ئىئانە قىلدىم</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts پايدا ئالمايدىغان تەشكىلات. ئېلان يوق، سانائەت مەبلىغى يوق، 4.6 مىليون مەھسۇلات پىدائىيلار تەرىپىدىن ئوچۇق ساقلىنىۋاتىدۇ. <x id="1" equiv-text="${this.currentYear}"/>-يىلى مۇلازىمېتىرلارنى ۋە بىر ئىنژېنېرنى يۈرگۈزۈش ئۈچۈن بىزگە <x id="0" equiv-text="${goal}"/> كېرەك. ئەگەر بۈگۈن بىرەر نەرسە ئىزدىگەن بولسىڭىز، ئېيىغا €3 ئۇنى بىر يىل ھەقسىز ساقلايدۇ.</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts پايدا ئالمايدىغان تەشكىلات. ئېلان يوق، سانائەت مەبلىغى يوق، 4.6 مىليون مەھسۇلات پىدائىيلار تەرىپىدىن ئوچۇق ساقلىنىۋاتىدۇ. ئەگەر بۈگۈن بىرەر نەرسە ئىزدىگەن بولسىڭىز، ئېيىغا €3 ئۇنى بىر يىل ھەقسىز ساقلايدۇ.</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">فىرانسىيەدە باجدىن كەچۈرۈم قىلىنىدۇ: <x id="0" equiv-text="${amount}"/> سىزگە <x id="1" equiv-text="${net}"/> چۈشىدۇ. خالىغان ۋاقىتتا بىكار قىلالايسىز.</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">خالىغان ۋاقىتتا بىكار قىلالايسىز.</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">ئېلخەت ئارقىلىق تالون.</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">ئېيىغا <x id="0" equiv-text="${amount}"/> بېرىڭ</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">ئېيىغا €3 ئۇنى شۇنداق ساقلايدۇ.</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">خالىغان ۋاقىتتا بىكار قىلىڭ</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">ھازىر ئەمەس</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated"><x id="0" equiv-text="${amount}"/>/ئاي بېرىڭ</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated"><x id="0" equiv-text="${goal}"/> دىن يىغىلدى</target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated"><x id="0" equiv-text="${fmtCount}"/> قوللىغۇچى</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated"><x id="0" equiv-text="${day}"/> گىچە</target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">فىرانسىيەدىكى ئوقۇرمەنلىرىمىزگە: Open Food Facts نى ھەقسىز ساقلاۋاتقان <x id="0" equiv-text="${count}"/> كىشىگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="translated">فىرانسىيەدىكى ئوقۇرمەنلىرىمىزگە: Open Food Facts نى ھەقسىز ساقلاۋاتقان كىشىلەرگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts نى ھەقسىز ساقلاۋاتقان <x id="0" equiv-text="${count}"/> كىشىگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts نى ھەقسىز ساقلاۋاتقان كىشىلەرگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">بۇنى ھەقسىز ساقلاۋاتقان <x id="0" equiv-text="${count}"/> كىشىگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">بۇنى ھەقسىز ساقلاۋاتقان كىشىلەرگە قوشۇلۇڭ.</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">ئېيىغا <x id="0" equiv-text="${amount}"/> ئۇنى شۇنداق ساقلايدۇ.</target>
       </trans-unit>
     </body>
   </file>

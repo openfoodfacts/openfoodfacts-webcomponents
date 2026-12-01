@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="translated">သင်၏လှူဒါန်းမှုများသည် ကျွန်ုပ်တို့၏ အကျိုးအမြတ်မယူသောအသင်း၏ နေ့စဉ်လုပ်ငန်းဆောင်တာများကို ရန်ပုံငွေထောက်ပံ့ပေးပါသည်-</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="translated">အစားအသောက်လုပ်ငန်းများမှ လွတ်လပ်စွာ ရပ်တည်နိုင်ရန်၊</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="translated">တက်ကြွသော နိုင်ငံသားများ၏ အသိုင်းအဝိုင်းကို ပါဝင်စေရန်၊</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="translated">ပြည်သူ့ကျန်းမာရေးသုတေသန တိုးတက်မှုကို ပံ့ပိုးရန်။</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="translated">ကျွန်ုပ်ပံ့ပိုးပါသည်</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="translated">ပိတ်ရန်</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="needs-translation">Other</target>
+        <target state="translated">အခြား</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -1016,95 +1016,95 @@
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="translated">ပံ့ပိုးရန်</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">လူကြိုက်အများဆုံး</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/လ</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">တစ်ကြိမ်တည်း</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">ကျွန်ုပ်လှူဒါန်းပြီးပါပြီ</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts သည် အကျိုးအမြတ်မယူသော အဖွဲ့အစည်းဖြစ်သည်။ ကြော်ငြာမရှိ၊ လုပ်ငန်းငွေကြေးမရှိဘဲ စေတနာ့ဝန်ထမ်းများက ဖွင့်လှစ်ထားသော ထုတ်ကုန် ၄.၆ သန်းရှိသည်။ <x id="1" equiv-text="${this.currentYear}"/> တွင် ဆာဗာများနှင့် အင်ဂျင်နီယာတစ်ဦး လည်ပတ်ရန် <x id="0" equiv-text="${goal}"/> လိုအပ်ပါသည်။ ယနေ့ သင်တစ်ခုခုရှာဖွေခဲ့ပါက တစ်လလျှင် €3 ဖြင့် တစ်နှစ်ပတ်လုံး အခမဲ့ထားရှိနိုင်ပါသည်။</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts သည် အကျိုးအမြတ်မယူသော အဖွဲ့အစည်းဖြစ်သည်။ ကြော်ငြာမရှိ၊ လုပ်ငန်းငွေကြေးမရှိဘဲ စေတနာ့ဝန်ထမ်းများက ဖွင့်လှစ်ထားသော ထုတ်ကုန် ၄.၆ သန်းရှိသည်။ ယနေ့ သင်တစ်ခုခုရှာဖွေခဲ့ပါက တစ်လလျှင် €3 ဖြင့် တစ်နှစ်ပတ်လုံး အခမဲ့ထားရှိနိုင်ပါသည်။</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">ပြင်သစ်နိုင်ငံတွင် အခွန်နုတ်ယူခွင့်ရှိသည်- <x id="0" equiv-text="${amount}"/> အတွက် သင့်အနေဖြင့် <x id="1" equiv-text="${net}"/> သာ ကုန်ကျမည်။ အချိန်မရွေး ပယ်ဖျက်နိုင်သည်။</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">အချိန်မရွေး ပယ်ဖျက်နိုင်သည်။</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">အီးမေးလ်ဖြင့် ပြေစာပို့ပေးမည်။</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">တစ်လလျှင် <x id="0" equiv-text="${amount}"/> ပေးလှူပါ</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">တစ်လလျှင် €3 ဖြင့် ထိုအတိုင်း ဆက်လက်ထားရှိနိုင်ပါသည်။</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">အချိန်မရွေး ပယ်ဖျက်နိုင်သည်</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">ယခုမဟုတ်သေးပါ</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated"><x id="0" equiv-text="${amount}"/>/လ ပေးလှူပါ</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated"><x id="0" equiv-text="${goal}"/> မှ ရရှိပြီးငွေ</target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated">ပံ့ပိုးသူ <x id="0" equiv-text="${fmtCount}"/> ဦး</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated"><x id="0" equiv-text="${day}"/> အထိ</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts ကို အခမဲ့ထားရှိပေးနေသော လူ <x id="0" equiv-text="${count}"/> ဦးနှင့် ပူးပေါင်းပါ။</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts ကို အခမဲ့ထားရှိပေးနေသူများနှင့် ပူးပေါင်းပါ။</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">ဤဝန်ဆောင်မှုကို အခမဲ့ထားရှိပေးနေသော လူ <x id="0" equiv-text="${count}"/> ဦးနှင့် ပူးပေါင်းပါ။</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">ဤဝန်ဆောင်မှုကို အခမဲ့ထားရှိပေးနေသူများနှင့် ပူးပေါင်းပါ။</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">တစ်လလျှင် <x id="0" equiv-text="${amount}"/> ဖြင့် ထိုအတိုင်း ဆက်လက်ထားရှိနိုင်ပါသည်။</target>
       </trans-unit>
 <trans-unit id="s7678aabf7b3cf1df">
   <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
