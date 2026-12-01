@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="translated">Ваше донације финансирају свакодневни рад нашег непрофитног удружења:</target>
+        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="translated">да останемо независни од прехрамбене индустрије,</target>
+        <target state="needs-translation">remain independent of the food industry,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="translated">да ангажујемо заједницу посвећених грађана,</target>
+        <target state="needs-translation">engage a community of committed citizens,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="translated">да подржимо напредак истраживања у области јавног здравља.</target>
+        <target state="needs-translation">support the advancement of public health research.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="translated">ПОДРЖАВАМ</target>
+        <target state="needs-translation">I SUPPORT</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="translated">Друго</target>
+        <target state="needs-translation">Other</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -1012,7 +1012,7 @@
       </trans-unit>
       <trans-unit id="s1639c60919d39401">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="translated">техничка инфраструктура (веб сајт/мобилна апликација) и мали стални тим</target>
+        <target state="translated">техничка инфраструктура (веб-сајт/мобилна апликација) и мали стални тим</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
