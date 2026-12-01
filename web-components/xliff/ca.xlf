@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="translated">Les vostres donacions financen les operacions diàries de la nostra associació sense ànim de lucre:</target>
+        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="translated">mantenir la independència respecte a la indústria alimentària,</target>
+        <target state="needs-translation">remain independent of the food industry,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="translated">implicar una comunitat de ciutadans compromesos,</target>
+        <target state="needs-translation">engage a community of committed citizens,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="translated">donar suport a l'avenç de la recerca en salut pública.</target>
+        <target state="needs-translation">support the advancement of public health research.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="translated">HI DONO SUPORT</target>
+        <target state="needs-translation">I SUPPORT</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
