@@ -18,6 +18,12 @@ import {
   sanitizeHref,
   trueByDefaultBooleanAttributeConverter,
 } from "./footer-utils"
+import {
+  isFooterBrand,
+  isFooterLinkGroups,
+  isFooterLinks,
+  isFooterSocialLinks,
+} from "./footer-validators"
 
 import "../mobile-badges/mobile-badges"
 
@@ -76,7 +82,10 @@ export class Footer extends LitElement {
    * Footer identity and logo.
    * @attr brand
    */
-  @property({ attribute: "brand", converter: jsonAttributeConverter(DEFAULT_FOOTER_BRAND) })
+  @property({
+    attribute: "brand",
+    converter: jsonAttributeConverter("brand", DEFAULT_FOOTER_BRAND, isFooterBrand),
+  })
   brand: FooterBrand = DEFAULT_FOOTER_BRAND
 
   /**
@@ -92,7 +101,11 @@ export class Footer extends LitElement {
    */
   @property({
     attribute: "link-groups",
-    converter: jsonAttributeConverter(DEFAULT_FOOTER_LINK_GROUPS),
+    converter: jsonAttributeConverter(
+      "link-groups",
+      DEFAULT_FOOTER_LINK_GROUPS,
+      isFooterLinkGroups
+    ),
   })
   linkGroups: FooterLinkGroup[] = DEFAULT_FOOTER_LINK_GROUPS
 
@@ -102,7 +115,11 @@ export class Footer extends LitElement {
    */
   @property({
     attribute: "social-links",
-    converter: jsonAttributeConverter(DEFAULT_FOOTER_SOCIAL_LINKS),
+    converter: jsonAttributeConverter(
+      "social-links",
+      DEFAULT_FOOTER_SOCIAL_LINKS,
+      isFooterSocialLinks
+    ),
   })
   socialLinks: FooterSocialLink[] = DEFAULT_FOOTER_SOCIAL_LINKS
 
@@ -112,7 +129,7 @@ export class Footer extends LitElement {
    */
   @property({
     attribute: "legal-links",
-    converter: jsonAttributeConverter(DEFAULT_FOOTER_LEGAL_LINKS),
+    converter: jsonAttributeConverter("legal-links", DEFAULT_FOOTER_LEGAL_LINKS, isFooterLinks),
   })
   legalLinks: FooterLink[] = DEFAULT_FOOTER_LEGAL_LINKS
 
@@ -400,7 +417,8 @@ export class Footer extends LitElement {
   ]
 
   private getSafeBaseUrl(): string {
-    const safeBaseUrl = sanitizeHref(this.baseUrl)
+    // baseUrl is null once the base-url attribute is removed.
+    const safeBaseUrl = sanitizeHref(this.baseUrl || DEFAULT_FOOTER_BASE_URL)
     if (!safeBaseUrl || !["http:", "https:"].includes(new URL(safeBaseUrl).protocol)) {
       return DEFAULT_FOOTER_BASE_URL
     }
@@ -592,7 +610,8 @@ export class Footer extends LitElement {
           : group.label
 
     if (group.layout === "community") {
-      const content = group.links.map(
+      // Widened because renderSocialSection() can also return nothing.
+      const content: unknown[] = group.links.map(
         (link, linkIndex) => html`
           ${this.renderCommunityLink(link, useDefaultTranslations)}
           ${linkIndex === 2 ? this.renderSocialSection() : nothing}

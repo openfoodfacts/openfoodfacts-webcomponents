@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { DEFAULT_FOOTER_BASE_URL } from "./footer-defaults"
 import {
   jsonAttributeConverter,
   sanitizeHref,
   trueByDefaultBooleanAttributeConverter,
 } from "./footer-utils"
+import { isFooterLinks } from "./footer-validators"
 
 describe("sanitizeHref", () => {
   it.each([
@@ -25,11 +26,48 @@ describe("sanitizeHref", () => {
 })
 
 describe("jsonAttributeConverter", () => {
-  it("uses the fallback when the attribute is invalid JSON", () => {
-    const fallback = [{ label: "Default", href: "/" }]
-    const converter = jsonAttributeConverter(fallback)
+  const fallback = [{ label: "Default", href: "/" }]
+  const converter = jsonAttributeConverter("legal-links", fallback, isFooterLinks)
 
-    expect(converter.fromAttribute("{")).toBe(fallback)
+  it.each(["{", "{}", '[{"label":"Legal"}]'])(
+    "warns and uses the fallback for the invalid value %s",
+    (value) => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+
+      expect(converter.fromAttribute(value)).toBe(fallback)
+      expect(warn).toHaveBeenCalledWith(
+        'off-footer: invalid "legal-links" attribute, using the default value.'
+      )
+    }
+  )
+
+  it("uses the fallback without warning when the attribute is missing", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+
+    expect(converter.fromAttribute(null)).toBe(fallback)
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    "[]",
+    '[{"label":"","href":""}]',
+    '[{"label":"A","href":"/a","external":false,"message":"slack","type":"donation","extra":1}]',
+  ])("returns the valid value %s unchanged and without warning", (value) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+
+    expect(converter.fromAttribute(value)).toEqual(JSON.parse(value))
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ["external", "yes"],
+    ["message", "unknown"],
+    ["type", "unknown"],
+  ])("rejects an invalid optional %s field", (field, fieldValue) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {})
+    const value = JSON.stringify([{ label: "A", href: "/a", [field]: fieldValue }])
+
+    expect(converter.fromAttribute(value)).toBe(fallback)
   })
 })
 

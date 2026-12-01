@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { Footer } from "./footer"
 import {
   DEFAULT_FOOTER_BRAND,
@@ -184,6 +184,7 @@ describe("off-footer", () => {
   })
 
   it("uses defaults when any JSON configuration attribute is invalid", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {})
     const element = await createFooter({
       brand: "{",
       "link-groups": "{",
@@ -216,7 +217,7 @@ describe("off-footer", () => {
     "allows the %s slot to replace its fallback",
     async (slotName) => {
       const element = await createFooter(undefined, { [slotName]: `${slotName} override` })
-      const slot = element.shadowRoot?.querySelector(`slot[name="${slotName}"]`)
+      const slot = element.shadowRoot?.querySelector<HTMLSlotElement>(`slot[name="${slotName}"]`)
 
       expect(
         slot
@@ -226,6 +227,55 @@ describe("off-footer", () => {
       ).toContain(`${slotName} override`)
     }
   )
+
+  it.each([
+    ["brand", "null"],
+    ["brand", "{}"],
+    ["link-groups", "{}"],
+    ["link-groups", '[{"label":"Group"}]'],
+    ["link-groups", '[{"label":"Group","links":[null]}]'],
+    ["social-links", '[{"label":"Social","href":"/social"}]'],
+    ["legal-links", "[null]"],
+    ["legal-links", '[{"label":"Legal","href":null}]'],
+  ])("renders the defaults when %s has the invalid shape %s", async (name, value) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {})
+
+    const element = await createFooter({ [name]: value })
+
+    expect(element.brand).toBe(DEFAULT_FOOTER_BRAND)
+    expect(element.linkGroups).toBe(DEFAULT_FOOTER_LINK_GROUPS)
+    expect(element.socialLinks).toBe(DEFAULT_FOOTER_SOCIAL_LINKS)
+    expect(element.legalLinks).toBe(DEFAULT_FOOTER_LEGAL_LINKS)
+    expect(element.shadowRoot?.querySelectorAll(".project-links a")).toHaveLength(14)
+    expect(element.shadowRoot?.querySelectorAll(".legal-links a")).toHaveLength(6)
+  })
+
+  it.each([null, ""])("uses the default base URL when base-url is %j", async (value) => {
+    const element = await createFooter({ "base-url": "https://custom.example.org/" })
+    const getLegalHref = () =>
+      element.shadowRoot?.querySelector(".legal-links a")?.getAttribute("href")
+    expect(getLegalHref()).toBe("https://custom.example.org/legal")
+
+    if (value === null) {
+      element.removeAttribute("base-url")
+    } else {
+      element.setAttribute("base-url", value)
+    }
+    await element.updateComplete
+
+    expect(getLegalHref()).toBe("https://world.openfoodfacts.org/legal")
+  })
+
+  it("keeps rendering when baseUrl is set to undefined from JavaScript", async () => {
+    const element = await createFooter({ "base-url": "https://custom.example.org/" })
+
+    element.baseUrl = undefined as unknown as string
+    await element.updateComplete
+
+    expect(element.shadowRoot?.querySelector(".legal-links a")?.getAttribute("href")).toBe(
+      "https://world.openfoodfacts.org/legal"
+    )
+  })
 
   it("omits unsafe links and opens external links safely", async () => {
     const element = document.createElement("off-footer") as Footer

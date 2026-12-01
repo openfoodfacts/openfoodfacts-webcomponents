@@ -1,16 +1,26 @@
 import { DEFAULT_FOOTER_BASE_URL } from "./footer-defaults"
 
-export const jsonAttributeConverter = <T>(fallback: T) => ({
+export const jsonAttributeConverter = <T>(
+  attribute: string,
+  fallback: T,
+  isValid: (value: unknown) => value is T
+) => ({
   fromAttribute(value: string | null): T {
     if (value === null) {
       return fallback
     }
 
     try {
-      return JSON.parse(value) as T
+      const parsed: unknown = JSON.parse(value)
+      if (isValid(parsed)) {
+        return parsed
+      }
     } catch {
-      return fallback
+      // Invalid JSON falls through to the same warning and fallback.
     }
+
+    console.warn(`off-footer: invalid "${attribute}" attribute, using the default value.`)
+    return fallback
   },
   toAttribute(value: T): string {
     return JSON.stringify(value)
