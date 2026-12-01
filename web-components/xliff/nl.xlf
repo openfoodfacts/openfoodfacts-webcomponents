@@ -1076,7 +1076,7 @@
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="translated"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
