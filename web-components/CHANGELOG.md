@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.20.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.19.0...v1.20.0) (2026-12-01)
+
+
+### Features
+
+* **i18n:** fully translate donation banner across all languages ([#841](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/841)) ([825384f](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/825384f770e38f07c6e749df0bf491fbf0c49a3d))
+* **product-card:** support configurable image loading ([b4ba78a](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b4ba78a64c2dd197e5c2f83c7e18e592c846aebe))
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group in /web-components with 4 updates ([#818](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/818)) ([1d47422](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/1d47422b89abec58d31a7ef90990769588da1608))
+* **i18n:** complete Italian translations ([2193a85](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/2193a8506c7fbbc206b01d4952fbab1990f31fdb))
+* **mobile-badges:** open app store links in a new tab ([23910ee](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/23910ee1f8c93d4e89cd468d943598b89dbd60b3))
+
 ## [1.19.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.18.3...v1.19.0) (2026-11-01)
 
 
