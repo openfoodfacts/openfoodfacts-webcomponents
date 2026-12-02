@@ -1086,14 +1086,6 @@
         <source>until <x id="0" equiv-text="${day}"/></source>
         <target state="translated">تا <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
-        <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">به خوانندگان ما در فرانسه: به <x id="0" equiv-text="${count}"/> نفری بپیوندید که Open Food Facts را رایگان نگه می‌دارند.</target>
-      </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
-        <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">به خوانندگان ما در فرانسه: به افرادی بپیوندید که Open Food Facts را رایگان نگه می‌دارند.</target>
-      </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">به <x id="0" equiv-text="${count}"/> نفری بپیوندید که Open Food Facts را رایگان نگه می‌دارند.</target>
@@ -1114,6 +1106,12 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated">ماهانه <x id="0" equiv-text="${amount}"/> آن را همین‌طور رایگان نگه می‌دارد.</target>
       </trans-unit>
+<trans-unit id="s7678aabf7b3cf1df">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+</trans-unit>
+<trans-unit id="s94890927bf9b19c9">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
+</trans-unit>
     </body>
   </file>
 </xliff>

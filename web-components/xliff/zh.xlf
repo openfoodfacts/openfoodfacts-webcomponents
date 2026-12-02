@@ -1086,14 +1086,6 @@
         <source>until <x id="0" equiv-text="${day}"/></source>
         <target state="translated">截止至 <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
-        <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">致法国的读者：加入 <x id="0" equiv-text="${count}"/> 位共同维护 Open Food Facts 免费开放的人士。</target>
-      </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
-        <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">致法国的读者：加入共同维护 Open Food Facts 免费开放的行列。</target>
-      </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">加入 <x id="0" equiv-text="${count}"/> 位共同维护 Open Food Facts 免费开放的人士。</target>
@@ -1114,6 +1106,12 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated">每月 <x id="0" equiv-text="${amount}"/> 即可让它继续免费。</target>
       </trans-unit>
+<trans-unit id="s7678aabf7b3cf1df">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+</trans-unit>
+<trans-unit id="s94890927bf9b19c9">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
+</trans-unit>
     </body>
   </file>
 </xliff>
