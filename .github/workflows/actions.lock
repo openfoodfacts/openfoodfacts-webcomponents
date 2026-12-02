@@ -10,7 +10,7 @@ workflows:
         - 'actions/setup-node@v7.1.0'
     '.github/workflows/crowdin.yml':
         - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v3.5.0'
+        - 'crowdin/github-action@v3.6.0'
     '.github/workflows/deploy-doc.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/configure-pages@v6.0.0'
@@ -95,9 +95,9 @@ dependencies:
         commit: 'sha1-48f256284bd46cdaab1048c3721360e808335d50'
         owner_id: 4038316
         repo_id: 220418983
-    'crowdin/github-action@v3.5.0':
-        ref: 'v3.5.0'
-        commit: 'sha1-959dc74ac104447731cba99a016f85d0ae719788'
+    'crowdin/github-action@v3.6.0':
+        ref: 'v3.6.0'
+        commit: 'sha1-d651c77756acbe11a31d77a6fb79d8a239e1e05a'
         owner_id: 861398
         repo_id: 258521306
     'eps1lon/actions-label-merge-conflict@v3.1.0':
