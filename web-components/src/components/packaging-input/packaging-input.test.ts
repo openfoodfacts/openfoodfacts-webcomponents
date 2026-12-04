@@ -18,6 +18,36 @@ const edit = async (editor: PackagingInput, value: string, index = 0) => {
 }
 
 describe("packaging-input", () => {
+  it.each([false, true])(
+    "keeps row identity and focus when the host echoes an edit (clone=%s)",
+    async (clone) => {
+      const editor = await makeEditor()
+      editor.packagings = [{ number_of_units: 1 }]
+      await elementUpdated(editor)
+      const input = inputs(editor)[0]
+      input.focus()
+      const echoed = vi.fn((event: PackagingChangeEvent) => {
+        editor.packagings = clone
+          ? structuredClone(event.detail.packagings)
+          : event.detail.packagings
+      })
+      editor.addEventListener("packaging-change", echoed)
+      await edit(editor, "2")
+      expect(inputs(editor)[0]).toBe(input)
+      expect(editor.shadowRoot!.activeElement).toBe(input)
+      expect(echoed).toHaveBeenCalledTimes(1)
+      expect(editor.packagings).toEqual([{ number_of_units: 2 }])
+      buttons(editor).at(-1)!.click()
+      await elementUpdated(editor)
+      expect(inputs(editor)[0]).toBe(input)
+      expect(editor.shadowRoot!.activeElement).toBe(inputs(editor)[1])
+      buttons(editor)[0].click()
+      await elementUpdated(editor)
+      expect(editor.shadowRoot!.activeElement).toBe(inputs(editor)[0])
+      expect(echoed).toHaveBeenCalledTimes(3)
+    }
+  )
+
   it("labels each part and its controls, including inputs inside shadow roots", async () => {
     const editor = await makeEditor()
     editor.packagings = [{}, {}]

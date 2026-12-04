@@ -38,6 +38,7 @@ export class PackagingInput extends SignalWatcher(LitElement) {
   private nextPartKey = 0
   private partKeys: number[] = []
   private lastInternalPackagings: readonly PackagingComponent[] | null | undefined
+  private lastEmittedPackagings: readonly PackagingComponent[] | undefined
   private readonly suggestionsController = new PackagingSuggestionsController(this)
   private composingInput: AutocompleteInput | null = null
 
@@ -154,13 +155,33 @@ export class PackagingInput extends SignalWatcher(LitElement) {
     if (changed.has("packagings")) {
       const newParts = this.packagings ?? []
 
-      if (this.packagings !== this.lastInternalPackagings) {
+      if (
+        (this.lastInternalPackagings === undefined ||
+          this.packagings !== this.lastInternalPackagings) &&
+        (this.lastEmittedPackagings === undefined || this.packagings !== this.lastEmittedPackagings)
+      ) {
+        this.lastEmittedPackagings = undefined
         this.composingInput = null
         if (this.activeSearch) {
           this.cancelTaxonomySearch()
         }
 
-        this.partKeys = newParts.map(() => this.nextPartKey++)
+        // Reuse positional rows so host updates do not replace the focused input.
+        if (newParts.length !== this.partKeys.length) {
+          this.partKeys = newParts.map(() => this.nextPartKey++)
+        } else {
+          // A genuine replacement also resets drafts whose stored text did not change.
+          newParts.forEach((part, index) => {
+            const row = this.shadowRoot?.querySelector(`[data-part-key="${this.partKeys[index]}"]`)
+            for (const field of ["shape", "material"] as const) {
+              const input = row?.querySelector<AutocompleteInput>(
+                `[data-taxonomy-field="${field}"]`
+              )
+              const tag = part[field]
+              if (input) input.value = tag?.lc_name || tag?.id || ""
+            }
+          })
+        }
       }
     }
 
@@ -187,9 +208,12 @@ export class PackagingInput extends SignalWatcher(LitElement) {
     this.partKeys = keys
     this.packagings = next
     this.lastInternalPackagings = next
+    const detail = { packagings: structuredClone(next) }
+    // Record the snapshot before dispatch: hosts may synchronously write it back.
+    this.lastEmittedPackagings = detail.packagings
     this.dispatchEvent(
       new CustomEvent<PackagingChangeEventDetail>("packaging-change", {
-        detail: { packagings: structuredClone(next) },
+        detail,
         bubbles: true,
         composed: true,
       })

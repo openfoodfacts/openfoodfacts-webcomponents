@@ -23,7 +23,11 @@ document.body.append(editor)
   `PackagingComponent` objects. Defaults to `[]`; `null` and `undefined` also
   render an empty list. Partial parts are allowed. No JSON attribute is exposed.
 - Replace the array to apply external updates. In-place mutations are not observed.
-  External updates do not emit a user change event.
+  External updates do not emit a user change event. Rows are preserved by position
+  when the list length stays the same, so the focused input is not replaced.
+  A host can write `event.detail.packagings` back to the editor without rebuilding
+  rows or resetting the current search. Other external replacements invalidate
+  previous searches, even when they have the same length.
 - Adding a part appends `{}`. Removing a part removes only the selected item and
   can return the list to `[]`. Each action emits `packaging-change` with
   `{ packagings }`. It bubbles and is composed.
