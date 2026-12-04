@@ -110,10 +110,6 @@
         <source>Install the app!</source>
         <target state="final">Installieren Sie die App!</target>
       </trans-unit>
-      <trans-unit id="h5d824b4954e56ea5">
-        <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
-        <target state="translated">Scannen Sie <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>täglich Ihre<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>Lebensmittel<x id="2" equiv-text="&lt;/span&gt;"/></target>
-      </trans-unit>
       <trans-unit id="s8a8bfd67f2dd2810">
         <source>Download the OFF app with this QR code</source>
         <target state="translated">Laden Sie die OFF-App mit diesem QR-Code herunter</target>
@@ -1113,6 +1109,15 @@ sich zu beteiligen oder Feedback zu geben</target>
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated"><x id="0" equiv-text="${amount}"/> im Monat machen das möglich.</target>
       </trans-unit>
+<trans-unit id="s43da069fe4a70fde">
+  <source>everyday</source>
+</trans-unit>
+<trans-unit id="scaba6bafa2f8df8e">
+  <source>foods</source>
+</trans-unit>
+<trans-unit id="h83cec19f0f345503">
+  <source>Scan your <x id="0" equiv-text="${everyday} ${foods}"/></source>
+</trans-unit>
     </body>
   </file>
 </xliff>

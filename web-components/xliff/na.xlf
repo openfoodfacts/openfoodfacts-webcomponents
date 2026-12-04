@@ -89,9 +89,6 @@
   <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
   <target state="translated">itubwini group photo donation <x id="0" equiv-text="${this.currentYear}"/></target>
 </trans-unit>
-<trans-unit id="h5d824b4954e56ea5">
-  <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
-</trans-unit>
 <trans-unit id="s8a8bfd67f2dd2810">
   <source>Download the OFF app with this QR code</source>
 </trans-unit>
@@ -870,6 +867,15 @@
 <trans-unit id="sbbbd081f048248b3">
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated"><x id="0" equiv-text="${amount}"/> ian maramen eke okor.</target>
+</trans-unit>
+<trans-unit id="s43da069fe4a70fde">
+  <source>everyday</source>
+</trans-unit>
+<trans-unit id="scaba6bafa2f8df8e">
+  <source>foods</source>
+</trans-unit>
+<trans-unit id="h83cec19f0f345503">
+  <source>Scan your <x id="0" equiv-text="${everyday} ${foods}"/></source>
 </trans-unit>
 </body>
 </file>
