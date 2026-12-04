@@ -435,6 +435,84 @@ export class PackagingInput extends SignalWatcher(LitElement) {
     this.composingInput = null
     super.disconnectedCallback()
   }
+  private renderTaxonomyField(
+    index: number,
+    part: PackagingComponent,
+    field: "shape" | "material"
+  ) {
+    const label = field === "shape" ? msg("Shape") : msg("Material")
+    const retryLabel =
+      field === "shape" ? msg("Retry shape suggestions") : msg("Retry material suggestions")
+    return html`
+      <div class="taxonomy-field">
+        <span>${label}</span>
+        <autocomplete-input
+          data-taxonomy-field=${field}
+          @compositionstart=${(event: CompositionEvent) => {
+            this.composingInput = event.currentTarget as AutocompleteInput
+            this.cancelTaxonomySearch()
+          }}
+          @compositionend=${(event: CompositionEvent) => {
+            if (this.composingInput !== event.currentTarget) return
+            this.composingInput = null
+            const input = event.currentTarget as AutocompleteInput
+            input.value = input.shadowRoot!.querySelector<HTMLInputElement>("input")!.value
+            this.searchTaxonomy(index, field, input.value, 250)
+          }}
+          .inputLabel=${label}
+          .value=${part[field]?.lc_name || part[field]?.id || ""}
+          .openOnSuggestionsUpdate=${true}
+          .filterLocally=${false}
+          .clearSuggestionsOnInput=${true}
+          .preventTabNavigation=${false}
+          .suggestions=${this.suggestionsFor(index, field)}
+          @focusin=${(event: FocusEvent) => this.onTaxonomyFocusIn(index, field, event)}
+          @input-change=${(event: AutocompleteInputChangeEvent) =>
+            this.searchTaxonomy(index, field, event.detail.value, 250)}
+          @suggestion-select=${(event: AutocompleteSuggestionSelectEvent) =>
+            this.changeTaxonomyField(index, field, event.currentTarget as AutocompleteInput)}
+          @focusout=${(event: FocusEvent) => this.onTaxonomyFocusOut(index, field, event)}
+          @keydown=${(event: KeyboardEvent) => {
+            if (event.key === "Enter" && !event.isComposing) {
+              this.changeTaxonomyField(index, field, event.currentTarget as AutocompleteInput)
+            }
+          }}
+        ></autocomplete-input>
+        <span data-search-status=${field} role="status" aria-live="polite"
+          >${this.searchMessage(index, field)}</span
+        >
+        ${
+          this.activeSearch?.partKey === this.partKeys[index] &&
+          this.activeSearch.field === field &&
+          this.suggestionsController.state.status === "error"
+            ? html`
+                <button
+                  type="button"
+                  data-retry=${field}
+                  class="button chocolate-button-outline"
+                  @click=${this.retryTaxonomySearch}
+                  @focusout=${(event: FocusEvent) => {
+                    const autocomplete = (
+                      event.currentTarget as HTMLButtonElement
+                    ).parentElement?.querySelector("autocomplete-input")
+
+                    if (
+                      event.relatedTarget !== autocomplete &&
+                      this.suggestionsController.state.status !== "error"
+                    ) {
+                      this.cancelTaxonomySearch()
+                    }
+                  }}
+                >
+                  ${retryLabel}
+                </button>
+              `
+            : null
+        }
+      </div>
+    `
+  }
+
   override render() {
     const parts = this.packagings ?? []
     return html`
@@ -458,156 +536,8 @@ export class PackagingInput extends SignalWatcher(LitElement) {
                   this.changeUnits(index, event.currentTarget as HTMLInputElement)}
               />
             </label>
-            <div class="taxonomy-field">
-              <span>${msg("Shape")}</span>
-              <autocomplete-input
-                data-taxonomy-field="shape"
-                @compositionstart=${(event: CompositionEvent) => {
-                  this.composingInput = event.currentTarget as AutocompleteInput
-                  this.cancelTaxonomySearch()
-                }}
-                @compositionend=${(event: CompositionEvent) => {
-                  if (this.composingInput !== event.currentTarget) return
-                  this.composingInput = null
-                  const input = event.currentTarget as AutocompleteInput
-                  input.value = input.shadowRoot!.querySelector<HTMLInputElement>("input")!.value
-                  this.searchTaxonomy(index, "shape", input.value, 250)
-                }}
-                .inputLabel=${msg("Shape")}
-                .value=${part.shape?.lc_name || part.shape?.id || ""}
-                .openOnSuggestionsUpdate=${true}
-                .filterLocally=${false}
-                .clearSuggestionsOnInput=${true}
-                .preventTabNavigation=${false}
-                .suggestions=${this.suggestionsFor(index, "shape")}
-                @focusin=${(event: FocusEvent) => this.onTaxonomyFocusIn(index, "shape", event)}
-                @input-change=${(event: AutocompleteInputChangeEvent) =>
-                  this.searchTaxonomy(index, "shape", event.detail.value, 250)}
-                @suggestion-select=${(event: AutocompleteSuggestionSelectEvent) =>
-                  this.changeTaxonomyField(
-                    index,
-                    "shape",
-                    event.currentTarget as AutocompleteInput
-                  )}
-                @focusout=${(event: FocusEvent) => this.onTaxonomyFocusOut(index, "shape", event)}
-                @keydown=${(event: KeyboardEvent) => {
-                  if (event.key === "Enter" && !event.isComposing) {
-                    this.changeTaxonomyField(
-                      index,
-                      "shape",
-                      event.currentTarget as AutocompleteInput
-                    )
-                  }
-                }}
-              ></autocomplete-input>
-              <span data-search-status="shape" role="status" aria-live="polite"
-                >${this.searchMessage(index, "shape")}</span
-              >
-              ${
-                this.activeSearch?.partKey === this.partKeys[index] &&
-                this.activeSearch.field === "shape" &&
-                this.suggestionsController.state.status === "error"
-                  ? html`
-                      <button
-                        type="button"
-                        data-retry="shape"
-                        class="button chocolate-button-outline"
-                        @click=${this.retryTaxonomySearch}
-                        @focusout=${(event: FocusEvent) => {
-                          const autocomplete = (
-                            event.currentTarget as HTMLButtonElement
-                          ).parentElement?.querySelector("autocomplete-input")
-
-                          if (
-                            event.relatedTarget !== autocomplete &&
-                            this.suggestionsController.state.status !== "error"
-                          ) {
-                            this.cancelTaxonomySearch()
-                          }
-                        }}
-                      >
-                        ${msg("Retry shape suggestions")}
-                      </button>
-                    `
-                  : null
-              }
-            </div>
-
-            <div class="taxonomy-field">
-              <span>${msg("Material")}</span>
-              <autocomplete-input
-                data-taxonomy-field="material"
-                @compositionstart=${(event: CompositionEvent) => {
-                  this.composingInput = event.currentTarget as AutocompleteInput
-                  this.cancelTaxonomySearch()
-                }}
-                @compositionend=${(event: CompositionEvent) => {
-                  if (this.composingInput !== event.currentTarget) return
-                  this.composingInput = null
-                  const input = event.currentTarget as AutocompleteInput
-                  input.value = input.shadowRoot!.querySelector<HTMLInputElement>("input")!.value
-                  this.searchTaxonomy(index, "material", input.value, 250)
-                }}
-                .inputLabel=${msg("Material")}
-                .value=${part.material?.lc_name || part.material?.id || ""}
-                .openOnSuggestionsUpdate=${true}
-                .filterLocally=${false}
-                .clearSuggestionsOnInput=${true}
-                .preventTabNavigation=${false}
-                .suggestions=${this.suggestionsFor(index, "material")}
-                @focusin=${(event: FocusEvent) => this.onTaxonomyFocusIn(index, "material", event)}
-                @input-change=${(event: AutocompleteInputChangeEvent) =>
-                  this.searchTaxonomy(index, "material", event.detail.value, 250)}
-                @suggestion-select=${(event: AutocompleteSuggestionSelectEvent) =>
-                  this.changeTaxonomyField(
-                    index,
-                    "material",
-                    event.currentTarget as AutocompleteInput
-                  )}
-                @focusout=${(event: FocusEvent) =>
-                  this.onTaxonomyFocusOut(index, "material", event)}
-                @keydown=${(event: KeyboardEvent) => {
-                  if (event.key === "Enter" && !event.isComposing) {
-                    this.changeTaxonomyField(
-                      index,
-                      "material",
-                      event.currentTarget as AutocompleteInput
-                    )
-                  }
-                }}
-              ></autocomplete-input>
-              <span data-search-status="material" role="status" aria-live="polite"
-                >${this.searchMessage(index, "material")}</span
-              >
-              ${
-                this.activeSearch?.partKey === this.partKeys[index] &&
-                this.activeSearch.field === "material" &&
-                this.suggestionsController.state.status === "error"
-                  ? html`
-                      <button
-                        type="button"
-                        data-retry="material"
-                        class="button chocolate-button-outline"
-                        @click=${this.retryTaxonomySearch}
-                        @focusout=${(event: FocusEvent) => {
-                          const autocomplete = (
-                            event.currentTarget as HTMLButtonElement
-                          ).parentElement?.querySelector("autocomplete-input")
-
-                          if (
-                            event.relatedTarget !== autocomplete &&
-                            this.suggestionsController.state.status !== "error"
-                          ) {
-                            this.cancelTaxonomySearch()
-                          }
-                        }}
-                      >
-                        ${msg("Retry material suggestions")}
-                      </button>
-                    `
-                  : null
-              }
-            </div>
+            ${this.renderTaxonomyField(index, part, "shape")}
+            ${this.renderTaxonomyField(index, part, "material")}
             <button
               type="button"
               aria-label=${msg(str`Remove packaging part ${index + 1}`)}
