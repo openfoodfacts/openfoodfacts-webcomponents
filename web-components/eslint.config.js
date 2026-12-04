@@ -12,7 +12,7 @@ export default [
       "node_modules/**",
       "docs/**/dist/**",
       "dist/**",
-      "src/**/dist/**",
+      "src/localization/generated/**",
       "storybook-static/**",
     ],
   },

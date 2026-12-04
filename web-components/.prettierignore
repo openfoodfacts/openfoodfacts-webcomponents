@@ -2,7 +2,7 @@
 dist/
 storybook-static/
 coverage/
-src/localization/dist/
+src/localization/generated/
 custom-elements.json
 
 # Managed by lit-localize / Crowdin

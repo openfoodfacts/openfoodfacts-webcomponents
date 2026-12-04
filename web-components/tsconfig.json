@@ -23,5 +23,5 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": ["src"],
-  "exclude": ["src/localization/dist"]
+  "exclude": ["src/localization/generated"]
 }
