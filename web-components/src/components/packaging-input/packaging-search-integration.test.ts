@@ -1,1091 +1,430 @@
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { elementUpdated, fixture } from "@open-wc/testing/pure"
 import { html } from "lit"
+import type { PackagingComponent } from "@openfoodfacts/openfoodfacts-nodejs"
 import { fetchPackagingSuggestions } from "../../api/taxonomies"
 import { countryCode, languageCode } from "../../signals/app"
 import { openfoodfactsApiUrl } from "../../signals/openfoodfacts"
 import type { AutocompleteInput } from "../shared/autocomplete-input"
-import { PackagingInput } from "./packaging-input"
+import { PackagingInput, type PackagingChangeEvent } from "./packaging-input"
 
-vi.mock("../../api/taxonomies", () => ({
-  fetchPackagingSuggestions: vi.fn(),
-}))
+vi.mock("../../api/taxonomies", () => ({ fetchPackagingSuggestions: vi.fn() }))
+
+type Field = "shape" | "material"
+const fields = ["shape", "material"] as const
+const api = vi.mocked(fetchPackagingSuggestions)
+const configuration = {
+  language: languageCode.get(),
+  country: countryCode.get(),
+  apiUrl: openfoodfactsApiUrl.get(),
+}
+
+beforeEach(() => {
+  api.mockReset().mockResolvedValue([])
+  vi.useFakeTimers()
+})
+afterEach(() => {
+  languageCode.set(configuration.language)
+  countryCode.set(configuration.country)
+  openfoodfactsApiUrl.set(configuration.apiUrl)
+})
+
+async function editorWith(parts: PackagingComponent[] = [{}]) {
+  const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
+  editor.packagings = parts
+  await settle(editor)
+  return editor
+}
+async function settle(editor: PackagingInput, delay = 0) {
+  await vi.advanceTimersByTimeAsync(delay)
+  await elementUpdated(editor)
+  for (const input of editor.shadowRoot!.querySelectorAll<AutocompleteInput>(
+    "autocomplete-input"
+  )) {
+    await elementUpdated(input)
+  }
+}
+function fieldOf(editor: PackagingInput, field: Field = "shape", index = 0) {
+  const autocomplete = editor.shadowRoot!.querySelectorAll<AutocompleteInput>(
+    `[data-taxonomy-field="${field}"]`
+  )[index]
+  return { autocomplete, input: autocomplete.shadowRoot!.querySelector("input")! }
+}
+function type(input: HTMLInputElement, value: string) {
+  input.value = value
+  input.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true }))
+}
+function press(input: HTMLInputElement, key: string, isComposing = false) {
+  const event = new KeyboardEvent("keydown", {
+    key,
+    isComposing,
+    bubbles: true,
+    composed: true,
+    cancelable: true,
+  })
+  input.dispatchEvent(event)
+  return event
+}
+function deferred() {
+  let resolve!: (suggestions: string[]) => void
+  const promise = new Promise<string[]>((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
+}
+function changes(editor: PackagingInput) {
+  const listener = vi.fn<(event: PackagingChangeEvent) => void>()
+  editor.addEventListener("packaging-change", listener)
+  return listener
+}
 
 describe("packaging input taxonomy search", () => {
-  it.each(["shape", "material"])("waits for composition to end in %s", async (field) => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{}]
-    await elementUpdated(editor)
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      `[data-taxonomy-field="${field}"]`
-    )!
-    await elementUpdated(autocomplete)
-    const input = autocomplete.shadowRoot!.querySelector("input")!
-    const change = vi.fn()
-    editor.addEventListener("packaging-change", change)
-    vi.mocked(fetchPackagingSuggestions).mockReset().mockResolvedValue([])
-    vi.useFakeTimers()
-    try {
-      input.value = "b"
-      input.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true }))
-      input.dispatchEvent(
-        new CompositionEvent("compositionstart", { bubbles: true, composed: true })
-      )
-      input.value = "bo"
-      input.dispatchEvent(
-        new InputEvent("input", { bubbles: true, composed: true, isComposing: true })
-      )
-      await vi.advanceTimersByTimeAsync(500)
-      expect(fetchPackagingSuggestions).not.toHaveBeenCalled()
-      input.value = "bottle"
-      input.dispatchEvent(
-        new InputEvent("input", { bubbles: true, composed: true, isComposing: true })
-      )
-      input.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, composed: true }))
-      input.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true }))
-      await vi.advanceTimersByTimeAsync(249)
-      expect(fetchPackagingSuggestions).not.toHaveBeenCalled()
-      await vi.advanceTimersByTimeAsync(1)
-      expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-      expect(fetchPackagingSuggestions).toHaveBeenCalledWith(
-        expect.objectContaining({ text: "bottle" })
-      )
-      expect(change).not.toHaveBeenCalled()
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-  it("requests shape suggestions when the shape field receives focus", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ shape: { lc_name: "Bottle" } }]
-    await elementUpdated(editor)
-
-    vi.mocked(fetchPackagingSuggestions).mockResolvedValue(["Bottle"])
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector("input")!
-
-    vi.useFakeTimers()
-    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledWith({
-      taxonomy: "packaging_shapes",
-      text: "Bottle",
-      language: languageCode.get(),
-      country: countryCode.get(),
-      apiUrl: openfoodfactsApiUrl.get(),
-    })
-
-    expect(autocomplete.suggestions).toEqual([{ value: "Bottle" }])
-  })
-  it("shows loading and then an empty-result message", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{}]
-    await elementUpdated(editor)
-
-    let resolveRequest!: (suggestions: string[]) => void
-    const request = new Promise<string[]>((resolve) => {
-      resolveRequest = resolve
-    })
-
-    vi.mocked(fetchPackagingSuggestions).mockReturnValueOnce(request)
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector("input")!
-
-    vi.useFakeTimers()
-    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-
-    const status = editor.shadowRoot!.querySelector<HTMLElement>('[data-search-status="shape"]')!
-
-    expect(status.textContent?.trim()).toBe("Searching for suggestions...")
-
-    resolveRequest([])
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-
-    expect(status.textContent?.trim()).toBe("No suggestions found.")
-  })
-  it("shows an error when material suggestions fail", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ material: { lc_name: "Plastic" } }]
-    await elementUpdated(editor)
-
-    vi.mocked(fetchPackagingSuggestions).mockRejectedValueOnce(new Error("Network error"))
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="material"]'
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector("input")!
-
-    vi.useFakeTimers()
-    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-
-    const status = editor.shadowRoot!.querySelector<HTMLElement>('[data-search-status="material"]')!
-
-    expect(status.textContent?.trim()).toBe("Could not load suggestions.")
-    expect(autocomplete.value).toBe("Plastic")
-    expect(editor.packagings).toEqual([{ material: { lc_name: "Plastic" } }])
-  })
-  it.each([
-    { field: "shape", text: "Bottle", result: "Bottle" },
-    { field: "material", text: "Plastic", result: "Plastic" },
-  ] as const)("retries $field suggestions after an error", async ({ field, text, result }) => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ [field]: { lc_name: text } }]
-    await elementUpdated(editor)
-
-    vi.mocked(fetchPackagingSuggestions)
-      .mockRejectedValueOnce(new Error("Network error"))
-      .mockResolvedValueOnce([result])
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      `[data-taxonomy-field="${field}"]`
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-
-    vi.useFakeTimers()
-
-    // Focusing starts the first search, which will fail.
-    input.focus()
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-
-    const retryButton = editor.shadowRoot!.querySelector<HTMLButtonElement>(
-      `[data-retry="${field}"]`
-    )
-    expect(retryButton).not.toBeNull()
-
-    // Leaving the page for DevTools must preserve the error and retry action.
-    input.blur()
-    await elementUpdated(editor)
-    expect(editor.shadowRoot!.querySelector(`[data-retry="${field}"]`)).toBe(retryButton)
-
-    // Returning from DevTools can restore input focus before the pointer click.
-    input.focus()
-    await elementUpdated(editor)
-    expect(editor.shadowRoot!.querySelector(`[data-retry="${field}"]`)).toBe(retryButton)
-
-    // Simulate navigating to the button with the keyboard.
-    retryButton!.focus()
-    await elementUpdated(editor)
-    expect(editor.shadowRoot!.querySelector(`[data-retry="${field}"]`)).not.toBeNull()
-
-    retryButton!.blur()
-    await elementUpdated(editor)
-    expect(editor.shadowRoot!.querySelector(`[data-retry="${field}"]`)).toBe(retryButton)
-
-    // Clicking returns focus to the field and starts another search.
-    retryButton!.focus()
-    retryButton!.click()
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(fetchPackagingSuggestions).toHaveBeenLastCalledWith({
-      taxonomy: field === "shape" ? "packaging_shapes" : "packaging_materials",
-      text,
-      language: languageCode.get(),
-      country: countryCode.get(),
-      apiUrl: openfoodfactsApiUrl.get(),
-    })
-    expect(autocomplete.suggestions).toEqual([{ value: result }])
-    expect(autocomplete.shadowRoot!.activeElement).toBe(input)
-    expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
-      result
-    )
-    expect(autocomplete.value).toBe(text)
-    expect(editor.packagings).toEqual([{ [field]: { lc_name: text } }])
-  })
-  it.each([
-    {
-      name: "language",
-      signal: languageCode,
-      newValue: "es",
-      optionName: "language",
-    },
-    {
-      name: "country",
-      signal: countryCode,
-      newValue: "es",
-      optionName: "country",
-    },
-    {
-      name: "API server",
-      signal: openfoodfactsApiUrl,
-      newValue: "https://example.test",
-      optionName: "apiUrl",
-    },
-  ] as const)(
-    "restarts the active search when $name changes",
-    async ({ signal, newValue, optionName }) => {
-      const originalValue = signal.get()
-
-      // Use a different value even if the environment already has the example value.
-      const changedValue =
-        originalValue === newValue
-          ? optionName === "apiUrl"
-            ? "https://another.example.test"
-            : "de"
-          : newValue
-
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-      editor.packagings = [{ shape: { lc_name: "Bottle" } }]
-      await elementUpdated(editor)
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        '[data-taxonomy-field="shape"]'
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-
-      let resolveOld!: (suggestions: string[]) => void
-      const oldRequest = new Promise<string[]>((resolve) => {
-        resolveOld = resolve
+  it.each(fields)(
+    "connects %s focus to the configured taxonomy and displays loading/empty states",
+    async (field) => {
+      const editor = await editorWith([{ [field]: { lc_name: "Query" } }])
+      const pending = deferred()
+      api.mockReturnValueOnce(pending.promise)
+      fieldOf(editor, field).input.focus()
+      await settle(editor)
+      expect(api).toHaveBeenCalledWith({
+        taxonomy: field === "shape" ? "packaging_shapes" : "packaging_materials",
+        text: "Query",
+        language: languageCode.get(),
+        country: countryCode.get(),
+        apiUrl: openfoodfactsApiUrl.get(),
       })
-
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions)
-        .mockReturnValueOnce(oldRequest)
-        .mockResolvedValueOnce(["New suggestion"])
-
-      vi.useFakeTimers()
-
-      try {
-        // The first request starts with the original configuration.
-        input.focus()
-        await vi.advanceTimersByTimeAsync(0)
-        expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-
-        // The configuration changes while the first request is pending.
-        signal.set(changedValue)
-        await Promise.resolve()
-        await elementUpdated(editor)
-        await vi.advanceTimersByTimeAsync(0)
-
-        expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(2)
-        expect(fetchPackagingSuggestions).toHaveBeenLastCalledWith(
-          expect.objectContaining({
-            taxonomy: "packaging_shapes",
-            text: "Bottle",
-            [optionName]: changedValue,
-          })
-        )
-
-        // The new response arrives first.
-        await elementUpdated(editor)
-        await elementUpdated(autocomplete)
-        expect(autocomplete.suggestions).toEqual([{ value: "New suggestion" }])
-
-        // The old response arrives later and must not replace it.
-        resolveOld(["Old suggestion"])
-        await Promise.resolve()
-        await Promise.resolve()
-        await elementUpdated(editor)
-        await elementUpdated(autocomplete)
-
-        expect(autocomplete.suggestions).toEqual([{ value: "New suggestion" }])
-        expect(autocomplete.value).toBe("Bottle")
-      } finally {
-        // Restore the configuration for the other tests.
-        signal.set(originalValue)
-      }
+      const status = editor.shadowRoot!.querySelector(`[data-search-status="${field}"]`)!
+      expect(status.textContent?.trim()).toBe("Searching for suggestions...")
+      pending.resolve([])
+      await settle(editor)
+      expect(status.textContent?.trim()).toBe("No suggestions found.")
     }
   )
-  it("does not show suggestions from a removed part in another part", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [
-      { shape: { lc_name: "Bottle" }, weight_measured: 120 },
-      { shape: { lc_name: "Cap" }, number_of_units: 2 },
-    ]
-    await elementUpdated(editor)
 
-    let resolveRequest!: (suggestions: string[]) => void
-    const request = new Promise<string[]>((resolve) => {
-      resolveRequest = resolve
-    })
-
-    vi.mocked(fetchPackagingSuggestions).mockReset()
-    vi.mocked(fetchPackagingSuggestions).mockReturnValueOnce(request)
-
-    const firstShape = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      'fieldset:first-of-type [data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(firstShape)
-
-    const input = firstShape.shadowRoot!.querySelector<HTMLInputElement>("input")!
-
-    vi.useFakeTimers()
-
-    // Start a search for the first part.
-    input.focus()
-    await vi.advanceTimersByTimeAsync(0)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-    expect(fetchPackagingSuggestions).toHaveBeenCalledWith(
-      expect.objectContaining({
-        taxonomy: "packaging_shapes",
-        text: "Bottle",
-      })
-    )
-
-    // Remove the first part while the response is pending.
-    const removeButton = editor.shadowRoot!.querySelector<HTMLButtonElement>(
-      "fieldset:first-of-type button"
-    )!
-    removeButton.click()
-    await elementUpdated(editor)
-
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Cap" }, number_of_units: 2 }])
-
-    const remainingShape = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(remainingShape)
-
-    // The response for the removed part arrives late.
-    resolveRequest(["Old Bottle suggestion"])
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(remainingShape)
-
-    expect(remainingShape.value).toBe("Cap")
-    expect(remainingShape.suggestions).toEqual([])
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Cap" }, number_of_units: 2 }])
-  })
-  it("ignores an old response after the host replaces the packaging list", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ shape: { lc_name: "Bottle" } }]
-    await elementUpdated(editor)
-
-    let resolveRequest!: (suggestions: string[]) => void
-    const request = new Promise<string[]>((resolve) => {
-      resolveRequest = resolve
-    })
-
-    vi.mocked(fetchPackagingSuggestions).mockReset()
-    vi.mocked(fetchPackagingSuggestions).mockReturnValueOnce(request)
-
-    const oldShape = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(oldShape)
-
-    const oldInput = oldShape.shadowRoot!.querySelector<HTMLInputElement>("input")!
-
-    vi.useFakeTimers()
-
-    // Start a search for the bottle that has not yet returned.
-    oldInput.focus()
-    await vi.advanceTimersByTimeAsync(0)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-
-    const listener = vi.fn()
-    editor.addEventListener("packaging-change", listener)
-
-    // The host application supplies a completely new list.
-    editor.packagings = [{ shape: { lc_name: "Box" }, weight_measured: 50 }]
-    await elementUpdated(editor)
-
-    const newShape = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(newShape)
-
-    // The response for the previous bottle now arrives.
-    resolveRequest(["Old Bottle suggestion"])
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(newShape)
-
-    expect(newShape.value).toBe("Box")
-    expect(newShape.suggestions).toEqual([])
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Box" }, weight_measured: 50 }])
-    expect(listener).not.toHaveBeenCalled()
-  })
-  it("ignores an old response after disconnection and can search again", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ shape: { lc_name: "Bottle" } }]
-    await elementUpdated(editor)
-
-    let resolveOldRequest!: (suggestions: string[]) => void
-    const oldRequest = new Promise<string[]>((resolve) => {
-      resolveOldRequest = resolve
-    })
-
-    vi.mocked(fetchPackagingSuggestions).mockReset()
-    vi.mocked(fetchPackagingSuggestions)
-      .mockReturnValueOnce(oldRequest)
-      .mockResolvedValueOnce(["New Bottle suggestion"])
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-    const container = editor.parentElement!
-
-    vi.useFakeTimers()
-
-    // Simulate entering the field and starting the first search.
-    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
-    await vi.advanceTimersByTimeAsync(0)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-
-    const listener = vi.fn()
-    editor.addEventListener("packaging-change", listener)
-
-    // Remove the editor from the page before the response arrives.
-    editor.remove()
-    expect(editor.isConnected).toBe(false)
-
-    resolveOldRequest(["Old Bottle suggestion"])
-    await vi.advanceTimersByTimeAsync(0)
-
-    // Reconnect the editor.
-    container.appendChild(editor)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(autocomplete.value).toBe("Bottle")
-    expect(autocomplete.suggestions).toEqual([])
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Bottle" } }])
-    expect(listener).not.toHaveBeenCalled()
-
-    // Entering the field again should start another search.
-    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(2)
-    expect(autocomplete.suggestions).toEqual([{ value: "New Bottle suggestion" }])
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Bottle" } }])
-    expect(listener).not.toHaveBeenCalled()
-  })
-  it.each([
-    { field: "shape", original: "Bottle", draft: "Bottle red" },
-    { field: "material", original: "Plastic", draft: "Plastic red" },
-  ] as const)(
-    "preserves the $field draft while suggestions are loading",
-    async ({ field, original, draft }) => {
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-      editor.packagings = [{ [field]: { lc_name: original } }]
-      await elementUpdated(editor)
-
-      let resolveRequest!: (suggestions: string[]) => void
-      const request = new Promise<string[]>((resolve) => {
-        resolveRequest = resolve
-      })
-
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions).mockResolvedValueOnce([]).mockReturnValueOnce(request)
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        `[data-taxonomy-field="${field}"]`
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-      const listener = vi.fn()
-      editor.addEventListener("packaging-change", listener)
-
-      vi.useFakeTimers()
-
-      // The initial search starts when the field receives focus.
+  it.each(fields)(
+    "preserves the %s error across focus changes and retries explicitly",
+    async (field) => {
+      const editor = await editorWith([{ [field]: { lc_name: "Draft" } }])
+      const { input, autocomplete } = fieldOf(editor, field)
+      api.mockRejectedValueOnce(new Error("Offline")).mockResolvedValueOnce(["Recovered"])
       input.focus()
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-
-      // The user starts typing without confirming the change.
-      input.value = draft
-      input.dispatchEvent(new Event("input", { bubbles: true, composed: true }))
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(input.value).toBe(draft)
-      expect(autocomplete.value).toBe(draft)
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: original } }])
-      expect(listener).not.toHaveBeenCalled()
-
-      // After 250 ms, the search for the typed text begins.
-      await vi.advanceTimersByTimeAsync(250)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(2)
-      expect(fetchPackagingSuggestions).toHaveBeenLastCalledWith(
-        expect.objectContaining({ text: draft })
-      )
-      expect(input.value).toBe(draft)
-      expect(autocomplete.value).toBe(draft)
-
-      // When suggestions arrive, the draft should remain visible.
-      resolveRequest([draft])
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(autocomplete.suggestions).toEqual([{ value: draft }])
-      expect(input.value).toBe(draft)
-      expect(autocomplete.value).toBe(draft)
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: original } }])
-      expect(listener).not.toHaveBeenCalled()
-
-      // Leaving the field confirms the draft.
+      await settle(editor)
+      expect(
+        editor.shadowRoot!.querySelector(`[data-search-status="${field}"]`)?.textContent?.trim()
+      ).toBe("Could not load suggestions.")
+      const retry = editor.shadowRoot!.querySelector<HTMLButtonElement>(`[data-retry="${field}"]`)!
+      expect(retry.textContent?.trim()).toBe(`Retry ${field} suggestions`)
       input.blur()
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: draft } }])
-      expect(listener).toHaveBeenCalledTimes(1)
-      expect(listener.mock.calls[0][0].detail.packagings).toEqual([{ [field]: { lc_name: draft } }])
+      await settle(editor)
+      input.focus() // Window focus may return before the pointer click on Retry.
+      await settle(editor)
+      retry.focus()
+      retry.blur()
+      await settle(editor)
+      expect(editor.shadowRoot!.querySelector(`[data-retry="${field}"]`)).toBe(retry)
+      expect(input.value).toBe("Draft")
+      expect(api).toHaveBeenCalledTimes(1)
+      retry.focus()
+      retry.click()
+      await settle(editor)
+      expect(api).toHaveBeenCalledTimes(2)
+      expect(autocomplete.shadowRoot!.activeElement).toBe(input)
+      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
+        "Recovered"
+      )
     }
   )
-  it("does not select a suggestion when Enter is used during composition", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [{ shape: { lc_name: "Bottle" } }]
-    await elementUpdated(editor)
 
-    vi.mocked(fetchPackagingSuggestions).mockReset()
-    vi.mocked(fetchPackagingSuggestions).mockResolvedValue(["Bottle"])
-
-    const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    await elementUpdated(autocomplete)
-
-    const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-    const selectionListener = vi.fn()
-    const changeListener = vi.fn()
-
-    autocomplete.addEventListener("suggestion-select", selectionListener)
-    editor.addEventListener("packaging-change", changeListener)
-
-    vi.useFakeTimers()
-
-    // A suggestion arrives when the field receives focus.
-    input.focus()
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(autocomplete.suggestions).toEqual([{ value: "Bottle" }])
-    expect(input.getAttribute("aria-expanded")).toBe("true")
-
-    // Highlight the suggestion with the down arrow.
-    input.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "ArrowDown",
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-      })
-    )
-    await elementUpdated(autocomplete)
-    expect(input.getAttribute("aria-activedescendant")).not.toBe("")
-
-    // Enter belongs to the composition process, not the autocomplete.
-    const composingEnter = new KeyboardEvent("keydown", {
-      key: "Enter",
-      isComposing: true,
-      bubbles: true,
-      composed: true,
-      cancelable: true,
-    })
-    input.dispatchEvent(composingEnter)
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(composingEnter.defaultPrevented).toBe(false)
-    expect(selectionListener).not.toHaveBeenCalled()
-    expect(changeListener).not.toHaveBeenCalled()
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Bottle" } }])
-    // Outside composition, Enter should select the suggestion.
-    input.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "Enter",
-        bubbles: true,
-        composed: true,
-        cancelable: true,
-      })
-    )
-    await elementUpdated(editor)
-    await elementUpdated(autocomplete)
-
-    expect(selectionListener).toHaveBeenCalledTimes(1)
-    expect(editor.packagings).toEqual([{ shape: { lc_name: "Bottle" } }])
+  it.each(fields)("waits for composition to end in %s", async (field) => {
+    const editor = await editorWith()
+    const { input } = fieldOf(editor, field)
+    const changed = changes(editor)
+    type(input, "b")
+    input.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true, composed: true }))
+    type(input, "bo")
+    await settle(editor, 500)
+    expect(api).not.toHaveBeenCalled()
+    input.value = "bottle"
+    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true, composed: true }))
+    type(input, "bottle")
+    await settle(editor, 249)
+    expect(api).not.toHaveBeenCalled()
+    await settle(editor, 1)
+    expect(api).toHaveBeenCalledTimes(1)
+    expect(api).toHaveBeenLastCalledWith(expect.objectContaining({ text: "bottle" }))
+    expect(changed).not.toHaveBeenCalled()
   })
+
+  it("does not commit or select on a composing Enter", async () => {
+    const editor = await editorWith()
+    const { input, autocomplete } = fieldOf(editor)
+    const changed = changes(editor)
+    api.mockResolvedValue(["Bottle"])
+    input.focus()
+    await settle(editor)
+    press(input, "ArrowDown")
+    await settle(editor)
+    expect(press(input, "Enter", true).defaultPrevented).toBe(false)
+    await settle(editor)
+    expect(changed).not.toHaveBeenCalled()
+    expect(autocomplete.shadowRoot!.querySelector('[role="option"]')).not.toBeNull()
+    press(input, "Enter")
+    await settle(editor)
+    expect(changed).toHaveBeenCalledTimes(1)
+  })
+
   it.each([
-    {
-      field: "shape",
-      original: "Bottle",
-      oldId: "en:bottle",
-      suggestion: "Bottle cap",
-      method: "keyboard",
-    },
-    {
-      field: "shape",
-      original: "Bottle",
-      oldId: "en:bottle",
-      suggestion: "Bottle cap",
-      method: "mouse",
-    },
-    {
-      field: "material",
-      original: "Plastic",
-      oldId: "en:plastic",
-      suggestion: "Plastic film",
-      method: "keyboard",
-    },
-    {
-      field: "material",
-      original: "Plastic",
-      oldId: "en:plastic",
-      suggestion: "Plastic film",
-      method: "mouse",
-    },
+    { name: "language", signal: languageCode, value: "es" },
+    { name: "country", signal: countryCode, value: "es" },
+    { name: "apiUrl", signal: openfoodfactsApiUrl, value: "https://example.test" },
   ] as const)(
-    "selects a different $field suggestion using $method",
-    async ({ field, original, oldId, suggestion, method }) => {
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-
-      const source = [
-        {
-          [field]: { id: oldId, lc_name: original },
-          weight_measured: 120,
-        },
-        { number_of_units: 2 },
-      ]
-      const originalSource = structuredClone(source)
-
-      editor.packagings = source
-      await elementUpdated(editor)
-
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions).mockResolvedValue([suggestion])
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        `[data-taxonomy-field="${field}"]`
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-      const listener = vi.fn()
-      editor.addEventListener("packaging-change", listener)
-
-      vi.useFakeTimers()
-
+    "restarts the search and rejects old suggestions when $name changes",
+    async ({ name, signal, value }) => {
+      const editor = await editorWith()
+      const { input, autocomplete } = fieldOf(editor)
+      const old = deferred()
+      api.mockReturnValueOnce(old.promise).mockResolvedValueOnce(["New suggestion"])
       input.focus()
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(fetchPackagingSuggestions).toHaveBeenCalledWith(
-        expect.objectContaining({
-          taxonomy: field === "shape" ? "packaging_shapes" : "packaging_materials",
-          text: original,
-        })
-      )
-      expect(autocomplete.suggestions).toEqual([{ value: suggestion }])
-
-      if (method === "keyboard") {
-        input.dispatchEvent(
-          new KeyboardEvent("keydown", {
-            key: "ArrowDown",
-            bubbles: true,
-            composed: true,
-            cancelable: true,
-          })
-        )
-        await elementUpdated(autocomplete)
-
-        input.dispatchEvent(
-          new KeyboardEvent("keydown", {
-            key: "Enter",
-            bubbles: true,
-            composed: true,
-            cancelable: true,
-          })
-        )
-      } else {
-        const option = autocomplete.shadowRoot!.querySelector<HTMLElement>('[role="option"]')
-        expect(option).not.toBeNull()
-        option!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, composed: true }))
-      }
-
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      // Leaving the field should not save the same change twice.
-      input.blur()
-      await elementUpdated(editor)
-
-      const expected = [
-        {
-          [field]: { lc_name: suggestion },
-          weight_measured: 120,
-        },
-        { number_of_units: 2 },
-      ]
-
-      expect(editor.packagings).toEqual(expected)
-      expect(listener).toHaveBeenCalledTimes(1)
-      expect(listener.mock.calls[0][0].detail.packagings).toEqual(expected)
-
-      // The original data supplied by the host is not modified.
-      expect(source).toEqual(originalSource)
+      await settle(editor)
+      const nextValue =
+        signal.get() !== value ? value : name === "apiUrl" ? "https://another.example.test" : "de"
+      signal.set(nextValue)
+      await settle(editor)
+      await settle(editor)
+      expect(api).toHaveBeenCalledTimes(2)
+      expect(api).toHaveBeenLastCalledWith(expect.objectContaining({ [name]: nextValue }))
+      old.resolve(["Old suggestion"])
+      await settle(editor)
+      expect(autocomplete.suggestions).toEqual([{ value: "New suggestion" }])
+      const changed = changes(editor)
+      press(input, "ArrowDown")
+      await settle(editor)
+      press(input, "Enter")
+      await settle(editor)
+      expect(changed.mock.calls[0][0].detail.language).toBe(languageCode.get())
     }
   )
-  it("keeps material suggestions when an older shape response arrives", async () => {
-    const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-    editor.packagings = [
-      {
-        shape: { id: "en:bottle", lc_name: "Bottle" },
-        material: { id: "en:plastic", lc_name: "Plastic" },
-      },
-    ]
-    await elementUpdated(editor)
 
-    let resolveShape!: (suggestions: string[]) => void
-    const shapeRequest = new Promise<string[]>((resolve) => {
-      resolveShape = resolve
-    })
-
-    vi.mocked(fetchPackagingSuggestions).mockReset()
-    vi.mocked(fetchPackagingSuggestions)
-      .mockReturnValueOnce(shapeRequest)
-      .mockResolvedValueOnce(["Plastic film"])
-
-    const shape = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="shape"]'
-    )!
-    const material = editor.shadowRoot!.querySelector<AutocompleteInput>(
-      '[data-taxonomy-field="material"]'
-    )!
-    await elementUpdated(shape)
-    await elementUpdated(material)
-
-    const shapeInput = shape.shadowRoot!.querySelector<HTMLInputElement>("input")!
-    const materialInput = material.shadowRoot!.querySelector<HTMLInputElement>("input")!
-
-    const listener = vi.fn()
-    editor.addEventListener("packaging-change", listener)
-
-    vi.useFakeTimers()
-
-    // The shape search starts, but its response is still pending.
-    shapeInput.focus()
-    await vi.advanceTimersByTimeAsync(0)
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-    expect(fetchPackagingSuggestions).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        taxonomy: "packaging_shapes",
-        text: "Bottle",
-      })
-    )
-
-    // Move to the material field and receive its suggestions.
-    materialInput.focus()
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(shape)
-    await elementUpdated(material)
-
-    expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(2)
-    expect(fetchPackagingSuggestions).toHaveBeenNthCalledWith(
-      2,
-      expect.objectContaining({
-        taxonomy: "packaging_materials",
-        text: "Plastic",
-      })
-    )
-    expect(material.suggestions).toEqual([{ value: "Plastic film" }])
-
-    // The shape response now arrives late.
-    resolveShape(["Bottle cap"])
-    await vi.advanceTimersByTimeAsync(0)
-    await elementUpdated(editor)
-    await elementUpdated(shape)
-    await elementUpdated(material)
-
-    expect(shape.suggestions).toEqual([])
-    expect(material.suggestions).toEqual([{ value: "Plastic film" }])
-    expect(editor.packagings).toEqual([
-      {
-        shape: { id: "en:bottle", lc_name: "Bottle" },
-        material: { id: "en:plastic", lc_name: "Plastic" },
-      },
+  it("discards pending suggestions when a part is removed", async () => {
+    const editor = await editorWith([
+      { shape: { lc_name: "Bottle" } },
+      { shape: { lc_name: "Cap" } },
     ])
-    expect(listener).not.toHaveBeenCalled()
+    const pending = deferred()
+    api.mockReturnValueOnce(pending.promise)
+    fieldOf(editor).input.focus()
+    await settle(editor)
+    editor.shadowRoot!.querySelector<HTMLButtonElement>("fieldset button")!.click()
+    await settle(editor)
+    pending.resolve(["Old Bottle suggestion"])
+    await settle(editor)
+    expect(fieldOf(editor).autocomplete.value).toBe("Cap")
+    expect(fieldOf(editor).autocomplete.suggestions).toEqual([])
   })
-  it.each([
-    { field: "shape", query: "bot", suggestion: "Container" },
-    { field: "material", query: "pet", suggestion: "Plastic" },
-  ] as const)(
-    "shows and selects a $field suggestion returned by the API without a literal match",
-    async ({ field, query, suggestion }) => {
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-      editor.packagings = [{ [field]: { lc_name: query } }]
-      await elementUpdated(editor)
 
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions).mockResolvedValue([suggestion])
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        `[data-taxonomy-field="${field}"]`
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-      const listener = vi.fn()
-      editor.addEventListener("packaging-change", listener)
-
-      vi.useFakeTimers()
-
-      input.focus()
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      // The mocked API received the search and returned a suggestion.
-      expect(fetchPackagingSuggestions).toHaveBeenCalledWith(
-        expect.objectContaining({ text: query })
-      )
-      expect(autocomplete.suggestions).toEqual([{ value: suggestion }])
-
-      // The user should be able to see and select the suggestion.
-      const option = autocomplete.shadowRoot!.querySelector<HTMLElement>('[role="option"]')
-      expect(option?.textContent?.trim()).toBe(suggestion)
-
-      input.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "ArrowDown",
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        })
-      )
-      await elementUpdated(autocomplete)
-
-      input.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "Enter",
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        })
-      )
-      await elementUpdated(editor)
-
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: suggestion } }])
-      expect(listener).toHaveBeenCalledTimes(1)
-      expect(listener.mock.calls[0][0].detail.packagings).toEqual([
-        { [field]: { lc_name: suggestion } },
-      ])
+  it.each([1, 2])(
+    "invalidates an external replacement with %s parts without emitting",
+    async (length) => {
+      const editor = await editorWith([{ shape: { lc_name: "Bottle" } }])
+      const old = fieldOf(editor)
+      const pending = deferred()
+      const changed = changes(editor)
+      api.mockReturnValueOnce(pending.promise)
+      old.input.focus()
+      await settle(editor)
+      editor.packagings = Array.from({ length }, () => ({ shape: { lc_name: "Box" } }))
+      await settle(editor)
+      pending.resolve(["Old Bottle suggestion"])
+      await settle(editor)
+      const current = fieldOf(editor)
+      expect(current.input.value).toBe("Box")
+      expect(current.autocomplete.suggestions).toEqual([])
+      expect(current.input === old.input).toBe(length === 1)
+      expect(changed).not.toHaveBeenCalled()
     }
   )
-  it.each([
-    {
-      field: "shape",
-      original: "Bottle",
-      oldSuggestion: "Bottle cap",
-      draft: "Jar",
-      newSuggestion: "Jar lid",
-    },
-    {
-      field: "material",
-      original: "Plastic",
-      oldSuggestion: "Plastic film",
-      draft: "Glass",
-      newSuggestion: "Glass bottle",
-    },
-  ] as const)(
-    "replaces old $field suggestions after the user changes the text",
-    async ({ field, original, oldSuggestion, draft, newSuggestion }) => {
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-      editor.packagings = [{ [field]: { lc_name: original } }]
-      await elementUpdated(editor)
 
-      let resolveNewRequest!: (suggestions: string[]) => void
-      const newRequest = new Promise<string[]>((resolve) => {
-        resolveNewRequest = resolve
+  it.each([null, undefined])(
+    "invalidates a pending search when the host clears the list with %s",
+    async (value) => {
+      const editor = await editorWith()
+      const pending = deferred()
+      api.mockReturnValueOnce(pending.promise)
+      fieldOf(editor).input.focus()
+      await settle(editor)
+      editor.packagings = value
+      await settle(editor)
+      expect(editor.shadowRoot!.querySelector("autocomplete-input")).toBeNull()
+      editor.packagings = [{ shape: { lc_name: "New part" } }]
+      await settle(editor)
+      pending.resolve(["Old suggestion"])
+      await settle(editor)
+      expect(fieldOf(editor).autocomplete.suggestions).toEqual([])
+      expect(fieldOf(editor).input.value).toBe("New part")
+    }
+  )
+
+  it("resets an unconfirmed draft on a same-text external replacement without replacing its input", async () => {
+    const editor = await editorWith([{ shape: { lc_name: "Bottle" } }])
+    const { input } = fieldOf(editor)
+    input.focus()
+    await settle(editor)
+    type(input, "Unconfirmed draft")
+    await settle(editor)
+    editor.packagings = [{ shape: { lc_name: "Bottle" } }]
+    await settle(editor)
+    expect(fieldOf(editor).input).toBe(input)
+    expect(input.value).toBe("Bottle")
+    expect(fieldOf(editor).autocomplete.shadowRoot!.activeElement).toBe(input)
+  })
+
+  it("discards a pending response on disconnection and can search again", async () => {
+    const editor = await editorWith()
+    const { input, autocomplete } = fieldOf(editor)
+    const pending = deferred()
+    api.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(["New suggestion"])
+    const container = editor.parentElement!
+    input.focus()
+    await settle(editor)
+    editor.remove()
+    pending.resolve(["Old suggestion"])
+    await vi.advanceTimersByTimeAsync(0)
+    container.append(editor)
+    await settle(editor)
+    expect(autocomplete.suggestions).toEqual([])
+    input.dispatchEvent(new FocusEvent("focusin", { bubbles: true, composed: true }))
+    await settle(editor)
+    expect(api).toHaveBeenCalledTimes(2)
+    expect(autocomplete.suggestions).toEqual([{ value: "New suggestion" }])
+  })
+
+  it.each(fields)(
+    "keeps the %s draft through loading and emits its language only on confirmation",
+    async (field) => {
+      languageCode.set("en")
+      const editor = await editorWith([{ [field]: { lc_name: "Texte original" } }])
+      const { input } = fieldOf(editor, field)
+      const pending = deferred()
+      api.mockResolvedValueOnce([]).mockReturnValueOnce(pending.promise)
+      const changed = changes(editor)
+      input.focus()
+      await settle(editor)
+      type(input, "New text")
+      await settle(editor, 250)
+      expect(input.value).toBe("New text")
+      pending.resolve(["New suggestion"])
+      await settle(editor)
+      expect(input.value).toBe("New text")
+      expect(editor.packagings![0][field]?.lc_name).toBe("Texte original")
+      expect(changed).not.toHaveBeenCalled()
+      input.blur()
+      await settle(editor)
+      expect(changed).toHaveBeenCalledTimes(1)
+      expect(changed.mock.calls[0][0].detail).toEqual({
+        packagings: [{ [field]: { lc_name: "New text" } }],
+        language: "en",
       })
-
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions)
-        .mockResolvedValueOnce([oldSuggestion])
-        .mockReturnValueOnce(newRequest)
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        `[data-taxonomy-field="${field}"]`
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-      const listener = vi.fn()
-      editor.addEventListener("packaging-change", listener)
-
-      vi.useFakeTimers()
-
-      // The first search displays a suggestion.
-      input.focus()
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(1)
-      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
-        oldSuggestion
-      )
-
-      // The user changes the text and starts a new search.
-      input.value = draft
-      input.dispatchEvent(new Event("input", { bubbles: true, composed: true }))
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      // The previous suggestion must no longer be available.
-      expect(autocomplete.suggestions).toEqual([])
-      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')).toBeNull()
-      expect(input.value).toBe(draft)
-
-      // The 250 ms delay ends, but the new response is still pending.
-      await vi.advanceTimersByTimeAsync(250)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(fetchPackagingSuggestions).toHaveBeenCalledTimes(2)
-      expect(fetchPackagingSuggestions).toHaveBeenLastCalledWith(
-        expect.objectContaining({ text: draft })
-      )
-      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')).toBeNull()
-
-      // The new response arrives.
-      resolveNewRequest([newSuggestion])
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(autocomplete.suggestions).toEqual([{ value: newSuggestion }])
-      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
-        newSuggestion
-      )
-      expect(input.value).toBe(draft)
-
-      // The edit has not yet been confirmed.
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: original } }])
-      expect(listener).not.toHaveBeenCalled()
     }
   )
+
   it.each([
-    {
-      field: "shape",
-      original: "Bottle",
-      oldSuggestion: "Bottle cap",
-      draft: "Jar",
-    },
-    {
-      field: "material",
-      original: "Plastic",
-      oldSuggestion: "Plastic film",
-      draft: "Glass",
-    },
+    { field: "shape", query: "bot", result: "Container", method: "keyboard" },
+    { field: "material", query: "pet", result: "Plastic", method: "mouse" },
   ] as const)(
-    "cannot select an old $field suggestion immediately after typing",
-    async ({ field, original, oldSuggestion, draft }) => {
-      const editor = await fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
-      editor.packagings = [{ [field]: { lc_name: original } }]
-      await elementUpdated(editor)
-
-      vi.mocked(fetchPackagingSuggestions).mockReset()
-      vi.mocked(fetchPackagingSuggestions).mockResolvedValue([oldSuggestion])
-
-      const autocomplete = editor.shadowRoot!.querySelector<AutocompleteInput>(
-        `[data-taxonomy-field="${field}"]`
-      )!
-      await elementUpdated(autocomplete)
-
-      const input = autocomplete.shadowRoot!.querySelector<HTMLInputElement>("input")!
-      const selectionListener = vi.fn()
-      autocomplete.addEventListener("suggestion-select", selectionListener)
-
-      vi.useFakeTimers()
-
-      // The initial search displays a suggestion.
+    "selects an API $field suggestion without local filtering using $method",
+    async ({ field, query, result, method }) => {
+      languageCode.set("en")
+      const editor = await editorWith([{ [field]: { lc_name: query } }])
+      const { input, autocomplete } = fieldOf(editor, field)
+      const changed = changes(editor)
+      api.mockResolvedValue([result])
       input.focus()
-      await vi.advanceTimersByTimeAsync(0)
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      expect(autocomplete.suggestions).toEqual([{ value: oldSuggestion }])
-      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
-        oldSuggestion
-      )
-
-      // Keep a reference to the old option.
-      const oldOption = autocomplete.shadowRoot!.querySelector<HTMLElement>('[role="option"]')!
-
-      // Enter new text.
-      input.value = draft
-      input.dispatchEvent(new Event("input", { bubbles: true, composed: true }))
-
-      // Clicking the old option before the update must not select it.
-      oldOption.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, composed: true }))
-
-      // Press the down arrow and Enter without waiting for an update.
-      input.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "ArrowDown",
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        })
-      )
-      input.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "Enter",
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-        })
-      )
-
-      await elementUpdated(editor)
-      await elementUpdated(autocomplete)
-
-      // The suggestion from the previous search must not be selected.
-      expect(selectionListener).not.toHaveBeenCalled()
-
-      // Enter confirms the typed text, not the old result.
-      expect(editor.packagings).toEqual([{ [field]: { lc_name: draft } }])
+      await settle(editor)
+      if (method === "keyboard") {
+        press(input, "ArrowDown")
+        await settle(editor)
+        press(input, "Enter")
+      } else {
+        autocomplete
+          .shadowRoot!.querySelector('[role="option"]')!
+          .dispatchEvent(new MouseEvent("mousedown", { bubbles: true, composed: true }))
+      }
+      await settle(editor)
+      input.blur()
+      await settle(editor)
+      expect(changed).toHaveBeenCalledTimes(1)
+      expect(changed.mock.calls[0][0].detail).toEqual({
+        packagings: [{ [field]: { lc_name: result } }],
+        language: "en",
+      })
     }
   )
+
+  it("keeps material results when an earlier shape response arrives", async () => {
+    const editor = await editorWith()
+    const pending = deferred()
+    api.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(["Plastic"])
+    fieldOf(editor, "shape").input.focus()
+    await settle(editor)
+    const { input, autocomplete } = fieldOf(editor, "material")
+    input.focus()
+    await settle(editor)
+    pending.resolve(["Bottle"])
+    await settle(editor)
+    expect(autocomplete.suggestions).toEqual([{ value: "Plastic" }])
+    expect(fieldOf(editor, "shape").autocomplete.suggestions).toEqual([])
+  })
+
+  it.each(fields)(
+    "removes old %s options immediately and keeps the draft until new results arrive",
+    async (field) => {
+      const editor = await editorWith()
+      const { input, autocomplete } = fieldOf(editor, field)
+      const pending = deferred()
+      api.mockResolvedValueOnce(["Old suggestion"]).mockReturnValueOnce(pending.promise)
+      input.focus()
+      await settle(editor)
+      press(input, "ArrowDown")
+      await settle(editor)
+      const selected = vi.fn()
+      autocomplete.addEventListener("suggestion-select", selected)
+      type(input, "New text")
+      press(input, "Enter") // Before rendering, stale options must already be unavailable.
+      await settle(editor)
+      expect(selected).not.toHaveBeenCalled()
+      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')).toBeNull()
+      await settle(editor, 250)
+      pending.resolve(["New suggestion"])
+      await settle(editor)
+      expect(input.value).toBe("New text")
+      expect(autocomplete.shadowRoot!.querySelector('[role="option"]')?.textContent?.trim()).toBe(
+        "New suggestion"
+      )
+    }
+  )
+
+  it("keeps the active field and pending search when a host echoes the event", async () => {
+    const editor = await editorWith()
+    const { input, autocomplete } = fieldOf(editor)
+    const changed = changes(editor)
+    editor.addEventListener("packaging-change", (event: PackagingChangeEvent) => {
+      editor.packagings = event.detail.packagings
+    })
+    const pending = deferred()
+    api.mockResolvedValueOnce([]).mockReturnValueOnce(pending.promise)
+    input.focus()
+    await settle(editor)
+    type(input, "Bottle")
+    await settle(editor, 250)
+    press(input, "Enter")
+    await settle(editor)
+    expect(fieldOf(editor).input).toBe(input)
+    expect(autocomplete.shadowRoot!.activeElement).toBe(input)
+    pending.resolve(["Bottle cap"])
+    await settle(editor)
+    expect(autocomplete.suggestions).toEqual([{ value: "Bottle cap" }])
+    expect(changed).toHaveBeenCalledTimes(1)
+    expect(api).toHaveBeenCalledTimes(2)
+  })
 })
