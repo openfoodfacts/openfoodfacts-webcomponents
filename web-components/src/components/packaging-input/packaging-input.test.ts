@@ -3,6 +3,7 @@ import { fixture, elementUpdated } from "@open-wc/testing/pure"
 import { html } from "lit"
 import { PackagingInput, type PackagingChangeEvent } from "./packaging-input"
 import type { AutocompleteInput } from "../shared/autocomplete-input"
+import { languageCode } from "../../signals/app"
 
 const makeEditor = () => fixture<PackagingInput>(html`<packaging-input></packaging-input>`)
 const inputs = (editor: PackagingInput) =>
@@ -47,6 +48,34 @@ describe("packaging-input", () => {
       expect(echoed).toHaveBeenCalledTimes(3)
     }
   )
+
+  it("includes the current editing language in edits, additions and removals", async () => {
+    const originalLanguage = languageCode.get()
+    try {
+      languageCode.set("en")
+      const editor = await makeEditor()
+      editor.packagings = [{ number_of_units: 1, shape: { id: "en:bottle", lc_name: "Bouteille" } }]
+      await elementUpdated(editor)
+      const changed = vi.fn<(event: PackagingChangeEvent) => void>()
+      editor.addEventListener("packaging-change", changed)
+      await edit(editor, "2")
+      expect(changed.mock.calls[0][0].detail).toEqual({
+        packagings: [{ number_of_units: 2, shape: { id: "en:bottle", lc_name: "Bouteille" } }],
+        language: "en",
+      })
+      languageCode.set("fr")
+      buttons(editor).at(-1)!.click()
+      await elementUpdated(editor)
+      buttons(editor)[1].click()
+      await elementUpdated(editor)
+      expect(changed.mock.calls.slice(1).map(([event]) => event.detail.language)).toEqual([
+        "fr",
+        "fr",
+      ])
+    } finally {
+      languageCode.set(originalLanguage)
+    }
+  })
 
   it("labels each part and its controls, including inputs inside shadow roots", async () => {
     const editor = await makeEditor()

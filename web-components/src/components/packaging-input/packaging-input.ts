@@ -23,6 +23,8 @@ import {
 
 export interface PackagingChangeEventDetail {
   packagings: PackagingComponent[]
+  /** UI editing language; existing labels are not translated. */
+  language: string
 }
 
 export type PackagingChangeEvent = CustomEvent<PackagingChangeEventDetail>
@@ -208,7 +210,7 @@ export class PackagingInput extends SignalWatcher(LitElement) {
     this.partKeys = keys
     this.packagings = next
     this.lastInternalPackagings = next
-    const detail = { packagings: structuredClone(next) }
+    const detail = { packagings: structuredClone(next), language: languageCode.get() }
     // Record the snapshot before dispatch: hosts may synchronously write it back.
     this.lastEmittedPackagings = detail.packagings
     this.dispatchEvent(

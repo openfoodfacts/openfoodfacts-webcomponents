@@ -13,6 +13,8 @@ editor.packagings = [{ number_of_units: 1, shape: { id: "en:bottle", lc_name: "B
 editor.addEventListener("packaging-change", (event: PackagingChangeEvent) => {
   // The host decides whether and how to persist this snapshot.
   const updatedParts = event.detail.packagings
+  const editingLanguage = event.detail.language
+  // Use editingLanguage when interpreting newly entered shape/material text.
 })
 document.body.append(editor)
 ```
@@ -30,7 +32,13 @@ document.body.append(editor)
   previous searches, even when they have the same length.
 - Adding a part appends `{}`. Removing a part removes only the selected item and
   can return the list to `[]`. Each action emits `packaging-change` with
-  `{ packagings }`. It bubbles and is composed.
+  `{ packagings, language }`. It bubbles and is composed.
+- `language` is the configured UI language at the time of the edit, also used for
+  taxonomy suggestions. Hosts should use it when interpreting newly entered text,
+  rather than assuming the product's language. It does not detect the language of
+  free text or translate existing labels: preserved fields may be in other languages.
+  Changing only units, adding or removing parts also includes this language context.
+  Hosts remain responsible for handling mixed-language data when saving.
 - After a valid user `change` to units, the component updates its own property and
   emits the same event. Unchanged or invalid edits do not emit. Empty units remove
   `number_of_units`.
