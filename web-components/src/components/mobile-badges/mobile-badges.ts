@@ -410,6 +410,12 @@ export class MobileBadges extends LitElement {
     if (this.hideImage) {
       return nothing
     }
+    const everyday = html`<span class="everyday">${msg("everyday")}</span>`
+    const foods = html`<span class="foods">${msg("foods")}</span>`
+    // Adjacent html placeholders can't be reordered in a translation, so the sentence uses tokens
+    const scan = msg("Scan your {everyday} {foods}")
+      .split(/(\{everyday\}|\{foods\})/)
+      .map((part) => (part === "{everyday}" ? everyday : part === "{foods}" ? foods : part))
     return html`
       <div class="logo-container">
         <img
@@ -420,10 +426,7 @@ export class MobileBadges extends LitElement {
         />
         <div id="footer_scan" style="display:block">
           <div id="footer_install_the_app">${msg("Install the app!")}</div>
-          <!-- TODO find fix to add text between span for translations ex for fr : "Scannez vos <span class="foods">aliments</span> de votre <span class="everyday">quotidien</span>" -->
-          ${msg(
-            html`Scan your <span class="everyday">everyday</span> <span class="foods">foods</span>`
-          )}
+          ${scan}
         </div>
       </div>
     `
