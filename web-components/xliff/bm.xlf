@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="translated">Datugu</target>
+        <target state="needs-translation">Close</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -1016,7 +1016,7 @@
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="translated">Dɛmɛ</target>
+        <target state="needs-translation">Support</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>

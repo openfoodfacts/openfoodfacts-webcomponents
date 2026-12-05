@@ -1080,9 +1080,9 @@
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
         <target state="translated"><x id="0" equiv-text="${fmtCount}"/> soutiens</target>
       </trans-unit>
-      <trans-unit id="sd8a0d0cc52fdaf39">
+      <trans-unit id="sd8a0d0cc52fdaf39" approved="yes">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="translated">jusqu'à <x id="0" equiv-text="${day}"/></target>
+        <target state="final">jusqu'au <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
