@@ -1116,8 +1116,8 @@
 <trans-unit id="scaba6bafa2f8df8e">
   <source>foods</source>
 </trans-unit>
-<trans-unit id="h83cec19f0f345503">
-  <source>Scan your <x id="0" equiv-text="${everyday} ${foods}"/></source>
+<trans-unit id="se5911b0216fe672d">
+  <source>Scan your {everyday} {foods}</source>
 </trans-unit>
     </body>
   </file>
