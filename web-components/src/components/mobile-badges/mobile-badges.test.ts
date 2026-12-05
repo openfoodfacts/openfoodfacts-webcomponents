@@ -3,7 +3,11 @@ import { languageCode } from "../../signals/app"
 import { DEFAULT_LANGUAGE_CODE } from "../../constants"
 import type { MobileBadges } from "./mobile-badges"
 
-const translations: Record<string, string> = { everyday: "quotidien", foods: "aliments" }
+const translations: Record<string, string> = {
+  everyday: "quotidien",
+  foods: "aliments",
+  "Scan your {everyday} {foods}": "Scannez vos {foods} de votre {everyday}",
+}
 
 vi.mock("@lit/localize", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@lit/localize")>()
@@ -98,5 +102,16 @@ describe("mobile-badges", () => {
 
     expect(root?.querySelector(".everyday")?.textContent).toBe("quotidien")
     expect(root?.querySelector(".foods")?.textContent).toBe("aliments")
+  })
+
+  it("lets a translation put 'foods' before 'everyday' in the scan sentence", async () => {
+    const element = await createMobileBadges()
+    const scan = element.shadowRoot?.querySelector("#footer_scan")
+    const words = Array.from(scan?.querySelectorAll(".everyday, .foods") ?? []).map(
+      (span) => span.className
+    )
+
+    expect(scan?.textContent).toContain("Scannez vos aliments de votre quotidien")
+    expect(words).toEqual(["foods", "everyday"])
   })
 })
