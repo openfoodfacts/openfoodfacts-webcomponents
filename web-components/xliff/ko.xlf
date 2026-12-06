@@ -1114,6 +1114,15 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated">매월 <x id="0" equiv-text="${amount}"/>로 계속 무료로 유지할 수 있습니다.</target>
       </trans-unit>
+<trans-unit id="sb5ce841c8d90ef4f">
+  <source>Remove selected box</source>
+</trans-unit>
+<trans-unit id="sd6c19e8009df5123">
+  <source>Remove all boxes</source>
+</trans-unit>
+<trans-unit id="s43ff715603eee62f">
+  <source>Area to hide</source>
+</trans-unit>
     </body>
   </file>
 </xliff>
