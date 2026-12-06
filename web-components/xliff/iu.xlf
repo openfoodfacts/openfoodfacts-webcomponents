@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="translated">ᑐᓂᓯᒪᔭᑎᑦ ᑮᓇᐅᔭᑦ ᐃᑲᔪᖅᑐᑦ ᖃᐅᑕᒫᑦ ᐊᐅᓚᑕᐅᓂᖓᓄᑦ ᑮᓇᐅᔭᓕᐅᕋᓱᐊᙱᑦᑐᑦ ᑲᑐᔾᔨᖃᑎᒌᑦ:</target>
+        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="translated">ᐊᕕᒃᓯᒪᐃᓐᓇᕐᓗᓂ ᓂᕿᓕᐅᖅᑎᓂᑦ,</target>
+        <target state="needs-translation">remain independent of the food industry,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="translated">ᐃᓚᐅᑎᑦᑎᓗᓂ ᓄᓇᓕᖕᓂ ᐱᓕᕆᖃᑕᐅᔪᓂᒃ,</target>
+        <target state="needs-translation">engage a community of committed citizens,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="translated">ᐃᑲᔪᖅᑐᕐᓗᒍ ᓯᕗᒻᒧᐊᒃᑎᑕᐅᓂᖓ ᐃᓄᐃᑦ ᐋᓐᓂᐊᖃᕐᓇᙱᑦᑐᓕᕆᓂᕐᒧᑦ ᖃᐅᔨᓴᕐᓂᐅᑉ.</target>
+        <target state="needs-translation">support the advancement of public health research.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="translated">ᐃᑲᔪᖅᑐᐃᕗᖓ</target>
+        <target state="needs-translation">I SUPPORT</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="translated">ᒪᑐᓗᒍ</target>
+        <target state="needs-translation">Close</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="translated">ᐊᓯᐊ</target>
+        <target state="needs-translation">Other</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -996,15 +996,15 @@
       </trans-unit>
       <trans-unit id="s8966e013dce8891f">
         <source>We still need €120,000 to finish 2026!</source>
-        <target state="translated">ᓱᓕ ᐱᔭᕆᐊᖃᖅᑐᒍᑦ €120,000-ᓂᒃ 2026 ᐱᔭᕇᕐᓗᒍ!</target>
+        <target state="needs-translation">We still need €120,000 to finish 2026!</target>
       </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
-        <target state="translated">Open Food Facts-ᒧᑦ ᐃᑲᔪᖅᑎᙳᕆᑦ</target>
+        <target state="needs-translation">Become an Open Food Facts patron</target>
       </trans-unit>
       <trans-unit id="s12b36eaac15a1c74">
         <source>If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!</source>
-        <target state="translated">ᑕᒪᕐᒥᒃ ᑕᖅᑭᐅᔪᒥ ᑕᑯᔭᖅᑐᖅᑐᑦ ᑐᓂᓯᓂᕐᒧᑦ ᓇᕿᑦᑎᒍᑎᒃ ᑐᓂᓯᓗᑎᒃ 1€-ᑐᐃᓐᓇᕐᒥᒃ, ᐱᔪᓐᓇᕋᔭᖅᑐᒍᑦ 8-ᖏᖅᑕᖅᑐᒥᒃ ᐊᕐᕌᒍᑕᒫᑦ ᑮᓇᐅᔭᖁᑎᑦᑎᓐᓂᒃ!</target>
+        <target state="needs-translation">If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!</target>
       </trans-unit>
       <trans-unit id="s9488434f64291951">
         <source>keeping our database open and available to all,</source>
@@ -1016,7 +1016,7 @@
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="translated">ᐃᑲᔪᖅᑐᐃᓂᖅ</target>
+        <target state="needs-translation">Support</target>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>

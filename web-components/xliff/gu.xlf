@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="translated">તમારું દાન અમારા બિન-નફાકારક સંગઠનની રોજિંદી કામગીરી માટે ભંડોળ પૂરું પાડે છે:</target>
+        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="translated">ખાદ્ય ઉદ્યોગથી સ્વતંત્ર રહેવું,</target>
+        <target state="needs-translation">remain independent of the food industry,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="translated">પ્રતિબદ્ધ નાગરિકોના સમુદાયને જોડવો,</target>
+        <target state="needs-translation">engage a community of committed citizens,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="translated">જાહેર આરોગ્ય સંશોધનની પ્રગતિને સમર્થન આપવું.</target>
+        <target state="needs-translation">support the advancement of public health research.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="translated">હું સમર્થન કરું છું</target>
+        <target state="needs-translation">I SUPPORT</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -124,7 +124,7 @@
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
-        <target state="translated">બંધ કરો</target>
+        <target state="needs-translation">Close</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="translated">અન્ય</target>
+        <target state="needs-translation">Other</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
