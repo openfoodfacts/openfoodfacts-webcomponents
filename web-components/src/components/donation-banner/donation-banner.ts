@@ -1100,7 +1100,7 @@ export class DonationBanner extends LitElement {
     </section>`
   }
 
-  /** The amount still missing, highlighted inside one translatable sentence. */
+  /** The headline with the amount still missing highlighted. */
   private classicHeadline(missing: number) {
     const amount = html`<em>${this.format(missing, this.currency)}</em>`
     const year = this.goalYear || String(new Date().getFullYear())
@@ -1113,15 +1113,15 @@ export class DonationBanner extends LitElement {
     >`
   }
 
-  private renderClassicBar(funding: Funding) {
-    if (this.barDismissed) {
+  private renderClassicBar(funding: Funding, missing: number) {
+    if (this.barDismissed || missing < 1) {
       return html`<section class="classic-root"></section>`
     }
     const progress = Math.min(Math.max(funding.raised / funding.goal, 0), 1)
     return html`<section class="classic-root">
       <div class="classic-bar">
         <div class="tx">
-          <b>${this.classicHeadline(funding.goal - funding.raised)}</b>
+          <b>${this.classicHeadline(missing)}</b>
           <div class="track" aria-hidden="true">
             <div style="width: ${(progress * 100).toFixed(1)}%"></div>
           </div>
@@ -1136,18 +1136,19 @@ export class DonationBanner extends LitElement {
     if (!funding) {
       return html`<section class="classic-root"></section>`
     }
+    const missing = funding.goal - funding.raised
     if (this.view === DonationBannerVariant.CLASSIC_BAR) {
-      return this.renderClassicBar(funding)
+      return this.renderClassicBar(funding, missing)
     }
     const isSheet = this.view === DonationBannerVariant.CLASSIC_SHEET
-    const missing = funding.goal - funding.raised
     return html`<section class="classic-root">
       ${isSheet ? html`<div class="overlay" @click=${this.onMinimize}></div>` : nothing}
       <div
         class=${classMap({ classic: true, "is-sheet": isSheet, "is-panel": !isSheet })}
         role=${isSheet ? "dialog" : "region"}
         aria-modal=${ifDefined(isSheet ? "true" : undefined)}
-        aria-labelledby="donation-banner-title"
+        aria-labelledby=${ifDefined(missing >= 1 ? "donation-banner-title" : undefined)}
+        aria-label=${ifDefined(missing >= 1 ? undefined : msg("Become an Open Food Facts patron"))}
         tabindex=${ifDefined(isSheet ? "-1" : undefined)}
       >
         ${this.renderClose(this.onMinimize)}

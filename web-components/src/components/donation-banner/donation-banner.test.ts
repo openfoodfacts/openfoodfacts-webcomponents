@@ -1404,6 +1404,59 @@ describe("donation-banner variants", () => {
       expect(document.body.style.paddingBottom).toBe("")
     })
 
+    it("once the goal is reached: no headline, the dialog keeps a name, no bar", async () => {
+      const reached = feed({ raised: 170000 })
+      for (const variant of ["classic-sheet", "classic-panel"]) {
+        const element = await mountVariant(
+          variant,
+          { "news-url": FEED_URL, "news-id": "camp" },
+          reached
+        )
+        await waitUntil(() => text(element).includes("I SUPPORT"), "Expected the view")
+        expect(text(element), variant).not.toContain("We still need")
+        const box = element.shadowRoot.querySelector(".classic")
+        expect(box.hasAttribute("aria-labelledby"), variant).toBe(false)
+        expect(box.getAttribute("aria-label"), variant).toBe("Become an Open Food Facts patron")
+        element.remove()
+      }
+      const bar = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        reached
+      )
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      await bar.updateComplete
+      expect(text(bar)).toBe("")
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("defaults the goal year to this year", async () => {
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        feed()
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(text(element)).toContain(`to finish ${new Date().getFullYear()}!`)
+    })
+
+    it("sheet: Tab from the last focusable wraps to the first", async () => {
+      const element = await mountClassic("classic-sheet")
+      const dialog = element.shadowRoot.querySelector('[role="dialog"]') as HTMLElement
+      const focusable = Array.from(dialog.querySelectorAll("button, a[href]")) as HTMLElement[]
+      const last = focusable[focusable.length - 1]
+      last.focus()
+      last.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        })
+      )
+      expect(element.shadowRoot.activeElement).toBe(focusable[0])
+    })
+
     it("formats the amount for the page language", async () => {
       languageCode.set("fr")
       try {
