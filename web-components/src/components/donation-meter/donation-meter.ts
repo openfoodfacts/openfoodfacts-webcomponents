@@ -208,7 +208,7 @@ export class DonationMeter extends LitElement {
   }
 
   private renderShortfall(missing: string) {
-    return html`<span class="shortfall">${msg(str`${missing} short`)}</span>`
+    return html`<span class="shortfall" part="shortfall">${msg(str`${missing} short`)}</span>`
   }
 
   /** The one-line summary: `{raised} raised of {goal} · {count} supporters · until {end_date}`. */

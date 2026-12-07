@@ -871,6 +871,10 @@
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated">Nee <x id="0" equiv-text="${amount}"/> 'sy vee freayll eh myr shen.</target>
 </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Ta <x id="0" equiv-text="${amount}"/> foast ry-laccal dooin dy chreaghney <x id="1" equiv-text="${year}"/>!</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

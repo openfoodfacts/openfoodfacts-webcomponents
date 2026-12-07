@@ -1114,6 +1114,10 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated">Hilean <x id="0" equiv-text="${amount}"/> emateak horrela mantentzen du.</target>
       </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Oraindik <x id="0" equiv-text="${amount}"/> behar ditugu <x id="1" equiv-text="${year}"/>a amaitzeko!</target>
+</trans-unit>
     </body>
   </file>
 </xliff>

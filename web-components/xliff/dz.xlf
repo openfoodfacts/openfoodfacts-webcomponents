@@ -871,6 +871,10 @@
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated">ཟླ་རེར་ <x id="0" equiv-text="${amount}"/> གིས་དེ་སྦེ་རང་བཞག་ཚུགས།</target>
 </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">སྤྱི་ལོ་ <x id="1" equiv-text="${year}"/> མཇུག་བསྡུ་ནིའི་དོན་ལུ་ ང་བཅས་ལུ་ད་ལྟོ་ཡང་ <x id="0" equiv-text="${amount}"/> དགོཔ་འདུག!</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

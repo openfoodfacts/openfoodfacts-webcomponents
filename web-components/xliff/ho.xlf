@@ -871,6 +871,10 @@
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated">Hua ta lalonai <x id="0" equiv-text="${amount}"/> ese unai bamona ia naria noho.</target>
 </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Ai dohore ai ura <x id="0" equiv-text="${amount}"/> lagani <x id="1" equiv-text="${year}"/> haorea totona!</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

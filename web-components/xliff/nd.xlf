@@ -871,6 +871,10 @@
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated"><x id="0" equiv-text="${amount}"/> ngenyanga uyayigcina injalo.</target>
 </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Sisadinga i-<x id="0" equiv-text="${amount}"/> ukuze siqede umnyaka ka-<x id="1" equiv-text="${year}"/>!</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

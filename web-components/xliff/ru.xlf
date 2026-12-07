@@ -1114,6 +1114,10 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated"><x id="0" equiv-text="${amount}"/> в месяц сохраняют это таким.</target>
       </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Нам всё ещё нужно <x id="0" equiv-text="${amount}"/>, чтобы завершить <x id="1" equiv-text="${year}"/> год!</target>
+</trans-unit>
     </body>
   </file>
 </xliff>
