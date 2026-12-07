@@ -664,19 +664,6 @@ export const DONATION_BANNER_VARIANTS = css`
     color: #c8323e;
   }
 
-  .classic-bar .track {
-    height: 3px;
-    border-radius: 2px;
-    background: rgba(128, 128, 128, 0.4);
-    margin-top: 5px;
-  }
-
-  .classic-bar .track div {
-    height: 100%;
-    border-radius: 2px;
-    background: #ff6e78;
-  }
-
   .classic-bar .go {
     font-size: 13px;
     padding: 7px 14px;
@@ -689,24 +676,20 @@ export const DONATION_BANNER_VARIANTS = css`
   @media (min-width: 640px) {
     .classic-bar {
       gap: 20px;
-      padding: 8px 40px;
+      padding: 8px 56px;
     }
 
     .classic-bar .tx {
       flex: 0 1 auto;
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    }
+
+    .classic-bar .close {
+      position: absolute;
+      inset-inline-end: 16px;
     }
 
     .classic-bar b {
       font-size: 16px;
-    }
-
-    .classic-bar .track {
-      flex: none;
-      width: 180px;
-      margin: 0;
     }
   }
 

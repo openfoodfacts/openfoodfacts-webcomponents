@@ -13,7 +13,7 @@ import {
   EventType,
 } from "../../constants"
 import type { BasicStateEventDetail, DonationBannerStateEventDetail } from "../../types"
-import type { FeedCopyKey, Funding, NewsData, NewsItem } from "../../types/news-feed"
+import type { FeedCopyKey, NewsData, NewsItem } from "../../types/news-feed"
 import { findNewsItem, parseCount, parseFunding } from "../../utils/funding"
 import { classMap } from "lit/directives/class-map.js"
 import { ifDefined } from "lit/directives/if-defined.js"
@@ -1113,18 +1113,14 @@ export class DonationBanner extends LitElement {
     >`
   }
 
-  private renderClassicBar(funding: Funding, missing: number) {
+  private renderClassicBar(missing: number) {
     if (this.barDismissed || missing < 1) {
       return html`<section class="classic-root"></section>`
     }
-    const progress = Math.min(Math.max(funding.raised / funding.goal, 0), 1)
     return html`<section class="classic-root">
       <div class="classic-bar">
         <div class="tx">
           <b>${this.classicHeadline(missing)}</b>
-          <div class="track" aria-hidden="true">
-            <div style="width: ${(progress * 100).toFixed(1)}%"></div>
-          </div>
         </div>
         ${this.renderSupport()} ${this.renderClose(this.onDismiss)}
       </div>
@@ -1138,7 +1134,7 @@ export class DonationBanner extends LitElement {
     }
     const missing = funding.goal - funding.raised
     if (this.view === DonationBannerVariant.CLASSIC_BAR) {
-      return this.renderClassicBar(funding, missing)
+      return this.renderClassicBar(missing)
     }
     const isSheet = this.view === DonationBannerVariant.CLASSIC_SHEET
     return html`<section class="classic-root">
