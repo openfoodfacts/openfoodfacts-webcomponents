@@ -476,15 +476,15 @@ export class DonationBanner extends LitElement {
       (this.view === DonationBannerVariant.BAR ||
         this.view === DonationBannerVariant.CLASSIC_BAR) &&
       !this.barDismissed
-    if (isBarShown) {
-      // With two bars on the page the last one rendered sets the padding; they overlap anyway.
-      const bar = this.shadowRoot?.querySelector<HTMLElement>(".bar, .classic-bar")
-      if (bar) {
-        document.body.style.paddingBottom = `${bar.offsetHeight}px`
-        if (!this.padded) {
-          this.padded = true
-          openOnPage.bars++
-        }
+    // With two bars on the page the last one rendered sets the padding; they overlap anyway.
+    const bar = isBarShown
+      ? this.shadowRoot?.querySelector<HTMLElement>(".bar, .classic-bar")
+      : null
+    if (bar) {
+      document.body.style.paddingBottom = `${bar.offsetHeight}px`
+      if (!this.padded) {
+        this.padded = true
+        openOnPage.bars++
       }
     } else if (this.padded) {
       this.unpad()

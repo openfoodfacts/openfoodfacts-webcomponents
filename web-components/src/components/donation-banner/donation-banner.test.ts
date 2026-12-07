@@ -1430,6 +1430,24 @@ describe("donation-banner variants", () => {
       expect(document.body.style.paddingBottom).toBe("")
     })
 
+    it("bar: drops its page padding when a new item has reached its goal", async () => {
+      const body = {
+        news: { camp: feedItem({}), done: feedItem({ raised: 170000 }) },
+        tagline_feed: { default: { news: [{ id: "camp" }, { id: "done" }] } },
+      }
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        body
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the bar")
+      await waitUntil(() => document.body.style.paddingBottom !== "", "Expected padding")
+      element.setAttribute("news-id", "done")
+      await waitUntil(() => text(element) === "", "Expected no bar")
+      await element.updateComplete
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
     it("defaults the goal year to this year", async () => {
       const element = await mountVariant(
         "classic-bar",
