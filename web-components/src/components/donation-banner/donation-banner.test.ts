@@ -1387,6 +1387,25 @@ describe("donation-banner variants", () => {
       }
     })
 
+    it("a feed that resolves after removal locks nothing, and the sheet opens on re-insert", async () => {
+      let resolve!: (response: Response) => void
+      vi.mocked(global.fetch).mockReturnValue(new Promise<Response>((r) => (resolve = r)))
+      const element = await mountVariant("classic-sheet", {
+        "news-url": FEED_URL,
+        "news-id": "camp",
+        "goal-year": "2026",
+      })
+      element.remove()
+      resolve({ ok: true, status: 200, json: async () => feed() } as Response)
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(document.body.style.overflow).toBe("")
+
+      document.body.appendChild(element)
+      expect(document.body.style.overflow).toBe("hidden")
+      element.remove()
+      expect(document.body.style.overflow).toBe("")
+    })
+
     it("says how much is still missing, highlighted, for the goal year", async () => {
       for (const variant of ["classic-sheet", "classic-panel", "classic-bar"]) {
         const element = await mountClassic(variant)

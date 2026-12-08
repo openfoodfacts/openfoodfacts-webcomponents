@@ -119,6 +119,9 @@ export class DonationBanner extends LitElement {
   override connectedCallback() {
     super.connectedCallback()
     document.addEventListener("keydown", this.onSheetKeyDown)
+    if (this.hasUpdated) {
+      this.syncPageEffects()
+    }
   }
 
   override disconnectedCallback() {
@@ -469,6 +472,10 @@ export class DonationBanner extends LitElement {
   }
 
   private syncPageEffects() {
+    // A feed that resolves after removal still renders; a detached banner must not lock the page.
+    if (!this.isConnected) {
+      return
+    }
     const isSheet =
       this.view === DonationBannerVariant.SHEET ||
       (this.view === DonationBannerVariant.CLASSIC_SHEET && this.funding !== null)
