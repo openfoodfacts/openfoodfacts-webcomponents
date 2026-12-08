@@ -12,8 +12,8 @@ import {
   EventState,
   EventType,
 } from "../../constants"
-import type { BasicStateEventDetail, DonationBannerStateEventDetail } from "../../types"
-import type { FeedCopyKey, NewsData, NewsItem } from "../../types/news-feed"
+import type { DonationBannerStateEventDetail, DonationMeterStateEventDetail } from "../../types"
+import type { FeedCopyKey, Funding, NewsData, NewsItem } from "../../types/news-feed"
 import { findNewsItem, parseCount, parseFunding } from "../../utils/funding"
 import { classMap } from "lit/directives/class-map.js"
 import { ifDefined } from "lit/directives/if-defined.js"
@@ -90,9 +90,9 @@ export class DonationBanner extends LitElement {
   @state()
   private barDismissed = false
 
-  /** Whether the meter is showing figures, not merely mounted. */
+  /** The figures the meter is showing, not merely fetching. */
   @state()
-  private meterHasFigures = false
+  private meterFunding: Funding | null = null
 
   /** Custom link/url to the donation page. */
   @property({ type: String, attribute: "donate-url" })
@@ -142,13 +142,14 @@ export class DonationBanner extends LitElement {
     return (new Date().getFullYear() + 1).toString()
   }
 
-  private onMeterState = (event: CustomEvent<BasicStateEventDetail>) => {
+  private onMeterState = (event: CustomEvent<DonationMeterStateEventDetail>) => {
     // A meter removed from the page keeps its in-flight request, and Lit keeps
     // the listener bound to it, so a late answer must not speak for the banner.
     if (!(event.target as HTMLElement).isConnected) {
       return
     }
-    this.meterHasFigures = event.detail.state === EventState.HAS_DATA
+    this.meterFunding =
+      event.detail.state === EventState.HAS_DATA ? (event.detail.funding ?? null) : null
   }
 
   getLinkWithQueryParams(link: string, extra: Record<string, string> = {}) {
@@ -176,7 +177,7 @@ export class DonationBanner extends LitElement {
     if (this.utmContent && !params.has("utm_content")) params.set("utm_content", this.utmContent)
     // A meter showing nothing leaves the banner identical to the plain one, so
     // crediting the click to a meter that is not there would inflate the count.
-    if (this.newsUrl && this.meterHasFigures && !params.has("utm_content"))
+    if (this.newsUrl && this.meterFunding && !params.has("utm_content"))
       params.set("utm_content", "meter")
     for (const [key, value] of Object.entries(extra)) {
       params.set(key, value)
@@ -588,6 +589,9 @@ export class DonationBanner extends LitElement {
         z-index: 1;
         width: 100%;
         box-sizing: border-box;
+      }
+      .donation-banner-footer__hook-section em {
+        font-style: normal;
       }
       .donation-banner__hook-section p,
       .donation-banner-footer__hook-section p {
@@ -1033,7 +1037,7 @@ export class DonationBanner extends LitElement {
       <div class="donation-banner-footer row">
         <div class="donation-banner-footer__left-aside">
           <div class="donation-banner-footer__hook-section">
-            <p>${msg("We still need €120,000 to finish 2026!")}</p>
+            <p>${this.defaultHeadline()}</p>
           </div>
           <img
             class="group-image"
@@ -1100,9 +1104,17 @@ export class DonationBanner extends LitElement {
     </section>`
   }
 
+  private defaultHeadline() {
+    const funding = this.newsUrl ? this.meterFunding : null
+    const missing = funding ? funding.goal - funding.raised : 0
+    return funding && missing >= 1
+      ? this.classicHeadline(missing, funding.currency)
+      : msg("Join the people keeping Open Food Facts free.")
+  }
+
   /** The headline with the amount still missing highlighted. */
-  private classicHeadline(missing: number) {
-    const amount = html`<em>${this.format(missing, this.currency)}</em>`
+  private classicHeadline(missing: number, currency = this.currency) {
+    const amount = html`<em>${this.format(missing, currency)}</em>`
     const year = this.goalYear || String(new Date().getFullYear())
     return msg(html`We still need ${amount} to finish ${year}!`)
   }

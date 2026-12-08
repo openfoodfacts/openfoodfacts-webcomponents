@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">募金の進捗状況</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f" approved="yes">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="final">2026年を終えるには、まだ120,000ユーロ必要です！</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8" approved="yes">
         <source>Become an Open Food Facts patron</source>
         <target state="final">Open Food Facts の支援者になってください</target>

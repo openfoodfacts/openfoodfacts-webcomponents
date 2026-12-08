@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">Դրամահավաքի ընթացքը</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="translated">Մեզ դեռ անհրաժեշտ է 120,000 եվրո 2026 թվականն ավարտելու համար:</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
         <target state="translated">Դարձեք Open Food Facts-ի հովանավոր</target>

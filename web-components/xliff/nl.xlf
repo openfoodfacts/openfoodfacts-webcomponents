@@ -990,10 +990,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">Voortgang inzamelingsactie</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f" approved="yes">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="final">We hebben nog €120.000 nodig om 2026 af te ronden!</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8" approved="yes">
         <source>Become an Open Food Facts patron</source>
         <target state="final">Word een Open Food Facts mecenas</target>

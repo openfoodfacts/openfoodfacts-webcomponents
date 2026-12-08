@@ -114,6 +114,35 @@ describe("donation-banner", () => {
     expect(donateLink(element)).toContain("utm_content=meter")
   })
 
+  const hookText = (element: any) =>
+    element.shadowRoot
+      .querySelector(".donation-banner-footer__hook-section p")
+      .textContent.replace(/\s+/g, " ")
+      .trim()
+
+  it.each([
+    [59059, "€110,941"],
+    [47431, "€122,569"],
+  ])("headlines the amount the meter shows as missing (raised %i)", async (raised, missing) => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised, goal: 170000, currency: "EUR" })
+    )
+
+    expect(hookText(element)).toBe(
+      `We still need ${missing} to finish ${new Date().getFullYear()}!`
+    )
+  })
+
+  it("headlines no amount once the goal is reached or the feed has no figures", async () => {
+    const reached = await createMeteredBanner(
+      campaignFeed({ raised: 170000, goal: 170000, currency: "EUR" })
+    )
+    const empty = await createMeteredBanner(campaignFeed({ raised: 44156, currency: "EUR" }))
+
+    expect(hookText(reached)).toBe("Join the people keeping Open Food Facts free.")
+    expect(hookText(empty)).toBe("Join the people keeping Open Food Facts free.")
+  })
+
   it("leaves the link untagged when the feed carries no figures to show", async () => {
     const element = await createMeteredBanner(campaignFeed({ raised: 44156, currency: "EUR" }))
 
@@ -249,7 +278,7 @@ describe("donation-banner", () => {
     ).toBe("Become an Open Food Facts patron")
     expect(
       element.shadowRoot.querySelector(".donation-banner-footer__hook-section p").textContent.trim()
-    ).toBe("We still need €120,000 to finish 2026!")
+    ).toBe("Join the people keeping Open Food Facts free.")
     expect(
       element.shadowRoot
         .querySelector(".donation-banner-footer__actions-section__financial p")
@@ -337,7 +366,7 @@ const DEFAULT_MARKUP = (nextYear: string) => `<section>
       <div class="donation-banner-footer row">
         <div class="donation-banner-footer__left-aside">
           <div class="donation-banner-footer__hook-section">
-            <p>We still need €120,000 to finish 2026!</p>
+            <p>Join the people keeping Open Food Facts free.</p>
           </div>
           <img class="group-image" src="/assets/images/donation-banner-group-photo.png" alt="group photo donation ${nextYear}">
         </div>

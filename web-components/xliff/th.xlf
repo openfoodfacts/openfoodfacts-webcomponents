@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">ความคืบหน้าการระดมทุน</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="translated">เรายังต้องการเงินอีก 120,000 ยูโรเพื่อปิดปี 2026!</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
         <target state="translated">ร่วมเป็นผู้อุปถัมภ์ของ Open Food Facts</target>

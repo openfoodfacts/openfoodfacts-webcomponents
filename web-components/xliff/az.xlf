@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">İanə toplama gedişatı</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f" approved="yes">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="final">2026-cı ili başa vurmaq üçün hələ də 120.000 avroya ehtiyacımız var!</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
         <target state="translated">Open Food Facts himayədarı olun</target>
