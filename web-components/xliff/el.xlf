@@ -1013,6 +1013,7 @@
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="translated">Υποστήριξη</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>

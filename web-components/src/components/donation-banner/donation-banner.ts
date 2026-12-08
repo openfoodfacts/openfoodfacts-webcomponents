@@ -362,7 +362,12 @@ export class DonationBanner extends LitElement {
   private giveLabel(template: (amount: string) => string): string {
     const tiers = this.tiers
     if (!tiers.length) {
-      return this.copy("button_label", msg("Support"))
+      return this.copy(
+        "button_label",
+        msg("Support", {
+          desc: "Button that opens the donation page: give money to support Open Food Facts.",
+        })
+      )
     }
     const amountText = this.selectedAmountText()
     return this.copy("button_label", template(amountText), { amount: amountText })
@@ -985,7 +990,7 @@ export class DonationBanner extends LitElement {
       </span>
       <span>
         <a class="go" href=${this.linkFor()} @click=${this.onSupport}>
-          ${this.copy("button_label", msg("Support"))}
+          ${this.copy("button_label", msg("Support", { desc: "Button that opens the donation page: give money to support Open Food Facts." }))}
         </a>
         ${this.renderClose(this.onDismiss)}
       </span>
