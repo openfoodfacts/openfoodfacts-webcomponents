@@ -133,6 +133,36 @@ describe("donation-banner", () => {
     )
   })
 
+  it("headlines the feed's currency", async () => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised: 59059, goal: 170000, currency: "USD" })
+    )
+
+    expect(hookText(element)).toContain("$110,941")
+  })
+
+  it("keeps the goal-year after the year turns", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2027-01-15T12:00:00Z"))
+    try {
+      vi.mocked(global.fetch).mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => campaignFeed({ raised: 59059, goal: 170000, currency: "EUR" }),
+      } as Response)
+      const element = document.createElement("donation-banner") as any
+      const states = meterStates(element)
+      element.setAttribute("goal-year", "2026")
+      element.setAttribute("news-url", FEED_URL)
+      document.body.appendChild(element)
+      await settle(element, states)
+
+      expect(hookText(element)).toBe("We still need €110,941 to finish 2026!")
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it("headlines no amount once the goal is reached or the feed has no figures", async () => {
     const reached = await createMeteredBanner(
       campaignFeed({ raised: 170000, goal: 170000, currency: "EUR" })

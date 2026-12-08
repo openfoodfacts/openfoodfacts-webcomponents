@@ -105,7 +105,7 @@ export class DonationBanner extends LitElement {
   @property({ type: String, reflect: true, attribute: "current-year" })
   currentYear: string = this.getDefaultYear()
 
-  /** The year the `classic-*` headline says the goal is for; defaults to this year. */
+  /** The year the default and `classic-*` headlines say the goal is for; defaults to this year. */
   @property({ type: String, attribute: "goal-year" })
   goalYear?: string
 
@@ -358,16 +358,20 @@ export class DonationBanner extends LitElement {
     return this.fill(feed, { ...this.baseCopyValues, ...extra })
   }
 
+  private get supportLabel(): string {
+    return this.copy(
+      "button_label",
+      msg("Support", {
+        desc: "Button that opens the donation page: give money to support Open Food Facts.",
+      })
+    )
+  }
+
   /** The Give button's label: feed `button_label`, or a built-in template filled with the tier amount. */
   private giveLabel(template: (amount: string) => string): string {
     const tiers = this.tiers
     if (!tiers.length) {
-      return this.copy(
-        "button_label",
-        msg("Support", {
-          desc: "Button that opens the donation page: give money to support Open Food Facts.",
-        })
-      )
+      return this.supportLabel
     }
     const amountText = this.selectedAmountText()
     return this.copy("button_label", template(amountText), { amount: amountText })
@@ -989,9 +993,7 @@ export class DonationBanner extends LitElement {
         <span class="more">${this.hook()}</span>
       </span>
       <span>
-        <a class="go" href=${this.linkFor()} @click=${this.onSupport}>
-          ${this.copy("button_label", msg("Support", { desc: "Button that opens the donation page: give money to support Open Food Facts." }))}
-        </a>
+        <a class="go" href=${this.linkFor()} @click=${this.onSupport}> ${this.supportLabel} </a>
         ${this.renderClose(this.onDismiss)}
       </span>
     </section>`
