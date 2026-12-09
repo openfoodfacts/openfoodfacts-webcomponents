@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file target-language="nl-BE" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+  <file target-language="nl" source-language="en" original="lit-localize-inputs" datatype="plaintext">
     <body>
       <trans-unit id="s49730f3d5751a433" approved="yes">
         <source>Loading...</source>
-        <target state="final">Bezig met laden...</target>
+        <target state="final">Aan het laden...</target>
       </trans-unit>
       <trans-unit id="s95d23d03f9147581" approved="yes">
         <source>Unzoom</source>
@@ -12,7 +12,7 @@
       </trans-unit>
       <trans-unit id="s166bd56d19670a72" approved="yes">
         <source>Zoom</source>
-        <target state="final">Inzoomen</target>
+        <target state="final">Zoom</target>
       </trans-unit>
       <trans-unit id="s01d2865e3e1d5501" approved="yes">
         <source>Thank you for your assistance!</source>
@@ -246,7 +246,7 @@
       </trans-unit>
       <trans-unit id="sb3d4f79d9d8b71e5" approved="yes">
         <source>Submit</source>
-        <target state="final">Bevestigen</target>
+        <target state="final">Verzenden</target>
       </trans-unit>
       <trans-unit id="s0d5b7fee0311db68" approved="yes">
         <source>Property</source>
@@ -442,7 +442,7 @@
       </trans-unit>
       <trans-unit id="sc681b137e8f604f7" approved="yes">
         <source>Confirm deletion</source>
-        <target state="final">Bevestig verwijderen</target>
+        <target state="final">Verwijdering bevestigen</target>
       </trans-unit>
       <trans-unit id="s4f751fb9b3ed766c" approved="yes">
         <source>Creating a New Property</source>
@@ -512,21 +512,21 @@
         <source>Not found? Create new key {value}</source>
         <target state="final">Niet gevonden? Maak nieuwe sleutel aan {value}</target>
       </trans-unit>
-      <trans-unit id="hb28f1f2ec1744ee9" approved="yes">
+      <trans-unit id="hb28f1f2ec1744ee9">
         <source>These properties are created and filed by users for any kind of usages. Feel
                     free to add your own. The properties and values you create
                     <x id="0" equiv-text="&lt;strong&gt;"/>must be factual<x id="1" equiv-text="&lt;/strong&gt;"/>. You can dive into
                     <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>the list of properties already used by the community<x id="3" equiv-text="&lt;/a&gt;"/>
                     or explore the
                     <x id="4" equiv-text="&lt;a href=&quot;${this.propertiesDocumentationUrl}&quot;&gt;"/>properties' documentation and its search engine<x id="5" equiv-text="&lt;/a&gt;"/>.</source>
-        <target state="final">Deze eigenschappen worden door gebruikers aangemaakt en opgeslagen voor allerlei doeleinden. Voeg gerust                     uw eigen eigenschappen toe. De eigenschappen en waarden die u aanmaakt                     <x id="0" equiv-text="&lt;strong&gt;"/>moeten waarheidsgetrouw zijn                     <x id="1" equiv-text="&lt;/strong&gt;"/>.                     U kunt een kijkje nemen in                     <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>de lijst met eigenschappen die al door de gemeenschap <x id="3" equiv-text="&lt;/a&gt;"/> worden gebruikt
+        <target state="translated">Deze eigenschappen worden door gebruikers aangemaakt en opgeslagen voor allerlei doeleinden. Voeg gerust                     uw eigen eigenschappen toe. De eigenschappen en waarden die u aanmaakt                     <x id="0" equiv-text="&lt;strong&gt;"/>moeten waarheidsgetrouw zijn                     <x id="1" equiv-text="&lt;/strong&gt;"/>.                     U kunt een kijkje nemen in                     <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>de lijst met eigenschappen die al door de gemeenschap <x id="3" equiv-text="&lt;/a&gt;"/> worden gebruikt
                     of de                     <x id="4" equiv-text="&lt;a href=&quot;${this.propertiesDocumentationUrl}&quot;&gt;"/>documentatie van de eigenschappen en de zoekmachine bekijken<x id="5" equiv-text="&lt;/a&gt;"/>.</target>
       </trans-unit>
-      <trans-unit id="h1fbdfea3ad6d664e" approved="yes">
+      <trans-unit id="h1fbdfea3ad6d664e">
         <source>This is brought by the
                     <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine project<x id="1" equiv-text="&lt;/a&gt;"/>. Don't
                     hesitate to participate or give feedback</source>
-        <target state="final">Dit wordt aangeboden door het
+        <target state="translated">Dit wordt aangeboden door het
                     <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine-project<x id="1" equiv-text="&lt;/a&gt;"/>. Aarzel niet
                     om deel te nemen of feedback te geven</target>
       </trans-unit>
@@ -712,7 +712,7 @@
       </trans-unit>
       <trans-unit id="s92a0d19a28995530" approved="yes">
         <source>Success</source>
-        <target state="final">Geslaagd</target>
+        <target state="final">Succesvol</target>
       </trans-unit>
       <trans-unit id="s371091f240c17a7e">
         <source>Property renamed successfully!</source>
@@ -980,15 +980,15 @@
       </trans-unit>
       <trans-unit id="sb18dd702b5f51223">
         <source><x id="0" equiv-text="${missing}"/> short</source>
-        <target state="translated">nog <x id="0" equiv-text="${missing}"/> nodig</target>
+        <target state="needs-translation"><x id="0" equiv-text="${missing}"/> short</target>
       </trans-unit>
       <trans-unit id="s4e037fb4937e78d2">
         <source>of <x id="0" equiv-text="${goal}"/></source>
-        <target state="translated">van <x id="0" equiv-text="${goal}"/></target>
+        <target state="needs-translation">of <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
       <trans-unit id="sfb6c2292955d4453">
         <source>Fundraiser progress</source>
-        <target state="translated">Voortgang inzamelingsactie</target>
+        <target state="needs-translation">Fundraiser progress</target>
       </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8" approved="yes">
         <source>Become an Open Food Facts patron</source>
@@ -1000,76 +1000,76 @@
       </trans-unit>
       <trans-unit id="s9488434f64291951">
         <source>keeping our database open and available to all,</source>
-        <target state="translated">onze database open en beschikbaar houden voor iedereen,</target>
+        <target state="needs-translation">keeping our database open and available to all,</target>
       </trans-unit>
       <trans-unit id="s1639c60919d39401">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="translated">technische infrastructuur (website/mobiele app) en een klein vast team</target>
+        <target state="needs-translation">technical infrastructure (website/mobile app) and a small permanent team</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08" approved="yes">
         <source>Support</source>
         <target state="final">Ondersteuning</target>
         <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
-      <trans-unit id="sfaf54e55dd9b80b7">
+      <trans-unit id="sfaf54e55dd9b80b7" approved="yes">
         <source>Most popular</source>
-        <target state="translated">Meest populair</target>
+        <target state="final">Meest populair</target>
       </trans-unit>
-      <trans-unit id="sfdff91b6efc539f8">
+      <trans-unit id="sfdff91b6efc539f8" approved="yes">
         <source>/month</source>
-        <target state="translated">/maand</target>
+        <target state="final">/maand</target>
       </trans-unit>
-      <trans-unit id="s6d4996ed9ab0a5ff">
+      <trans-unit id="s6d4996ed9ab0a5ff" approved="yes">
         <source>one-time</source>
-        <target state="translated">eenmalig</target>
+        <target state="final">eenmalig</target>
       </trans-unit>
-      <trans-unit id="s7f6106f967a3dac1">
+      <trans-unit id="s7f6106f967a3dac1" approved="yes">
         <source>I already donated</source>
-        <target state="translated">Ik heb al gedoneerd</target>
+        <target state="final">Ik heb al gedoneerd</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="translated">Open Food Facts is een non-profitorganisatie. Geen advertenties, geen geld van de industrie, 4,6 miljoen producten open gehouden door vrijwilligers. We hebben <x id="0" equiv-text="${goal}"/> nodig om de servers en één ingenieur te financieren in <x id="1" equiv-text="${this.currentYear}"/>. Als je vandaag iets hebt opgezocht, houdt €3 per maand het een jaar lang gratis.</target>
+        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="translated">Open Food Facts is een non-profitorganisatie. Geen advertenties, geen geld van de industrie, 4,6 miljoen producten open gehouden door vrijwilligers. Als je vandaag iets hebt opgezocht, houdt €3 per maand het een jaar lang gratis.</target>
+        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="translated">Fiscaal aftrekbaar in Frankrijk: <x id="0" equiv-text="${amount}"/> kost je <x id="1" equiv-text="${net}"/>. Elk moment opzegbaar.</target>
+        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="translated">Elk moment opzegbaar.</target>
+        <target state="needs-translation">Cancel any time.</target>
       </trans-unit>
-      <trans-unit id="sea6fd3b4b51e554a">
+      <trans-unit id="sea6fd3b4b51e554a" approved="yes">
         <source>Receipt by email.</source>
-        <target state="translated">Kwitantie per e-mail.</target>
+        <target state="final">Ontvangstbewijs per e-mail.</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="translated">Geef <x id="0" equiv-text="${amount}"/> per maand</target>
+        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="translated">€3 per maand houdt dat zo.</target>
+        <target state="needs-translation">€3 a month keeps it that way.</target>
       </trans-unit>
-      <trans-unit id="sab56b65357ec6222">
+      <trans-unit id="sab56b65357ec6222" approved="yes">
         <source>Cancel any time</source>
-        <target state="translated">Elk moment opzegbaar</target>
+        <target state="final">Annuleer op elk moment</target>
       </trans-unit>
-      <trans-unit id="s275772c501fb3b2e">
+      <trans-unit id="s275772c501fb3b2e" approved="yes">
         <source>Not now</source>
-        <target state="translated">Niet nu</target>
+        <target state="final">Niet nu</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="translated">Geef <x id="0" equiv-text="${amount}"/>/mnd</target>
+        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="translated">opgehaald van <x id="0" equiv-text="${goal}"/></target>
+        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
@@ -1077,39 +1077,39 @@
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="translated">tot <x id="0" equiv-text="${day}"/></target>
+        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">Aan onze lezers in Frankrijk: sluit je aan bij de <x id="0" equiv-text="${count}"/> mensen die Open Food Facts gratis houden.</target>
+        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">Aan onze lezers in Frankrijk: sluit je aan bij de mensen die Open Food Facts gratis houden.</target>
+        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">Sluit je aan bij de <x id="0" equiv-text="${count}"/> mensen die Open Food Facts gratis houden.</target>
+        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="translated">Sluit je aan bij de mensen die Open Food Facts gratis houden.</target>
+        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="translated">Sluit je aan bij <x id="0" equiv-text="${count}"/> mensen die dit gratis houden.</target>
+        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="translated">Sluit je aan bij de mensen die dit gratis houden.</target>
+        <target state="needs-translation">Join the people keeping this free.</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="translated"><x id="0" equiv-text="${amount}"/> per maand houdt dat zo.</target>
+        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
       </trans-unit>
-      <trans-unit id="h976c2dcae9887ad8" approved="yes">
+      <trans-unit id="h976c2dcae9887ad8">
         <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
-        <target state="final">We hebben nog <x id="0" equiv-text="${amount}"/> nodig om <x id="1" equiv-text="${year}"/> af te ronden!</target>
+        <target state="needs-translation">We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</target>
       </trans-unit>
     </body>
   </file>
