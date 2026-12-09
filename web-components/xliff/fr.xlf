@@ -1081,14 +1081,6 @@
         <source>until <x id="0" equiv-text="${day}"/></source>
         <target state="translated">jusqu'à <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
-        <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">À nos lecteurs en France : rejoignez les <x id="0" equiv-text="${count}"/> personnes qui permettent à Open Food Facts de rester gratuit.</target>
-      </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
-        <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">À nos lecteurs en France : rejoignez les personnes qui permettent à Open Food Facts de rester gratuit.</target>
-      </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">Rejoignez les <x id="0" equiv-text="${count}"/> personnes qui permettent à Open Food Facts de rester gratuit.</target>
@@ -1112,6 +1104,14 @@
 <trans-unit id="h976c2dcae9887ad8">
   <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
   <target state="translated">Il nous manque encore <x id="0" equiv-text="${amount}"/> pour terminer <x id="1" equiv-text="${year}"/> !</target>
+</trans-unit>
+<trans-unit id="s7678aabf7b3cf1df">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+  <target state="translated">À nos lecteurs (<x id="0" equiv-text="${country}"/>) : rejoignez les <x id="1" equiv-text="${count}"/> personnes qui permettent à Open Food Facts de rester gratuit.</target>
+</trans-unit>
+<trans-unit id="s94890927bf9b19c9">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
+  <target state="translated">À nos lecteurs (<x id="0" equiv-text="${country}"/>) : rejoignez les personnes qui permettent à Open Food Facts de rester gratuit.</target>
 </trans-unit>
     </body>
   </file>

@@ -76,7 +76,7 @@ export class DonationBanner extends LitElement {
   @property({ type: Number })
   selected?: number
 
-  /** ISO country code; only `"fr"` (case-insensitive) changes any copy. */
+  /** ISO country code (case-insensitive). Names the country in the campaign headline; `"fr"` also adds the tax line. */
   @property({ type: String })
   country?: string
 
@@ -298,6 +298,21 @@ export class DonationBanner extends LitElement {
 
   private get isFrance(): boolean {
     return (this.country ?? "").toLowerCase() === "fr"
+  }
+
+  /** The country's name in the banner's language, or null for a missing or unknown code. */
+  private get countryName(): string | null {
+    const code = (this.country ?? "").toUpperCase()
+    // ZZ is the code for "Unknown Region", which has a name but is not a country
+    if (!/^[A-Z]{2}$/.test(code) || code === "ZZ") {
+      return null
+    }
+    try {
+      const names = new Intl.DisplayNames([this.locale], { type: "region", fallback: "none" })
+      return names.of(code) ?? null
+    } catch {
+      return null
+    }
   }
 
   private get currency(): string {
@@ -907,17 +922,18 @@ export class DonationBanner extends LitElement {
 
   private h2Headline(): string {
     const count = this.countText
-    if (this.isFrance) {
+    const country = this.countryName
+    if (country) {
       return count
         ? this.copy(
             "title",
             msg(
-              str`To our readers in France: join the ${count} people keeping Open Food Facts free.`
+              str`To our readers in ${country}: join the ${count} people keeping Open Food Facts free.`
             )
           )
         : this.copy(
             "title",
-            msg("To our readers in France: join the people keeping Open Food Facts free.")
+            msg(str`To our readers in ${country}: join the people keeping Open Food Facts free.`)
           )
     }
     return this.joinHeadline()

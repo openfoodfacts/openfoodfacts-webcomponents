@@ -1083,14 +1083,6 @@
         <source>until <x id="0" equiv-text="${day}"/></source>
         <target state="translated"><x id="0" equiv-text="${day}"/> အထိ</target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
-        <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">ပြင်သစ်ရှိ ကျွန်ုပ်တို့၏ စာဖတ်သူများထံ- Open Food Facts ကို အခမဲ့ထားရှိပေးနေသော လူ <x id="0" equiv-text="${count}"/> ဦးနှင့် ပူးပေါင်းပါ။</target>
-      </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
-        <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">ပြင်သစ်ရှိ ကျွန်ုပ်တို့၏ စာဖတ်သူများထံ- Open Food Facts ကို အခမဲ့ထားရှိပေးနေသူများနှင့် ပူးပေါင်းပါ။</target>
-      </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">Open Food Facts ကို အခမဲ့ထားရှိပေးနေသော လူ <x id="0" equiv-text="${count}"/> ဦးနှင့် ပူးပေါင်းပါ။</target>
@@ -1114,6 +1106,12 @@
 <trans-unit id="h976c2dcae9887ad8">
   <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
   <target state="translated"><x id="1" equiv-text="${year}"/> ခုနှစ်ကို အပြီးသတ်ရန် ကျွန်ုပ်တို့ထံ <x id="0" equiv-text="${amount}"/> လိုအပ်နေသေးသည်။</target>
+</trans-unit>
+<trans-unit id="s7678aabf7b3cf1df">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+</trans-unit>
+<trans-unit id="s94890927bf9b19c9">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
 </trans-unit>
     </body>
   </file>
