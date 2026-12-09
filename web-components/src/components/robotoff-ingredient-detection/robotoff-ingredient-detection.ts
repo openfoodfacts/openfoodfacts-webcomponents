@@ -72,6 +72,10 @@ export class RobotoffIngredientDetection extends DisplayProductLinkMixin(
   @property({ type: String, attribute: "product-code", reflect: true })
   productCode?: string = undefined
 
+  /** Enable four-corner selection when proposing a better crop. */
+  @property({ type: Boolean, attribute: "polygon-crop" })
+  polygonCrop = false
+
   /**
    * Current index of the insight
    * @type {number}
@@ -186,6 +190,7 @@ export class RobotoffIngredientDetection extends DisplayProductLinkMixin(
         <robotoff-ingredient-detection-form
           .insight=${insight}
           .loading=${this.loading}
+          .polygonCrop=${this.polygonCrop}
           @submit=${this.onFormSubmit}
         ></robotoff-ingredient-detection-form>
       </div>
