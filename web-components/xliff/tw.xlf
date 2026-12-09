@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">Sika gyigyeɛ nkɔsoɔ</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="translated">Yɛda so ara hia €120,000 de awie afe 2026!</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
         <target state="translated">Bɛyɛ Open Food Facts boafo</target>
@@ -1017,6 +1013,7 @@
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="needs-translation">Support</target>
+        <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
@@ -1113,6 +1110,10 @@
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated"><x id="0" equiv-text="${amount}"/> bosome biara ma ɛkɔ so saa ara.</target>
+      </trans-unit>
+      <trans-unit id="h976c2dcae9887ad8">
+        <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+        <target state="needs-translation">We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</target>
       </trans-unit>
     </body>
   </file>
