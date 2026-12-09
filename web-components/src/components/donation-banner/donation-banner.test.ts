@@ -114,6 +114,65 @@ describe("donation-banner", () => {
     expect(donateLink(element)).toContain("utm_content=meter")
   })
 
+  const hookText = (element: any) =>
+    element.shadowRoot
+      .querySelector(".donation-banner-footer__hook-section p")
+      .textContent.replace(/\s+/g, " ")
+      .trim()
+
+  it.each([
+    [59059, "€110,941"],
+    [47431, "€122,569"],
+  ])("headlines the amount the meter shows as missing (raised %i)", async (raised, missing) => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised, goal: 170000, currency: "EUR" })
+    )
+
+    expect(hookText(element)).toBe(
+      `We still need ${missing} to finish ${new Date().getFullYear()}!`
+    )
+  })
+
+  it("headlines the feed's currency", async () => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised: 59059, goal: 170000, currency: "USD" })
+    )
+
+    expect(hookText(element)).toContain("$110,941")
+  })
+
+  it("keeps the goal-year after the year turns", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2027-01-15T12:00:00Z"))
+    try {
+      vi.mocked(global.fetch).mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => campaignFeed({ raised: 59059, goal: 170000, currency: "EUR" }),
+      } as Response)
+      const element = document.createElement("donation-banner") as any
+      const states = meterStates(element)
+      element.setAttribute("goal-year", "2026")
+      element.setAttribute("news-url", FEED_URL)
+      document.body.appendChild(element)
+      await settle(element, states)
+
+      expect(hookText(element)).toBe("We still need €110,941 to finish 2026!")
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("headlines no amount once the goal is reached or the feed has no figures", async () => {
+    const reached = await createMeteredBanner(
+      campaignFeed({ raised: 170000, goal: 170000, currency: "EUR" })
+    )
+    const empty = await createMeteredBanner(campaignFeed({ raised: 44156, currency: "EUR" }))
+
+    expect(hookText(reached)).toBe("Join the people keeping Open Food Facts free.")
+    expect(hookText(empty)).toBe("Join the people keeping Open Food Facts free.")
+  })
+
   it("leaves the link untagged when the feed carries no figures to show", async () => {
     const element = await createMeteredBanner(campaignFeed({ raised: 44156, currency: "EUR" }))
 
@@ -249,7 +308,7 @@ describe("donation-banner", () => {
     ).toBe("Become an Open Food Facts patron")
     expect(
       element.shadowRoot.querySelector(".donation-banner-footer__hook-section p").textContent.trim()
-    ).toBe("We still need €120,000 to finish 2026!")
+    ).toBe("Join the people keeping Open Food Facts free.")
     expect(
       element.shadowRoot
         .querySelector(".donation-banner-footer__actions-section__financial p")
@@ -337,7 +396,7 @@ const DEFAULT_MARKUP = (nextYear: string) => `<section>
       <div class="donation-banner-footer row">
         <div class="donation-banner-footer__left-aside">
           <div class="donation-banner-footer__hook-section">
-            <p>We still need €120,000 to finish 2026!</p>
+            <p>Join the people keeping Open Food Facts free.</p>
           </div>
           <img class="group-image" src="/assets/images/donation-banner-group-photo.png" alt="group photo donation ${nextYear}">
         </div>
@@ -1306,6 +1365,223 @@ describe("donation-banner variants", () => {
       await element.updateComplete
       expect(element.shadowRoot.querySelector(".bar")).not.toBeNull()
       expect(document.body.style.paddingBottom).toBe("56px")
+    })
+  })
+
+  describe("classic sheet, panel and bar", () => {
+    const CLASSIC_ASK = [
+      "keeping our database open and available to all,",
+      "remain independent of the food industry,",
+      "support the advancement of public health research.",
+    ]
+
+    const mountClassic = async (variant: string, attributes: Record<string, string> = {}) => {
+      const element = await mountVariant(
+        variant,
+        { "news-url": FEED_URL, "news-id": "camp", "goal-year": "2026", ...attributes },
+        feed()
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      return element
+    }
+
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(48)
+    })
+
+    it("renders nothing and holds no lock or padding until the feed has figures", async () => {
+      document.body.style.overflow = ""
+      document.body.style.paddingBottom = ""
+      for (const variant of ["classic-sheet", "classic-panel", "classic-bar"]) {
+        const element = await mountVariant(variant)
+        expect(text(element), variant).toBe("")
+        expect(document.body.style.overflow, variant).toBe("")
+        expect(document.body.style.paddingBottom, variant).toBe("")
+        element.remove()
+      }
+    })
+
+    it("a feed that resolves after removal locks nothing, and the sheet opens on re-insert", async () => {
+      let resolve!: (response: Response) => void
+      vi.mocked(global.fetch).mockReturnValue(new Promise<Response>((r) => (resolve = r)))
+      const element = await mountVariant("classic-sheet", {
+        "news-url": FEED_URL,
+        "news-id": "camp",
+        "goal-year": "2026",
+      })
+      element.remove()
+      resolve({ ok: true, status: 200, json: async () => feed() } as Response)
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(document.body.style.overflow).toBe("")
+
+      document.body.appendChild(element)
+      expect(document.body.style.overflow).toBe("hidden")
+      element.remove()
+      expect(document.body.style.overflow).toBe("")
+    })
+
+    it("says how much is still missing, highlighted, for the goal year", async () => {
+      for (const variant of ["classic-sheet", "classic-panel", "classic-bar"]) {
+        const element = await mountClassic(variant)
+        expect(text(element), variant).toContain("We still need €122,569 to finish 2026!")
+        expect(element.shadowRoot.querySelector("em").textContent, variant).toBe("€122,569")
+        element.remove()
+      }
+    })
+
+    it("sheet and panel reuse the default banner's intro, three of its bullets, the 8x line and I SUPPORT", async () => {
+      for (const variant of ["classic-sheet", "classic-panel"]) {
+        const element = await mountClassic(variant, { "utm-content": "top:x" })
+        expect(listItems(element), variant).toEqual(CLASSIC_ASK)
+        expect(text(element), variant).toContain(
+          "Your donations fund the day-to-day operations of our non-profit association:"
+        )
+        expect(text(element), variant).toContain("we'd get over 8 times our yearly budget!")
+        const go = element.shadowRoot.querySelector("a.go")
+        expect(go.textContent.trim(), variant).toBe("I SUPPORT")
+        expect(new URL(go.href).searchParams.get("utm_content"), variant).toBe("top:x")
+        expect(meterOf(element), variant).not.toBeNull()
+        element.remove()
+      }
+    })
+
+    it("sheet: modal dialog with a scroll lock; Esc, backdrop and x minimize", async () => {
+      document.body.style.overflow = ""
+      const element = await mountClassic("classic-sheet")
+      const dialog = element.shadowRoot.querySelector('[role="dialog"]')
+      expect(dialog.getAttribute("aria-modal")).toBe("true")
+      expect(element.shadowRoot.activeElement).toBe(dialog)
+      expect(document.body.style.overflow).toBe("hidden")
+      expect(text(element)).not.toContain("Become an Open Food Facts patron")
+
+      const detail = bannerEvents(element)
+      element.shadowRoot.querySelector(".overlay").click()
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
+      element.shadowRoot.querySelector(".close").click()
+      expect(detail).toEqual(Array(3).fill({ action: "minimize", variant: "classic-sheet" }))
+
+      element.remove()
+      expect(document.body.style.overflow).toBe("")
+    })
+
+    it("panel: patron title, no overlay, no lock, no focus move; x minimizes", async () => {
+      document.body.style.overflow = ""
+      const element = await mountClassic("classic-panel")
+      expect(text(element)).toContain("Become an Open Food Facts patron")
+      expect(element.shadowRoot.querySelector(".overlay")).toBeNull()
+      expect(element.shadowRoot.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.style.overflow).toBe("")
+      expect(element.shadowRoot.activeElement).toBeNull()
+
+      const detail = bannerEvents(element)
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
+      element.shadowRoot.querySelector(".close").click()
+      expect(detail).toEqual([{ action: "minimize", variant: "classic-panel" }])
+    })
+
+    it("bar: pads the body, x dismisses and removes it, a click is reported", async () => {
+      const element = await mountClassic("classic-bar")
+      expect(element.shadowRoot.querySelector("img")).toBeNull()
+      expect(document.body.style.paddingBottom).toBe("48px")
+
+      const detail = bannerEvents(element)
+      element.shadowRoot.querySelector("a.go").click()
+      element.shadowRoot.querySelector(".close").click()
+      await element.updateComplete
+      expect(detail).toEqual([
+        { action: "click", variant: "classic-bar" },
+        { action: "dismiss", variant: "classic-bar" },
+      ])
+      expect(element.shadowRoot.querySelector(".classic-bar")).toBeNull()
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("once the goal is reached: no headline, the dialog keeps a name, no bar", async () => {
+      const reached = feed({ raised: 170000 })
+      for (const variant of ["classic-sheet", "classic-panel"]) {
+        const element = await mountVariant(
+          variant,
+          { "news-url": FEED_URL, "news-id": "camp" },
+          reached
+        )
+        await waitUntil(() => text(element).includes("I SUPPORT"), "Expected the view")
+        expect(text(element), variant).not.toContain("We still need")
+        const box = element.shadowRoot.querySelector(".classic")
+        expect(box.hasAttribute("aria-labelledby"), variant).toBe(false)
+        expect(box.getAttribute("aria-label"), variant).toBe("Become an Open Food Facts patron")
+        element.remove()
+      }
+      const bar = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        reached
+      )
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      await bar.updateComplete
+      expect(text(bar)).toBe("")
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("bar: drops its page padding when a new item has reached its goal", async () => {
+      const body = {
+        news: { camp: feedItem({}), done: feedItem({ raised: 170000 }) },
+        tagline_feed: { default: { news: [{ id: "camp" }, { id: "done" }] } },
+      }
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        body
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the bar")
+      await waitUntil(() => document.body.style.paddingBottom !== "", "Expected padding")
+      element.setAttribute("news-id", "done")
+      await waitUntil(() => text(element) === "", "Expected no bar")
+      await element.updateComplete
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("defaults the goal year to this year", async () => {
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        feed()
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(text(element)).toContain(`to finish ${new Date().getFullYear()}!`)
+    })
+
+    it("sheet: Tab from the last focusable wraps to the first", async () => {
+      const element = await mountClassic("classic-sheet")
+      const dialog = element.shadowRoot.querySelector('[role="dialog"]') as HTMLElement
+      const focusable = Array.from(dialog.querySelectorAll("button, a[href]")) as HTMLElement[]
+      const last = focusable[focusable.length - 1]
+      last.focus()
+      last.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        })
+      )
+      expect(element.shadowRoot.activeElement).toBe(focusable[0])
+    })
+
+    it("formats the amount for the page language", async () => {
+      languageCode.set("fr")
+      try {
+        const element = await mountVariant(
+          "classic-bar",
+          { "news-url": FEED_URL, "news-id": "camp" },
+          feed()
+        )
+        await waitUntil(() => element.shadowRoot.querySelector("em"), "Expected the amount")
+        expect(element.shadowRoot.querySelector("em").textContent.replace(/\s/g, " ")).toBe(
+          "122 569 €"
+        )
+      } finally {
+        languageCode.set(DEFAULT_LANGUAGE_CODE)
+      }
     })
   })
 

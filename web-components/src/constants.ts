@@ -34,6 +34,9 @@ export enum DonationBannerVariant {
   STRIP = "strip",
   SHEET = "sheet",
   BAR = "bar",
+  CLASSIC_SHEET = "classic-sheet",
+  CLASSIC_PANEL = "classic-panel",
+  CLASSIC_BAR = "classic-bar",
 }
 
 export enum DonationBannerAction {
