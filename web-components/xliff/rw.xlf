@@ -751,10 +751,6 @@
   <source>Fundraiser progress</source>
   <target state="translated">Aho iterambere ryo gukusanya inkunga rigeze</target>
 </trans-unit>
-<trans-unit id="s8966e013dce8891f">
-  <source>We still need €120,000 to finish 2026!</source>
-  <target state="translated">Turacyafite amayero 120.000 akenewe kugira ngo dusoze 2026!</target>
-</trans-unit>
 <trans-unit id="s4b2638408d2e3aa8">
   <source>Become an Open Food Facts patron</source>
   <target state="translated">Ba umuterankunga wa Open Food Facts</target>
@@ -774,6 +770,7 @@
 <trans-unit id="s3736464cf8d6fa08">
   <source>Support</source>
   <target state="translated">Shyigikira</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
 </trans-unit>
 <trans-unit id="sfaf54e55dd9b80b7">
   <source>Most popular</source>
@@ -870,6 +867,10 @@
 <trans-unit id="sbbbd081f048248b3">
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated"><x id="0" equiv-text="${amount}"/> ku kwezi bituma bikomeza gutyo.</target>
+</trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Turacyafite <x id="0" equiv-text="${amount}"/> akenewe kugira ngo dusoze <x id="1" equiv-text="${year}"/>!</target>
 </trans-unit>
 </body>
 </file>
