@@ -110,10 +110,6 @@
         <source>Install the app!</source>
         <target state="final">앱을 설치하세요!</target>
       </trans-unit>
-      <trans-unit id="h5d824b4954e56ea5">
-        <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">매일 섭취하는 <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>가지<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>가지 음식을 스캔하세요<x id="2" equiv-text="&lt;/span&gt;"/></target>
-      </trans-unit>
       <trans-unit id="s8a8bfd67f2dd2810">
         <source>Download the OFF app with this QR code</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">이 QR 코드를 사용하여 OFF 앱을 다운로드하세요.</target>
@@ -1114,6 +1110,15 @@
 <trans-unit id="h976c2dcae9887ad8">
   <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
   <target state="translated"><x id="1" equiv-text="${year}"/>년을 마무리하기 위해 아직 <x id="0" equiv-text="${amount}"/>가 더 필요합니다!</target>
+</trans-unit>
+<trans-unit id="s43da069fe4a70fde">
+  <source>everyday</source>
+</trans-unit>
+<trans-unit id="scaba6bafa2f8df8e">
+  <source>foods</source>
+</trans-unit>
+<trans-unit id="se5911b0216fe672d">
+  <source>Scan your {everyday} {foods}</source>
 </trans-unit>
     </body>
   </file>
