@@ -990,10 +990,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">Хід збору коштів</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f" approved="yes">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="final">Нам все ще потрібно 120 000 євро, щоб закінчити 2026 рік</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8" approved="yes">
         <source>Become an Open Food Facts patron</source>
         <target state="final">Станьте патроном Open Food Facts</target>
@@ -1013,6 +1009,7 @@
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="translated">Підтримка</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
@@ -1110,6 +1107,10 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated"><x id="0" equiv-text="${amount}"/> на місяць підтримують його роботу.</target>
       </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">Нам все ще потрібно <x id="0" equiv-text="${amount}"/>, щоб закінчити <x id="1" equiv-text="${year}"/> рік</target>
+</trans-unit>
 <trans-unit id="s43da069fe4a70fde">
   <source>everyday</source>
 </trans-unit>

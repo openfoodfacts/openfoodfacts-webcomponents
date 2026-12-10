@@ -748,10 +748,6 @@
   <source>Fundraiser progress</source>
   <target state="translated">د مرستو راټولولو پرمختګ</target>
 </trans-unit>
-<trans-unit id="s8966e013dce8891f">
-  <source>We still need €120,000 to finish 2026!</source>
-  <target state="translated">موږ د ۲۰۲۶ کال پای ته رسولو لپاره لاهم ۱۲۰،۰۰۰ یورو ته اړتیا لرو!</target>
-</trans-unit>
 <trans-unit id="s4b2638408d2e3aa8">
   <source>Become an Open Food Facts patron</source>
   <target state="translated">د Open Food Facts ملاتړی شئ</target>
@@ -771,6 +767,7 @@
 <trans-unit id="s3736464cf8d6fa08">
   <source>Support</source>
   <target state="translated">ملاتړ</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
 </trans-unit>
 <trans-unit id="sfaf54e55dd9b80b7">
   <source>Most popular</source>
@@ -867,6 +864,10 @@
 <trans-unit id="sbbbd081f048248b3">
   <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
   <target state="translated">په میاشت کې <x id="0" equiv-text="${amount}"/> دا همداسې ساتي.</target>
+</trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated">موږ د <x id="1" equiv-text="${year}"/> کال پای ته رسولو لپاره لاهم <x id="0" equiv-text="${amount}"/> ته اړتیا لرو!</target>
 </trans-unit>
 <trans-unit id="s43da069fe4a70fde">
   <source>everyday</source>

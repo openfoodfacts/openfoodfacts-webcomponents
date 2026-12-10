@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.21.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.20.0...v1.21.0) (2026-12-09)
+
+
+### Features
+
+* **donation-banner:** classic sheet, panel and bar views ([#860](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/860)) ([089ef5d](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/089ef5d8cd597e52086d06fcffe9bef4a6c2365e))
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify from 3.4.18 to 3.5.0 in /web-components ([b940184](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b940184af20fe63a2ecc7b4aeb6937143bcc9e01))
+
 ## [1.20.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.19.0...v1.20.0) (2026-12-01)
 
 
