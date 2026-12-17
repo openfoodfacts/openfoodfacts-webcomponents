@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file target-language="en-GB" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+  <file target-language="en-AU" source-language="en" original="lit-localize-inputs" datatype="plaintext">
     <body>
       <trans-unit id="s49730f3d5751a433">
         <source>Loading...</source>
@@ -262,7 +262,7 @@
       </trans-unit>
       <trans-unit id="seffa8ca49175b5f0">
         <source>Personalized properties</source>
-        <target state="translated">Personalised properties</target>
+        <target state="translated">Personalized properties</target>
       </trans-unit>
       <trans-unit id="s907f7a97c6b29425">
         <source>Be aware the data model might be modified. Use at your own risk.</source>
@@ -286,11 +286,11 @@
       </trans-unit>
       <trans-unit id="s42dd66b2441566fd">
         <source>Center icon</source>
-        <target state="translated">Centre the icon</target>
+        <target state="translated">Center icon</target>
       </trans-unit>
       <trans-unit id="s422bba9636ce2489">
         <source>Center image</source>
-        <target state="translated">Centre the image</target>
+        <target state="translated">Center image</target>
       </trans-unit>
       <trans-unit id="s8038273de2cf8b73">
         <source>Please select a region to crop.</source>
@@ -808,7 +808,7 @@
       </trans-unit>
       <trans-unit id="s091d3d07b5b3076f">
         <source>OK</source>
-        <target state="translated">OK</target>
+        <target state="translated">Ok</target>
       </trans-unit>
       <trans-unit id="s72c9c4e6ab4ca7ae">
         <source>Value replaced successfully!</source>
@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">Fundraiser progress</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="translated">We still need €120,000 to finish 2026!</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
         <target state="translated">Become an Open Food Facts patron</target>
@@ -1017,6 +1013,7 @@
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="translated">Support</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
@@ -1114,26 +1111,14 @@
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
         <target state="translated"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
       </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+</trans-unit>
 <trans-unit id="s2068cd808cfb9ee5">
   <source>Last packaging-change event</source>
 </trans-unit>
 <trans-unit id="sb60ffe256cfa322e">
   <source>No edit yet.</source>
-</trans-unit>
-<trans-unit id="scf96c4bf8006fd23">
-  <source>No packaging parts.</source>
-</trans-unit>
-<trans-unit id="se8d1dc9b3c5efd07">
-  <source>Packaging part <x id="0" equiv-text="${index + 1}"/></source>
-</trans-unit>
-<trans-unit id="s2c6c47f92443800e">
-  <source>Number of units</source>
-</trans-unit>
-<trans-unit id="s2de969afacdaa7a6">
-  <source>Shape</source>
-</trans-unit>
-<trans-unit id="sb19c9290038389c0">
-  <source>Material</source>
 </trans-unit>
 <trans-unit id="s4c509885ba8970b9">
   <source>Searching for suggestions...</source>
@@ -1144,11 +1129,26 @@
 <trans-unit id="s3ca99ce3f1ca605a">
   <source>Could not load suggestions.</source>
 </trans-unit>
+<trans-unit id="s2de969afacdaa7a6">
+  <source>Shape</source>
+</trans-unit>
+<trans-unit id="sb19c9290038389c0">
+  <source>Material</source>
+</trans-unit>
 <trans-unit id="s493b7d91ffaa32f1">
   <source>Retry shape suggestions</source>
 </trans-unit>
 <trans-unit id="s6115a51abcde22bb">
   <source>Retry material suggestions</source>
+</trans-unit>
+<trans-unit id="scf96c4bf8006fd23">
+  <source>No packaging parts.</source>
+</trans-unit>
+<trans-unit id="se8d1dc9b3c5efd07">
+  <source>Packaging part <x id="0" equiv-text="${index + 1}"/></source>
+</trans-unit>
+<trans-unit id="s2c6c47f92443800e">
+  <source>Number of units</source>
 </trans-unit>
 <trans-unit id="sb9e0fc1b28955565">
   <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>

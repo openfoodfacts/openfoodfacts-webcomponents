@@ -1,6 +1,7 @@
 import { EventState } from "../constants"
 import type { RobotoffConfigurationOptions } from "./robotoff"
 import type { FolksonomyConfigurationOptions } from "./folksonomy"
+import type { Funding } from "./news-feed"
 
 export type OffWebcomponentConfigurationOptions = {
   robotoffConfiguration: RobotoffConfigurationOptions
@@ -28,6 +29,11 @@ export type QuestionStateEventDetail = {
 } & BasicStateEventDetail
 
 export type QuestionStateEvent = CustomEvent<QuestionStateEventDetail>
+
+/** `funding` is set while the meter shows figures. */
+export type DonationMeterStateEventDetail = {
+  funding?: Funding
+} & BasicStateEventDetail
 
 export type DonationBannerStateEventDetail = {
   action: "dismiss" | "minimize" | "already-donated" | "click"

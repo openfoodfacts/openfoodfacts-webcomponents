@@ -5,7 +5,7 @@ import { localized, msg, str } from "@lit/localize"
 import { Task, TaskStatus } from "@lit/task"
 import { languageCode } from "../../signals/app"
 import { EventState, EventType } from "../../constants"
-import type { BasicStateEventDetail } from "../../types"
+import type { DonationMeterStateEventDetail } from "../../types"
 import type { Funding, NewsData } from "../../types/news-feed"
 import { findFunding, parseFunding } from "../../utils/funding"
 
@@ -20,7 +20,7 @@ import { findFunding, parseFunding } from "../../utils/funding"
  *   url="https://raw.githubusercontent.com/openfoodfacts/smooth-app_assets/refs/heads/main/prod/tagline/web/main.json"
  * ></donation-meter>
  *
- * @fires {EventType.DONATION_METER_STATE} - When the element starts or stops showing figures.
+ * @fires {EventType.DONATION_METER_STATE} - When the element starts or stops showing figures, with the figures it shows.
  */
 @customElement("donation-meter")
 @localized()
@@ -155,7 +155,8 @@ export class DonationMeter extends LitElement {
       return
     }
     this.lastState = state
-    const detail: BasicStateEventDetail = { state }
+    const funding = this.visibleFunding ?? undefined
+    const detail: DonationMeterStateEventDetail = funding ? { state, funding } : { state }
     this.dispatchEvent(
       new CustomEvent(EventType.DONATION_METER_STATE, { detail, bubbles: true, composed: true })
     )
@@ -208,7 +209,7 @@ export class DonationMeter extends LitElement {
   }
 
   private renderShortfall(missing: string) {
-    return html`<span class="shortfall">${msg(str`${missing} short`)}</span>`
+    return html`<span class="shortfall" part="shortfall">${msg(str`${missing} short`)}</span>`
   }
 
   /** The one-line summary: `{raised} raised of {goal} · {count} supporters · until {end_date}`. */
