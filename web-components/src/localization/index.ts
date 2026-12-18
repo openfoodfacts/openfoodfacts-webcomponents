@@ -14,7 +14,7 @@ export const { getLocale, setLocale } = configureLocalization({
 export const setLanguageCode = (newLanguageCode: string) => {
   // Untranslated languages (e.g. "ab") use the source-locale UI; data requests keep the requested code.
   const isTranslated = (targetLocales as readonly string[]).includes(newLanguageCode)
-  let code = newLanguageCode
+  let code = newLanguageCode || sourceLocale
   if (!isTranslated) {
     console.warn(`No translation for language code "${newLanguageCode}", using "${sourceLocale}"`)
     // Components pass the code to Intl and into URLs, so it must be a valid locale tag.
