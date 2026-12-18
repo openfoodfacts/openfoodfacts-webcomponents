@@ -62,4 +62,4 @@ document.body.append(editor)
   to the units field of the next available part, or to Add packaging part when the
   list becomes empty.
 
-The Storybook examples show the last emitted payload, including fields that the basic editor does not edit. Taxonomy suggestions require access to the configured API server.
+The Storybook examples cover empty, single-part and multiple-part lists, plus parts with additional fields. Taxonomy suggestions require access to the configured API server.

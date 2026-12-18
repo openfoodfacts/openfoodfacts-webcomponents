@@ -19,6 +19,27 @@ const edit = async (editor: PackagingInput, value: string, index = 0) => {
 }
 
 describe("packaging-input", () => {
+  it.each([1, undefined])("resets an unfinished units draft on replacement (%s)", async (units) => {
+    const editor = await makeEditor()
+    editor.packagings = [{ number_of_units: units }]
+    await elementUpdated(editor)
+    const input = inputs(editor)[0]
+    input.focus()
+    input.value = "2"
+    const changed = vi.fn()
+    editor.addEventListener("packaging-change", changed)
+    const replacement = [{ number_of_units: units, weight_measured: 120 }]
+    editor.packagings = replacement
+    await elementUpdated(editor)
+    expect(inputs(editor)[0]).toBe(input)
+    expect(editor.shadowRoot!.activeElement).toBe(input)
+    expect(input.value).toBe(units === undefined ? "" : String(units))
+    input.dispatchEvent(new Event("change", { bubbles: true }))
+    await elementUpdated(editor)
+    expect(changed).not.toHaveBeenCalled()
+    expect(editor.packagings).toEqual(replacement)
+  })
+
   it.each([false, true])(
     "keeps row identity and focus when the host echoes an edit (clone=%s)",
     async (clone) => {

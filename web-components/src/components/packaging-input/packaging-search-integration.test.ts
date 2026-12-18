@@ -279,7 +279,7 @@ describe("packaging input taxonomy search", () => {
     expect(fieldOf(editor).autocomplete.shadowRoot!.activeElement).toBe(input)
   })
 
-  it("discards a pending response on disconnection and can search again", async () => {
+  it("does not restart a queued configuration search after disconnection and can reconnect", async () => {
     const editor = await editorWith()
     const { input, autocomplete } = fieldOf(editor)
     const pending = deferred()
@@ -287,9 +287,12 @@ describe("packaging input taxonomy search", () => {
     const container = editor.parentElement!
     input.focus()
     await settle(editor)
+    languageCode.set(languageCode.get() === "es" ? "fr" : "es")
     editor.remove()
     pending.resolve(["Old suggestion"])
     await vi.advanceTimersByTimeAsync(0)
+    await elementUpdated(editor)
+    expect(api).toHaveBeenCalledTimes(1)
     container.append(editor)
     await settle(editor)
     expect(autocomplete.suggestions).toEqual([])
@@ -298,6 +301,34 @@ describe("packaging input taxonomy search", () => {
     expect(api).toHaveBeenCalledTimes(2)
     expect(autocomplete.suggestions).toEqual([{ value: "New suggestion" }])
   })
+
+  it.each([
+    { name: "language", signal: languageCode, value: "es" },
+    { name: "country", signal: countryCode, value: "es" },
+    { name: "apiUrl", signal: openfoodfactsApiUrl, value: "https://example.test" },
+  ] as const)(
+    "uses the selected label when $name restarts the search",
+    async ({ name, signal, value }) => {
+      const editor = await editorWith([{ shape: { lc_name: "bot" } }])
+      const { input } = fieldOf(editor)
+      api.mockResolvedValue(["Bottle"])
+      input.focus()
+      await settle(editor)
+      press(input, "ArrowDown")
+      await settle(editor)
+      press(input, "Enter")
+      await settle(editor)
+      expect(input.value).toBe("Bottle")
+      const nextValue =
+        signal.get() !== value ? value : name === "apiUrl" ? "https://another.example.test" : "de"
+      signal.set(nextValue)
+      await settle(editor)
+      expect(api).toHaveBeenCalledTimes(2)
+      expect(api).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "Bottle", [name]: nextValue })
+      )
+    }
+  )
 
   it.each(fields)(
     "keeps the %s draft through loading and emits its language only on confirmation",

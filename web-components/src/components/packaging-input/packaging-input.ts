@@ -175,6 +175,10 @@ export class PackagingInput extends SignalWatcher(LitElement) {
           // A genuine replacement also resets drafts whose stored text did not change.
           newParts.forEach((part, index) => {
             const row = this.shadowRoot?.querySelector(`[data-part-key="${this.partKeys[index]}"]`)
+            const units = row?.querySelector<HTMLInputElement>('input[type="number"]')
+            if (units) {
+              units.value = part.number_of_units === undefined ? "" : String(part.number_of_units)
+            }
             for (const field of ["shape", "material"] as const) {
               const input = row?.querySelector<AutocompleteInput>(
                 `[data-taxonomy-field="${field}"]`
@@ -290,6 +294,10 @@ export class PackagingInput extends SignalWatcher(LitElement) {
 
     // Show the same trimmed value that will be stored.
     input.value = newText
+    if (this.activeSearch?.partKey === this.partKeys[index] && this.activeSearch.field === field) {
+      // Preserve the identity used to validate an in-flight response.
+      this.activeSearch.text = newText
+    }
 
     if (newText === currentText) return
 
@@ -433,6 +441,7 @@ export class PackagingInput extends SignalWatcher(LitElement) {
   }
   override disconnectedCallback() {
     this.composingInput = null
+    this.activeSearch = null
     super.disconnectedCallback()
   }
   private renderTaxonomyField(
