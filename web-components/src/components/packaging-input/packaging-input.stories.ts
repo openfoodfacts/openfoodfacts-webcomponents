@@ -1,8 +1,6 @@
 import { html } from "lit"
-import { msg } from "@lit/localize"
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
 import type { PackagingComponent } from "@openfoodfacts/openfoodfacts-nodejs"
-import type { PackagingChangeEvent } from "./packaging-input"
 import "./packaging-input"
 
 const bottle: PackagingComponent = {
@@ -21,15 +19,7 @@ const meta: Meta<{ packagings: PackagingComponent[] }> = {
   component: "packaging-input",
   render: (args) => html`
     <section style="max-width: 36rem; margin: auto;">
-      <packaging-input
-        .packagings=${args.packagings}
-        @packaging-change=${(event: PackagingChangeEvent) => {
-          const output = (event.currentTarget as HTMLElement).parentElement?.querySelector("pre")
-          if (output) output.textContent = JSON.stringify(event.detail, null, 2)
-        }}
-      ></packaging-input>
-      <h2>${msg("Last packaging-change event")}</h2>
-      <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">${msg("No edit yet.")}</pre>
+      <packaging-input .packagings=${args.packagings}></packaging-input>
     </section>
   `,
 }
