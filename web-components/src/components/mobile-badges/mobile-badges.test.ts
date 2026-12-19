@@ -3,6 +3,24 @@ import { languageCode } from "../../signals/app"
 import { DEFAULT_LANGUAGE_CODE } from "../../constants"
 import type { MobileBadges } from "./mobile-badges"
 
+const translations: Record<string, string> = {
+  everyday: "quotidien",
+  foods: "aliments",
+  "Scan your {everyday} {foods}": "Scannez vos {foods} de votre {everyday}",
+}
+
+vi.mock("@lit/localize", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@lit/localize")>()
+  return {
+    ...actual,
+    msg: vi.fn((message: unknown, ...rest: unknown[]) =>
+      typeof message === "string" && message in translations
+        ? translations[message]
+        : (actual.msg as (...args: unknown[]) => unknown)(message, ...rest)
+    ),
+  }
+})
+
 beforeAll(async () => {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
@@ -76,5 +94,24 @@ describe("mobile-badges", () => {
     expect(apkAnchor?.getAttribute("href")).toBe(
       "https://github.com/openfoodfacts/smooth-app/releases/latest?utm_source=off&utm_medium=web&utm_campaign=install_the_app_apk_footer_en"
     )
+  })
+
+  it("translates the styled words 'everyday' and 'foods' as separate messages", async () => {
+    const element = await createMobileBadges()
+    const root = element.shadowRoot
+
+    expect(root?.querySelector(".everyday")?.textContent).toBe("quotidien")
+    expect(root?.querySelector(".foods")?.textContent).toBe("aliments")
+  })
+
+  it("lets a translation put 'foods' before 'everyday' in the scan sentence", async () => {
+    const element = await createMobileBadges()
+    const scan = element.shadowRoot?.querySelector("#footer_scan")
+    const words = Array.from(scan?.querySelectorAll(".everyday, .foods") ?? []).map(
+      (span) => span.className
+    )
+
+    expect(scan?.textContent).toContain("Scannez vos aliments de votre quotidien")
+    expect(words).toEqual(["foods", "everyday"])
   })
 })
