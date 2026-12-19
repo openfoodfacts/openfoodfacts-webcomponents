@@ -74,10 +74,14 @@ export class AutocompleteInput extends LitElement {
       }
 
       @media (prefers-color-scheme: dark) {
-        .autocomplete-input {
+        input[type="text"] {
           background-color: var(--off-folksonomy-input-bg, #2a2a3a);
           border-color: var(--off-folksonomy-input-border, #555);
           color: var(--off-folksonomy-text, #e0e0e0);
+        }
+
+        input[type="text"]::placeholder {
+          color: #aaa;
         }
 
         .autocomplete-list {
