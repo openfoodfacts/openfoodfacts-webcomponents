@@ -1083,14 +1083,6 @@
         <source>until <x id="0" equiv-text="${day}"/></source>
         <target state="translated">tae noa ki <x id="0" equiv-text="${day}"/></target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
-        <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="translated">Ki ā mātou kaipānui i Wīwī: hono atu ki ngā tāngata <x id="0" equiv-text="${count}"/> e pupuri koreutu ana i a Open Food Facts.</target>
-      </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
-        <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="translated">Ki ā mātou kaipānui i Wīwī: hono atu ki ngā tāngata e pupuri koreutu ana i a Open Food Facts.</target>
-      </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">Hono atu ki ngā tāngata <x id="0" equiv-text="${count}"/> e pupuri koreutu ana i a Open Food Facts.</target>
@@ -1114,6 +1106,12 @@
 <trans-unit id="h976c2dcae9887ad8">
   <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
   <target state="translated">Kei te hiahia tonu mātou ki te <x id="0" equiv-text="${amount}"/> hei whakaoti i te tau <x id="1" equiv-text="${year}"/>!</target>
+</trans-unit>
+<trans-unit id="s7678aabf7b3cf1df">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the <x id="1" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
+</trans-unit>
+<trans-unit id="s94890927bf9b19c9">
+  <source>To our readers in <x id="0" equiv-text="${country}"/>: join the people keeping Open Food Facts free.</source>
 </trans-unit>
     </body>
   </file>
