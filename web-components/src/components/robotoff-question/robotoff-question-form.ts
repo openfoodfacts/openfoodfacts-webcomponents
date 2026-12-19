@@ -7,6 +7,7 @@ import { SignalWatcher } from "@lit-labs/signals"
 import { localized, msg } from "@lit/localize"
 import { ButtonType, getButtonClasses } from "../../styles/buttons"
 import { LoadingWithTimeoutMixin } from "../../mixins/loading-with-timeout-mixin"
+import { isNullOrUndefined } from "../../utils"
 import { FULL_WIDTH } from "../../styles/utils"
 import "../shared/loading-button"
 import "../buttons/zoom-unzoom-button"
@@ -132,7 +133,7 @@ export class RobotoffQuestionForm extends SignalWatcher(
   }
 
   private renderButtons() {
-    const isLoading = Boolean(this.loading)
+    const isLoading = !isNullOrUndefined(this.loading)
     return html`
       <div class="buttons-row">
         <loading-button
