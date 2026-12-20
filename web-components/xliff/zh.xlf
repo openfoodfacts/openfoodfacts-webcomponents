@@ -248,9 +248,9 @@
         <source>Submit</source>
         <target state="translated">送出</target>
       </trans-unit>
-      <trans-unit id="s0d5b7fee0311db68">
+      <trans-unit id="s0d5b7fee0311db68" approved="yes">
         <source>Property</source>
-        <target state="translated">屬性</target>
+        <target state="final">屬性</target>
       </trans-unit>
       <trans-unit id="s41f7dca46d3f1b4a">
         <source>Value</source>
@@ -1065,7 +1065,7 @@
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="translated">暂不</target>
+        <target state="needs-translation">Not now</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
@@ -1097,7 +1097,7 @@
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="translated">加入共同维护 Open Food Facts 免费开放的行列。</target>
+        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
