@@ -1,4 +1,4 @@
-import { LitElement, css, html, nothing } from "lit"
+import { LitElement, css, html, nothing, type PropertyValues } from "lit"
 import { customElement, property, query, state } from "lit/decorators.js"
 import { keyed } from "lit/directives/keyed.js"
 import {
@@ -329,6 +329,26 @@ export class RobotoffNutrientExtractionForm extends LitElement {
     super.attributeChangedCallback(name, oldval, newval)
     if (["insight", "nutriments-data"].includes(name)) {
       this.debounceUpdatedInsight()
+    }
+  }
+
+  /**
+   * Update the form data before rendering when the insight changes,
+   * so the recreated form never shows the values of the previous product.
+   */
+  override willUpdate(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("insight") && this.insight) {
+      this.onUpdateInsight()
+    }
+  }
+
+  /**
+   * The form data is already up to date: cancel the debounced update
+   * started when the insight attribute was reflected.
+   */
+  override updated(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("insight")) {
+      this.debounceUpdatedInsight.cancel()
     }
   }
 

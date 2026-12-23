@@ -8,10 +8,13 @@ beforeAll(async () => {
   await import("./robotoff-nutrient-extraction-form")
 })
 
-const createInsight = (id: string) =>
+const createInsight = (
+  id: string,
+  nutrients: Record<string, unknown> = { salt_100g: { value: "", unit: "g" } }
+) =>
   ({
     id,
-    data: { entities: { postprocessed: [] }, nutrients: { salt_100g: { value: "", unit: "g" } } },
+    data: { entities: { postprocessed: [] }, nutrients },
   }) as unknown as NutrientsInsight
 
 const getInput = (element: RobotoffNutrientExtractionForm, name: string) =>
@@ -65,5 +68,20 @@ describe("robotoff-nutrient-extraction-form", () => {
     await elementUpdated(element)
 
     expect(getServingSizeInput(element).value).toBe("30 g")
+  })
+
+  it("shows the data of the next product as soon as the product changes", async () => {
+    const element = await fixture<RobotoffNutrientExtractionForm>(
+      html`<robotoff-nutrient-extraction-form
+        .insight=${createInsight("first-product", { serving_size: { value: "30 g", start: 0 } })}
+      ></robotoff-nutrient-extraction-form>`
+    )
+    expect(getServingSizeInput(element).value).toBe("30 g")
+
+    // Change the product like the parent component does, without calling onUpdateInsight()
+    element.insight = createInsight("second-product")
+    await elementUpdated(element)
+
+    expect(getServingSizeInput(element).value).toBe("")
   })
 })
