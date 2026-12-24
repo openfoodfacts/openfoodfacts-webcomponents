@@ -1,4 +1,4 @@
-import { LitElement, css, html, nothing } from "lit"
+import { LitElement, css, html, nothing, type PropertyValues } from "lit"
 import { customElement, property, query, state } from "lit/decorators.js"
 import {
   type NutrientsInsight,
@@ -30,7 +30,6 @@ import { backgroundImage } from "../../directives/background-image"
 import { ALERT } from "../../styles/alert"
 import type { NutrimentsProductType } from "../../types/openfoodfacts"
 import { GREEN } from "../../utils/colors"
-import { debounceForLit } from "../../utils/debounce"
 import { removeUselessZeros, setValueAndParentsObjectIfNotExists, triggerSubmit } from "../../utils"
 import { nutrientsOrderByCountryCode, sortKeysByNutrientsOrder } from "../../signals/openfoodfacts"
 import { countryCode, languageCode } from "../../signals/app"
@@ -257,8 +256,6 @@ export class RobotoffNutrientExtractionForm extends LitElement {
       serving: {},
     }
 
-  private debounceUpdatedInsight = debounceForLit(this, () => this.onUpdateInsight())
-
   /**
    * Autocomplete value
    */
@@ -291,43 +288,33 @@ export class RobotoffNutrientExtractionForm extends LitElement {
     return nutrientsOrderByCountryCode.getItem(this.countryCode)
   }
 
-  /**
-   * Update properties when the insight is updated
-   *
-   */
-  onUpdateInsight = () => {
-    // Update the serving size value to dislay
-    this._servingSizeValue = this.insight!.data.nutrients.serving_size?.value || ""
-    // Update the insight type by checking the nutrient keys
-    this.insightAnnotationSize = Object.keys(this.insight!.data.nutrients).filter((key) =>
+  /** Reset user selections only when a different insight is loaded. */
+  private resetInsightState() {
+    this._servingSizeValue = this.insight?.data.nutrients.serving_size?.value || ""
+    this.insightAnnotationSize = Object.keys(this.insight?.data.nutrients ?? {}).some((key) =>
       key.endsWith(NUTRIENT_SUFFIX[InsightAnnotationSize.CENTGRAMS])
-    ).length
+    )
       ? InsightAnnotationSize.CENTGRAMS
       : InsightAnnotationSize.SERVING
 
-    // Update the nutrients
-    this.updateFormatedNutrients()
     this.inputHiddenBySizeAndNutrientKey = {
       [InsightAnnotationSize.CENTGRAMS]: {},
       [InsightAnnotationSize.SERVING]: {},
     }
   }
 
-  /**
-   * Update the insight type on connected callback
-   */
-  override connectedCallback() {
-    super.connectedCallback()
-    this.onUpdateInsight()
-  }
-
-  /**
-   * Update the insight type on attribute changed callback
-   */
-  override attributeChangedCallback(name: string, oldval: string, newval: string) {
-    super.attributeChangedCallback(name, oldval, newval)
-    if (["insight", "nutriments-data"].includes(name)) {
-      this.debounceUpdatedInsight()
+  override willUpdate(changedProperties: PropertyValues<this>) {
+    const previousInsight = changedProperties.get("insight") as NutrientsInsight | undefined
+    if (changedProperties.has("insight") && previousInsight?.id !== this.insight?.id) {
+      this.resetInsightState()
+    }
+    if (
+      !this.nutrients ||
+      changedProperties.has("insight") ||
+      changedProperties.has("nutrimentsData")
+    ) {
+      // Lit batches property updates; late product data must not reset the user's selection.
+      this.updateFormatedNutrients()
     }
   }
 
