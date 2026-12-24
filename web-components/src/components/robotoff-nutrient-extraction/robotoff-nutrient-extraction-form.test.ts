@@ -1,7 +1,8 @@
-import { beforeAll, describe, expect, it } from "vitest"
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 import { elementUpdated, fixture } from "@open-wc/testing/pure"
 import { html } from "lit"
-import type { NutrientsInsight } from "../../types/robotoff"
+import { InsightAnnotationSize, type NutrientsInsight } from "../../types/robotoff"
+import type { NutrimentsProductType } from "../../types/openfoodfacts"
 import type { RobotoffNutrientExtractionForm } from "./robotoff-nutrient-extraction-form"
 
 beforeAll(async () => {
@@ -101,5 +102,47 @@ describe("robotoff-nutrient-extraction-form", () => {
 
     expect(state.errors).toEqual({})
     expect(element.autocompleteValue).toBe("")
+  })
+
+  describe("debounced update", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    const createForm = async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+      const element = await fixture<RobotoffNutrientExtractionForm>(
+        html`<robotoff-nutrient-extraction-form
+          .insight=${createInsight("first-product")}
+        ></robotoff-nutrient-extraction-form>`
+      )
+      vi.runAllTimers()
+      await elementUpdated(element)
+      return element
+    }
+
+    it("does not reset a choice made just after the product changes", async () => {
+      const element = await createForm()
+
+      element.insight = createInsight("second-product")
+      await elementUpdated(element)
+      element.insightAnnotationSize = InsightAnnotationSize.SERVING
+      await elementUpdated(element)
+      vi.runAllTimers()
+      await elementUpdated(element)
+
+      expect(element.insightAnnotationSize).toBe(InsightAnnotationSize.SERVING)
+    })
+
+    it("still updates the form when the product data arrives later", async () => {
+      const element = await createForm()
+
+      element.nutrimentsData = { serving_size: "50 g", nutriments: {} } as NutrimentsProductType
+      await elementUpdated(element)
+      vi.runAllTimers()
+      await elementUpdated(element)
+
+      expect(getServingSizeInput(element).value).toBe("50 g")
+    })
   })
 })
