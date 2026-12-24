@@ -12,12 +12,11 @@ import {
   EventState,
   EventType,
 } from "../../constants"
-import type { BasicStateEventDetail, DonationBannerStateEventDetail } from "../../types"
-import type { FeedCopyKey, NewsData, NewsItem } from "../../types/news-feed"
+import type { DonationBannerStateEventDetail, DonationMeterStateEventDetail } from "../../types"
+import type { FeedCopyKey, Funding, NewsData, NewsItem } from "../../types/news-feed"
 import { findNewsItem, parseCount, parseFunding } from "../../utils/funding"
 import { classMap } from "lit/directives/class-map.js"
 import { ifDefined } from "lit/directives/if-defined.js"
-import { darkModeListener } from "../../utils/dark-mode-listener"
 import { getLocalizedDonateUrl } from "./donation-links"
 import { DONATION_BANNER_VARIANTS } from "../../styles/donation-banner-variants"
 import "../donation-meter/donation-meter"
@@ -40,7 +39,9 @@ const openOnPage = { sheets: 0, bars: 0, bodyOverflow: "" }
  *
  * With `variant="campaign"|"strip"|"sheet"|"bar"` and `news-id`, it reads copy
  * and figures from the tagline feed item named by `news-id` instead of the
- * built-in 2026 campaign text. No `variant` (or an unknown one) renders
+ * built-in 2026 campaign text. The `classic-*` variants show the default
+ * banner's own copy as a sheet, a bottom panel or a bar, and render nothing
+ * until the feed item has figures. No `variant` (or an unknown one) renders
  * exactly the banner of 1.18.0, so existing markup keeps working.
  *
  * @fires {EventType.DONATION_BANNER_STATE} - dismiss / minimize / already-donated / click
@@ -48,20 +49,14 @@ const openOnPage = { sheets: 0, bars: 0, bodyOverflow: "" }
 @customElement("donation-banner")
 @localized()
 export class DonationBanner extends LitElement {
-  /**
-   * The links to the donation page
-   * @type {Object}
-   */
+  /** The links to the donation page */
   @property({ type: Object })
-  links = {
+  links: Record<string, string> = {
     fr: "https://open-food-facts.assoconnect.com/collect/description/476750-c-faire-un-don-a-open-food-facts",
     default: "https://world.openfoodfacts.org/donate-to-open-food-facts",
   }
 
-  /**
-   * News feed carrying the campaign figures.
-   * @type {String}
-   */
+  /** News feed carrying the campaign figures. */
   @property({ type: String, attribute: "news-url" })
   newsUrl?: string
 
@@ -95,50 +90,41 @@ export class DonationBanner extends LitElement {
   @state()
   private barDismissed = false
 
-  /** Whether the meter is showing figures, not merely mounted. */
+  /** The figures the meter is showing, not merely fetching. */
   @state()
-  private meterHasFigures = false
+  private meterFunding: Funding | null = null
 
-  /**
-   * Custom link/url to the donation page.
-   * @type {String}
-   */
+  /** Custom link/url to the donation page. */
   @property({ type: String, attribute: "donate-url" })
   donateUrl?: string
 
   @property({ type: String, attribute: "donate-link" })
   donateLinkProp?: string
 
-  /**
-   * The fundraiser year (next year)
-   * @type {String}
-   */
+  /** The fundraiser year (next year) */
   @property({ type: String, reflect: true, attribute: "current-year" })
   currentYear: string = this.getDefaultYear()
 
-  /**
-   * Whether to apply dark mode styling (auto-detected from prefers-color-scheme)
-   */
-  isDarkMode = darkModeListener.darkMode
-  private _darkModeCb = (isDark: boolean) => {
-    this.isDarkMode = isDark
-    this.requestUpdate()
-  }
+  /** The year the default and `classic-*` headlines say the goal is for; defaults to this year. */
+  @property({ type: String, attribute: "goal-year" })
+  goalYear?: string
 
   /** Whether this element currently holds one of the page's sheet locks. */
   private locked = false
   private previouslyFocused: HTMLElement | null = null
+
   /** Whether this element currently counts as one of the page's padding bars. */
   private padded = false
 
   override connectedCallback() {
     super.connectedCallback()
-    darkModeListener.subscribe(this._darkModeCb)
     document.addEventListener("keydown", this.onSheetKeyDown)
+    if (this.hasUpdated) {
+      this.syncPageEffects()
+    }
   }
 
   override disconnectedCallback() {
-    darkModeListener.unsubscribe(this._darkModeCb)
     document.removeEventListener("keydown", this.onSheetKeyDown)
     this.clearPageEffects()
     super.disconnectedCallback()
@@ -159,13 +145,14 @@ export class DonationBanner extends LitElement {
     return (new Date().getFullYear() + 1).toString()
   }
 
-  private onMeterState = (event: CustomEvent<BasicStateEventDetail>) => {
+  private onMeterState = (event: CustomEvent<DonationMeterStateEventDetail>) => {
     // A meter removed from the page keeps its in-flight request, and Lit keeps
     // the listener bound to it, so a late answer must not speak for the banner.
     if (!(event.target as HTMLElement).isConnected) {
       return
     }
-    this.meterHasFigures = event.detail.state === EventState.HAS_DATA
+    this.meterFunding =
+      event.detail.state === EventState.HAS_DATA ? (event.detail.funding ?? null) : null
   }
 
   getLinkWithQueryParams(link: string, extra: Record<string, string> = {}) {
@@ -193,7 +180,7 @@ export class DonationBanner extends LitElement {
     if (this.utmContent && !params.has("utm_content")) params.set("utm_content", this.utmContent)
     // A meter showing nothing leaves the banner identical to the plain one, so
     // crediting the click to a meter that is not there would inflate the count.
-    if (this.newsUrl && this.meterHasFigures && !params.has("utm_content"))
+    if (this.newsUrl && this.meterFunding && !params.has("utm_content"))
       params.set("utm_content", "meter")
     for (const [key, value] of Object.entries(extra)) {
       params.set(key, value)
@@ -374,11 +361,20 @@ export class DonationBanner extends LitElement {
     return this.fill(feed, { ...this.baseCopyValues, ...extra })
   }
 
+  private get supportLabel(): string {
+    return this.copy(
+      "button_label",
+      msg("Support", {
+        desc: "Button that opens the donation page: give money to support Open Food Facts.",
+      })
+    )
+  }
+
   /** The Give button's label: feed `button_label`, or a built-in template filled with the tier amount. */
   private giveLabel(template: (amount: string) => string): string {
     const tiers = this.tiers
     if (!tiers.length) {
-      return this.copy("button_label", msg("Support"))
+      return this.supportLabel
     }
     const amountText = this.selectedAmountText()
     return this.copy("button_label", template(amountText), { amount: amountText })
@@ -401,7 +397,10 @@ export class DonationBanner extends LitElement {
 
   private onDismiss = () => {
     this.emit(DonationBannerAction.DISMISS)
-    if (this.view === DonationBannerVariant.BAR) {
+    if (
+      this.view === DonationBannerVariant.BAR ||
+      this.view === DonationBannerVariant.CLASSIC_BAR
+    ) {
       this.barDismissed = true
     }
   }
@@ -439,7 +438,7 @@ export class DonationBanner extends LitElement {
 
   /** Escape closes the sheet; Tab/Shift-Tab wrap inside it while it is open. */
   private onSheetKeyDown = (event: KeyboardEvent) => {
-    if (this.view !== DonationBannerVariant.SHEET) {
+    if (!this.locked) {
       return
     }
     if (event.key === "Escape") {
@@ -449,7 +448,7 @@ export class DonationBanner extends LitElement {
     if (event.key !== "Tab") {
       return
     }
-    const root = this.shadowRoot?.querySelector<HTMLElement>(".sheet")
+    const root = this.shadowRoot?.querySelector<HTMLElement>('[role="dialog"]')
     if (!root) {
       return
     }
@@ -473,27 +472,36 @@ export class DonationBanner extends LitElement {
   }
 
   private syncPageEffects() {
-    const isSheet = this.view === DonationBannerVariant.SHEET
+    // A feed that resolves after removal still renders; a detached banner must not lock the page.
+    if (!this.isConnected) {
+      return
+    }
+    const isSheet =
+      this.view === DonationBannerVariant.SHEET ||
+      (this.view === DonationBannerVariant.CLASSIC_SHEET && this.funding !== null)
     if (isSheet && !this.locked) {
       this.lock()
       this.previouslyFocused = document.activeElement as HTMLElement | null
-      this.shadowRoot?.querySelector<HTMLElement>(".sheet")?.focus()
+      this.shadowRoot?.querySelector<HTMLElement>('[role="dialog"]')?.focus()
     } else if (!isSheet && this.locked) {
       this.unlock()
       this.previouslyFocused?.focus?.()
       this.previouslyFocused = null
     }
 
-    const isBarShown = this.view === DonationBannerVariant.BAR && !this.barDismissed
-    if (isBarShown) {
-      // With two bars on the page the last one rendered sets the padding; they overlap anyway.
-      const bar = this.shadowRoot?.querySelector<HTMLElement>(".bar")
-      if (bar) {
-        document.body.style.paddingBottom = `${bar.offsetHeight}px`
-        if (!this.padded) {
-          this.padded = true
-          openOnPage.bars++
-        }
+    const isBarShown =
+      (this.view === DonationBannerVariant.BAR ||
+        this.view === DonationBannerVariant.CLASSIC_BAR) &&
+      !this.barDismissed
+    // With two bars on the page the last one rendered sets the padding; they overlap anyway.
+    const bar = isBarShown
+      ? this.shadowRoot?.querySelector<HTMLElement>(".bar, .classic-bar")
+      : null
+    if (bar) {
+      document.body.style.paddingBottom = `${bar.offsetHeight}px`
+      if (!this.padded) {
+        this.padded = true
+        openOnPage.bars++
       }
     } else if (this.padded) {
       this.unpad()
@@ -549,24 +557,18 @@ export class DonationBanner extends LitElement {
         box-sizing: border-box;
         border-radius: 20px;
       }
-      .dark-mode .donation-banner,
-      .dark-mode .donation-banner-footer {
-        background-color: #2d2724;
-        color: #f9f7f5;
-        border-color: #ff6e78;
-        border-radius: 20px;
-      }
-      .dark-mode .donation-banner__main-title,
-      .dark-mode .donation-banner-footer__main-title {
-        color: #ff6e78;
-      }
-      .dark-mode .donation-banner__main-div-wrapper {
-        color: #f9f7f5;
-      }
-      .dark-mode .donation-banner__hook-section,
-      .dark-mode .donation-banner-footer__hook-section {
-        background-color: #0050a0;
-        color: #fff;
+      @media (prefers-color-scheme: dark) {
+        .donation-banner,
+        .donation-banner-footer {
+          background-color: #2d2724;
+          color: #f9f7f5;
+          border-color: #ff6e78;
+          border-radius: 20px;
+        }
+        .donation-banner__main-title,
+        .donation-banner-footer__main-title {
+          color: #ff6e78;
+        }
       }
       .group-image {
         height: auto;
@@ -603,6 +605,9 @@ export class DonationBanner extends LitElement {
         z-index: 1;
         width: 100%;
         box-sizing: border-box;
+      }
+      .donation-banner-footer__hook-section em {
+        font-style: normal;
       }
       .donation-banner__hook-section p,
       .donation-banner-footer__hook-section p {
@@ -645,6 +650,16 @@ export class DonationBanner extends LitElement {
         flex-direction: column;
         justify-content: center;
         color: black;
+      }
+      @media (prefers-color-scheme: dark) {
+        .donation-banner__main-div-wrapper {
+          color: #f9f7f5;
+        }
+        .donation-banner__hook-section,
+        .donation-banner-footer__hook-section {
+          background-color: #0050a0;
+          color: #fff;
+        }
       }
       .donation-banner__main-div {
         font-family: "Public Sans", Helvetica, Roboto, Arial, sans-serif;
@@ -821,14 +836,14 @@ export class DonationBanner extends LitElement {
     `,
   ]
 
-  private renderFundingMeter(line: "long" | "short") {
+  private renderFundingMeter(line?: "long" | "short") {
     const funding = this.funding
     if (!funding) {
       return nothing
     }
     return html`<donation-meter
       .funding=${funding}
-      line=${line}
+      line=${ifDefined(line)}
       .count=${this.count ?? undefined}
       end-date=${ifDefined(this.newsItem?.end_date)}
       @donation-meter-state=${this.onMeterState}
@@ -961,7 +976,7 @@ export class DonationBanner extends LitElement {
   }
 
   private renderCampaign() {
-    return html`<section class=${classMap({ "dark-mode": this.isDarkMode, campaign: true })}>
+    return html`<section class="campaign">
       <div class="text">
         <h2 id="donation-banner-title">${this.h2Headline()}</h2>
         <p>${this.campaignParagraph()}</p>
@@ -979,22 +994,20 @@ export class DonationBanner extends LitElement {
   }
 
   private renderStrip() {
-    return html`<section class=${classMap({ "dark-mode": this.isDarkMode, strip: true })}>
+    return html`<section class="strip">
       <span>
         <b>${this.joinHeadline()}</b>
         <span class="more">${this.hook()}</span>
       </span>
       <span>
-        <a class="go" href=${this.linkFor()} @click=${this.onSupport}>
-          ${this.copy("button_label", msg("Support"))}
-        </a>
+        <a class="go" href=${this.linkFor()} @click=${this.onSupport}> ${this.supportLabel} </a>
         ${this.renderClose(this.onDismiss)}
       </span>
     </section>`
   }
 
   private renderSheet() {
-    return html`<section class=${classMap({ "dark-mode": this.isDarkMode, "sheet-root": true })}>
+    return html`<section class="sheet-root">
       <div class="overlay" @click=${this.onMinimize}></div>
       <div
         class="sheet"
@@ -1019,11 +1032,9 @@ export class DonationBanner extends LitElement {
 
   private renderBarVariant() {
     if (this.barDismissed) {
-      return html`<section
-        class=${classMap({ "dark-mode": this.isDarkMode, "bar-root": true })}
-      ></section>`
+      return html`<section class="bar-root"></section>`
     }
-    return html`<section class=${classMap({ "dark-mode": this.isDarkMode, "bar-root": true })}>
+    return html`<section class="bar-root">
       <div class="bar">
         <div class="tx">
           <b>${this.barHeadline()}</b>
@@ -1036,12 +1047,11 @@ export class DonationBanner extends LitElement {
   }
 
   private renderDefault() {
-    const rootClasses = { "dark-mode": this.isDarkMode }
-    return html`<section class=${classMap(rootClasses)}>
+    return html`<section>
       <div class="donation-banner-footer row">
         <div class="donation-banner-footer__left-aside">
           <div class="donation-banner-footer__hook-section">
-            <p>${msg("We still need €120,000 to finish 2026!")}</p>
+            <p>${this.defaultHeadline()}</p>
           </div>
           <img
             class="group-image"
@@ -1108,8 +1118,120 @@ export class DonationBanner extends LitElement {
     </section>`
   }
 
+  private defaultHeadline() {
+    const funding = this.newsUrl ? this.meterFunding : null
+    const missing = funding ? funding.goal - funding.raised : 0
+    return funding && missing >= 1
+      ? this.classicHeadline(missing, funding.currency)
+      : msg("Join the people keeping Open Food Facts free.")
+  }
+
+  /** The headline with the amount still missing highlighted. */
+  private classicHeadline(missing: number, currency = this.currency) {
+    const amount = html`<em>${this.format(missing, currency)}</em>`
+    const year = this.goalYear || String(new Date().getFullYear())
+    return msg(html`We still need ${amount} to finish ${year}!`)
+  }
+
+  private renderSupport() {
+    return html`<a class="go" href=${this.linkFor()} @click=${this.onSupport}
+      >${msg("I SUPPORT")}</a
+    >`
+  }
+
+  private renderClassicBar(missing: number) {
+    if (this.barDismissed || missing < 1) {
+      return html`<section class="classic-root"></section>`
+    }
+    return html`<section class="classic-root">
+      <div class="classic-bar">
+        <div class="tx">
+          <b>${this.classicHeadline(missing)}</b>
+        </div>
+        ${this.renderSupport()} ${this.renderClose(this.onDismiss)}
+      </div>
+    </section>`
+  }
+
+  private renderClassic() {
+    const funding = this.funding
+    if (!funding) {
+      return html`<section class="classic-root"></section>`
+    }
+    const missing = funding.goal - funding.raised
+    if (this.view === DonationBannerVariant.CLASSIC_BAR) {
+      return this.renderClassicBar(missing)
+    }
+    const isSheet = this.view === DonationBannerVariant.CLASSIC_SHEET
+    return html`<section class="classic-root">
+      ${isSheet ? html`<div class="overlay" @click=${this.onMinimize}></div>` : nothing}
+      <div
+        class=${classMap({ classic: true, "is-sheet": isSheet, "is-panel": !isSheet })}
+        role=${isSheet ? "dialog" : "region"}
+        aria-modal=${ifDefined(isSheet ? "true" : undefined)}
+        aria-labelledby=${ifDefined(missing >= 1 ? "donation-banner-title" : undefined)}
+        aria-label=${ifDefined(missing >= 1 ? undefined : msg("Become an Open Food Facts patron"))}
+        tabindex=${ifDefined(isSheet ? "-1" : undefined)}
+      >
+        ${this.renderClose(this.onMinimize)}
+        <div class="photo-col">
+          ${
+            missing >= 1
+              ? html`<p class="hook" id="donation-banner-title">
+                  ${this.classicHeadline(missing)}
+                </p>`
+              : nothing
+          }
+          <img
+            class="photo"
+            src="${getImageUrl("donation-banner-group-photo.png")}"
+            alt="${msg(str`group photo donation ${this.currentYear}`)}"
+          />
+        </div>
+        <div class="text-col">
+          ${
+            isSheet
+              ? nothing
+              : html`<div class="title">
+                  <img
+                    width="34"
+                    height="34"
+                    src="${getImageUrl("CMJN-ICON_WHITE_BG_OFF.svg")}"
+                    alt="open food facts logo"
+                  />
+                  <h3>${msg("Become an Open Food Facts patron")}</h3>
+                </div>`
+          }
+          <p>
+            ${msg("Your donations fund the day-to-day operations of our non-profit association:")}
+          </p>
+          <ul>
+            <li>${msg("keeping our database open and available to all,")}</li>
+            <li>${msg("remain independent of the food industry,")}</li>
+            <li>${msg("support the advancement of public health research.")}</li>
+          </ul>
+          <div class="act">
+            <div class="figures">
+              ${this.renderFundingMeter()}
+              <p class="eight">
+                ${msg(
+                  "If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!"
+                )}
+              </p>
+            </div>
+            ${this.renderSupport()}
+          </div>
+        </div>
+      </div>
+    </section>`
+  }
+
   override render() {
     switch (this.view) {
+      case DonationBannerVariant.CLASSIC_SHEET:
+      case DonationBannerVariant.CLASSIC_PANEL:
+      case DonationBannerVariant.CLASSIC_BAR:
+        return this.renderClassic()
       case DonationBannerVariant.CAMPAIGN:
         return this.renderCampaign()
       case DonationBannerVariant.STRIP:

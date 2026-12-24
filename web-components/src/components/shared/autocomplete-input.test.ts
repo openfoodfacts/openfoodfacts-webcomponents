@@ -1,21 +1,23 @@
 import { beforeAll, describe, expect, it } from "vitest"
+import { elementUpdated, fixture } from "@open-wc/testing/pure"
+import { html } from "lit"
+import type { AutocompleteSuggestion } from "../../types"
+import type { AutocompleteInput } from "./autocomplete-input"
 
 beforeAll(async () => {
   await import("./autocomplete-input")
 })
 
-const openSuggestions = async (suggestions: unknown[]) => {
-  const element = document.createElement("autocomplete-input") as any
+const openSuggestions = async (suggestions: AutocompleteSuggestion[]) => {
+  const element = await fixture<AutocompleteInput>(html`<autocomplete-input></autocomplete-input>`)
   element.suggestions = suggestions
-  document.body.appendChild(element)
-  await element.updateComplete
+  await elementUpdated(element)
 
   element.shadowRoot.querySelector("input").dispatchEvent(new Event("focus"))
-  await element.updateComplete
+  await elementUpdated(element)
 
-  return Array.from(element.shadowRoot.querySelectorAll(".autocomplete-item")).map((item: any) =>
-    item.textContent.trim()
-  )
+  const items = element.shadowRoot!.querySelectorAll<HTMLElement>(".autocomplete-item")
+  return Array.from<HTMLElement>(items).map((item) => item.textContent?.trim())
 }
 
 describe("autocomplete-input", () => {

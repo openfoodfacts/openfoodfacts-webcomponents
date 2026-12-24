@@ -1,4 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest"
+import { elementUpdated, fixture } from "@open-wc/testing/pure"
+import { html } from "lit"
+import type { ProductCard } from "./product-card"
 
 beforeAll(async () => {
   Object.defineProperty(window, "matchMedia", {
@@ -13,9 +16,8 @@ beforeAll(async () => {
   await import("./product-card")
 })
 
-const createProductCard = (brands: string, quantity: string, imageUrl = "") => {
-  const element = document.createElement("product-card") as any
-
+const createProductCard = async (brands: string, quantity: string, imageUrl = "") => {
+  const element = await fixture<ProductCard>(html`<product-card></product-card>`)
   element.product = {
     code: "1234567890",
     product_name: "Test product",
@@ -25,65 +27,89 @@ const createProductCard = (brands: string, quantity: string, imageUrl = "") => {
     product_type: "food",
   }
 
-  document.body.appendChild(element)
+  await elementUpdated(element)
   return element
 }
 
-const getBrandQuantityText = (element: any) =>
+const getBrandQuantityText = (element: ProductCard) =>
   element.shadowRoot?.querySelector(".brand-quantity p")?.textContent?.trim()
 
 describe("product-card", () => {
-  it("shows brand and quantity with a dash when both are present", async () => {
-    const element = createProductCard("Brand A", "100 g")
-    await element.updateComplete
+  it.each([
+    { brands: "Brand A", quantity: "100 g", expected: "Brand A - 100 g" },
+    { brands: "Brand A", quantity: "", expected: "Brand A" },
+    { brands: "", quantity: "100 g", expected: "100 g" },
+  ])("formats brand and quantity: $expected", async ({ brands, quantity, expected }) => {
+    const element = await createProductCard(brands, quantity)
 
-    expect(getBrandQuantityText(element)).toBe("Brand A - 100 g")
-    element.remove()
-  })
-
-  it("does not show a dash when quantity is missing", async () => {
-    const element = createProductCard("Brand A", "")
-    await element.updateComplete
-
-    expect(getBrandQuantityText(element)).toBe("Brand A")
-    element.remove()
-  })
-
-  it("does not show a dash when brand is missing", async () => {
-    const element = createProductCard("", "100 g")
-    await element.updateComplete
-
-    expect(getBrandQuantityText(element)).toBe("100 g")
-    element.remove()
+    expect(getBrandQuantityText(element)).toBe(expected)
   })
 
   it("shows a spinner until the product image has loaded", async () => {
-    const element = createProductCard("Brand A", "100 g", "https://example.com/product.jpg")
-    await element.updateComplete
+    const element = await createProductCard("Brand A", "100 g", "https://example.com/product.jpg")
 
     const image = element.shadowRoot?.querySelector(".product-image") as HTMLImageElement
     expect(element.shadowRoot?.querySelector(".image-wrapper .loading-ring")).not.toBeNull()
     expect(image.classList.contains("image-loading")).toBe(true)
 
     image.dispatchEvent(new Event("load"))
-    await element.updateComplete
+    await elementUpdated(element)
 
     expect(element.shadowRoot?.querySelector(".image-wrapper .loading-ring")).toBeNull()
     expect(image.classList.contains("image-loading")).toBe(false)
-    element.remove()
+  })
+
+  it("offers the larger front image for high-density displays", async () => {
+    const element = await createProductCard("Brand A", "100 g", "https://example.com/small.jpg")
+    element.product = { ...element.product, image_front_url: "https://example.com/large.jpg" }
+    await elementUpdated(element)
+
+    const image = element.shadowRoot?.querySelector(".product-image") as HTMLImageElement
+    expect(image.getAttribute("src")).toBe("https://example.com/small.jpg")
+    expect(image.getAttribute("srcset")).toBe(
+      "https://example.com/small.jpg 1x, https://example.com/large.jpg 2x"
+    )
+  })
+
+  it("defaults to lazy loading and auto decoding and allows overrides", async () => {
+    const element = await createProductCard("Brand A", "100 g", "https://example.com/product.jpg")
+    const image = element.shadowRoot?.querySelector(".product-image") as HTMLImageElement
+
+    expect(image.getAttribute("loading")).toBe("lazy")
+    expect(image.getAttribute("decoding")).toBe("auto")
+
+    element.setAttribute("image-loading", "eager")
+    element.setAttribute("image-decoding", "sync")
+    await elementUpdated(element)
+
+    expect(image.getAttribute("loading")).toBe("eager")
+    expect(image.getAttribute("decoding")).toBe("sync")
+
+    element.setAttribute("image-loading", "lazy")
+    await elementUpdated(element)
+
+    expect(image.getAttribute("loading")).toBe("lazy")
+  })
+
+  it("uses the larger front image when no small image is provided", async () => {
+    const element = await createProductCard("Brand A", "100 g")
+    element.product = { ...element.product, image_front_url: "https://example.com/large.jpg" }
+    await elementUpdated(element)
+
+    const image = element.shadowRoot?.querySelector(".product-image") as HTMLImageElement
+    expect(image.getAttribute("src")).toBe("https://example.com/large.jpg")
+    expect(image.hasAttribute("srcset")).toBe(false)
   })
 
   it("shows the placeholder when the product image fails to load", async () => {
-    const element = createProductCard("Brand A", "100 g", "https://example.com/product.jpg")
-    await element.updateComplete
+    const element = await createProductCard("Brand A", "100 g", "https://example.com/product.jpg")
 
     const image = element.shadowRoot?.querySelector(".product-image") as HTMLImageElement
     image.dispatchEvent(new Event("error"))
-    await element.updateComplete
+    await elementUpdated(element)
 
     expect(element.shadowRoot?.querySelector(".image-wrapper .loading-ring")).toBeNull()
     expect(element.shadowRoot?.querySelector(".product-image")).toBeNull()
     expect(element.shadowRoot?.querySelector(".placeholder-image")).not.toBeNull()
-    element.remove()
   })
 })

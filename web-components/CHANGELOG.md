@@ -1,5 +1,57 @@
 # Changelog
 
+## [1.21.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.20.0...v1.21.0) (2026-12-09)
+
+
+### Features
+
+* **donation-banner:** classic sheet, panel and bar views ([#860](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/860)) ([089ef5d](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/089ef5d8cd597e52086d06fcffe9bef4a6c2365e))
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify from 3.4.18 to 3.5.0 in /web-components ([b940184](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b940184af20fe63a2ecc7b4aeb6937143bcc9e01))
+
+## [1.20.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.19.0...v1.20.0) (2026-12-01)
+
+
+### Features
+
+* **i18n:** fully translate donation banner across all languages ([#841](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/841)) ([825384f](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/825384f770e38f07c6e749df0bf491fbf0c49a3d))
+* **product-card:** support configurable image loading ([b4ba78a](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b4ba78a64c2dd197e5c2f83c7e18e592c846aebe))
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group in /web-components with 4 updates ([#818](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/818)) ([1d47422](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/1d47422b89abec58d31a7ef90990769588da1608))
+* **i18n:** complete Italian translations ([2193a85](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/2193a8506c7fbbc206b01d4952fbab1990f31fdb))
+* **mobile-badges:** open app store links in a new tab ([23910ee](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/23910ee1f8c93d4e89cd468d943598b89dbd60b3))
+
+## [1.19.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.18.3...v1.19.0) (2026-11-01)
+
+
+### Features
+
+* new webcomponent to crop an image ([#683](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/683)) ([9e45d81](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/9e45d814b7d9b60524733f650dd4c8ea8952f1fe))
+
+
+### Bug Fixes
+
+* **deps:** bump cropperjs from 2.2.0 to 2.3.0 in /web-components ([e6a5484](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/e6a54849ddc2edb6433a4fbbb869a5574eb62a65))
+* **deps:** bump dompurify from 3.4.15 to 3.4.16 in /web-components ([#669](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/669)) ([1293f23](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/1293f234e85c038cbdc1d80f853c080d9d3c9515))
+* **deps:** bump dompurify from 3.4.16 to 3.4.17 in /web-components ([d743277](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/d743277e70b16f169a5af7c345106646d5a97323))
+* **deps:** bump shell-quote and concurrently in /web-components ([222ae6e](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/222ae6e8c59f2521d6fb4fe3e3fd4cd302ae8f00))
+* **folksonomy:** show use counts in property suggestions ([#646](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/646)) ([47be7eb](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/47be7eb8395ce24bc2c8783251c009ea0973178a))
+* **product-card:** compute score images before rendering ([e0fa4fd](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/e0fa4fd699dffa5d43f67a7bc919fbc7e4b2ee22))
+* Use correct query separator in Play Store badge link ([#711](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/711)) ([658743c](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/658743c9b5ec9afc32fce469ae3b16099ccd0b31))
+
+## [1.18.3](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.18.2...v1.18.3) (2026-09-30)
+
+
+### Bug Fixes
+
+* **robotoff:** buffer request body to prevent net::ERR_ALPN_NEGOTIATION_FAILED ([#653](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/653)) ([#655](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/655)) ([1dd8205](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/1dd82057c54c5f68f7894621517257a98a75bf88))
+
 ## [1.18.2](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.18.1...v1.18.2) (2026-09-24)
 
 

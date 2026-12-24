@@ -1,22 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { elementUpdated } from "@open-wc/testing/pure"
+import { nextFrame, waitUntil } from "@open-wc/testing-helpers"
 import { languageCode, countryCode } from "../../signals/app"
 import { DEFAULT_LANGUAGE_CODE } from "../../constants"
 
-/** Set by the matchMedia mock below; flips `darkModeListener`'s subscribers. */
-let onSchemeChange: (event: { matches: boolean }) => void = () => {}
-
 beforeAll(async () => {
-  Object.defineProperty(window, "matchMedia", {
-    writable: true,
-    value: vi.fn().mockImplementation(() => ({
-      matches: false,
-      addEventListener: (_event: string, cb: (event: { matches: boolean }) => void) => {
-        onSchemeChange = cb
-      },
-      removeEventListener: vi.fn(),
-    })),
-  })
-
   await import("./donation-banner")
 
   // jsdom does not implement navigation; a real anchor click would otherwise log noise.
@@ -100,7 +88,7 @@ const ASK = [
 ]
 
 beforeEach(() => {
-  vi.mocked(global.fetch).mockReset()
+  vi.stubGlobal("fetch", vi.fn<typeof fetch>())
   languageCode.set(DEFAULT_LANGUAGE_CODE)
   countryCode.set("fr")
   document.body.style.overflow = ""
@@ -124,6 +112,65 @@ describe("donation-banner", () => {
     expect(meterOf(element).getAttribute("url")).toBe(FEED_URL)
     expect(meterOf(element).shadowRoot.querySelector(".bar")).not.toBeNull()
     expect(donateLink(element)).toContain("utm_content=meter")
+  })
+
+  const hookText = (element: any) =>
+    element.shadowRoot
+      .querySelector(".donation-banner-footer__hook-section p")
+      .textContent.replace(/\s+/g, " ")
+      .trim()
+
+  it.each([
+    [59059, "€110,941"],
+    [47431, "€122,569"],
+  ])("headlines the amount the meter shows as missing (raised %i)", async (raised, missing) => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised, goal: 170000, currency: "EUR" })
+    )
+
+    expect(hookText(element)).toBe(
+      `We still need ${missing} to finish ${new Date().getFullYear()}!`
+    )
+  })
+
+  it("headlines the feed's currency", async () => {
+    const element = await createMeteredBanner(
+      campaignFeed({ raised: 59059, goal: 170000, currency: "USD" })
+    )
+
+    expect(hookText(element)).toContain("$110,941")
+  })
+
+  it("keeps the goal-year after the year turns", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2027-01-15T12:00:00Z"))
+    try {
+      vi.mocked(global.fetch).mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => campaignFeed({ raised: 59059, goal: 170000, currency: "EUR" }),
+      } as Response)
+      const element = document.createElement("donation-banner") as any
+      const states = meterStates(element)
+      element.setAttribute("goal-year", "2026")
+      element.setAttribute("news-url", FEED_URL)
+      document.body.appendChild(element)
+      await settle(element, states)
+
+      expect(hookText(element)).toBe("We still need €110,941 to finish 2026!")
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("headlines no amount once the goal is reached or the feed has no figures", async () => {
+    const reached = await createMeteredBanner(
+      campaignFeed({ raised: 170000, goal: 170000, currency: "EUR" })
+    )
+    const empty = await createMeteredBanner(campaignFeed({ raised: 44156, currency: "EUR" }))
+
+    expect(hookText(reached)).toBe("Join the people keeping Open Food Facts free.")
+    expect(hookText(empty)).toBe("Join the people keeping Open Food Facts free.")
   })
 
   it("leaves the link untagged when the feed carries no figures to show", async () => {
@@ -261,7 +308,7 @@ describe("donation-banner", () => {
     ).toBe("Become an Open Food Facts patron")
     expect(
       element.shadowRoot.querySelector(".donation-banner-footer__hook-section p").textContent.trim()
-    ).toBe("We still need €120,000 to finish 2026!")
+    ).toBe("Join the people keeping Open Food Facts free.")
     expect(
       element.shadowRoot
         .querySelector(".donation-banner-footer__actions-section__financial p")
@@ -288,13 +335,15 @@ describe("donation-banner", () => {
     expect(href).toContain("utm_source=off")
   })
 
-  it("refuses a donate link that is not an http(s) URL", async () => {
-    const element = await createBanner({ "donate-url": "javascript:alert(document.cookie)//" })
+  it.each(["javascript:alert(1)", "data:text/html,<script>alert(1)</script>", "vbscript:alert(1)"])(
+    "falls back for unsafe donate URL %s",
+    async (donateUrl) => {
+      const element = await createBanner({ "donate-url": donateUrl })
+      const href = donateLink(element)
 
-    const href = donateLink(element)
-    expect(href.startsWith("javascript:")).toBe(false)
-    expect(href).toContain("https://world.openfoodfacts.org/donate-to-open-food-facts")
-  })
+      expect(href).toContain("https://world.openfoodfacts.org/donate-to-open-food-facts")
+    }
+  )
 
   it("localizes the donation link and utm_term for Japanese (/kifu)", async () => {
     languageCode.set("ja")
@@ -343,11 +392,11 @@ describe("donation-banner", () => {
 })
 
 /** The literal 1.18.0 render, captured before the variants were added. */
-const DEFAULT_MARKUP = (nextYear: string) => `<section class="  ">
+const DEFAULT_MARKUP = (nextYear: string) => `<section>
       <div class="donation-banner-footer row">
         <div class="donation-banner-footer__left-aside">
           <div class="donation-banner-footer__hook-section">
-            <p>We still need €120,000 to finish 2026!</p>
+            <p>Join the people keeping Open Food Facts free.</p>
           </div>
           <img class="group-image" src="/assets/images/donation-banner-group-photo.png" alt="group photo donation ${nextYear}">
         </div>
@@ -377,7 +426,7 @@ const DEFAULT_MARKUP = (nextYear: string) => `<section class="  ">
                 <p>support the advancement of public health research.</p>
               </li>
             </ul>
-            
+
           </div>
           <div class="donation-banner-footer__actions-section">
             <div class="donation-banner-footer__actions-section__financial">
@@ -397,8 +446,19 @@ const DEFAULT_MARKUP = (nextYear: string) => `<section class="  ">
 
 const nextYear = () => (new Date().getFullYear() + 1).toString()
 
-const markup = (element: any) =>
-  element.shadowRoot.querySelector("section").outerHTML.replace(/<!--.*?-->/g, "")
+const markup = (element: any) => {
+  const section = element.shadowRoot.querySelector("section").cloneNode(true) as HTMLElement
+  const walker = document.createTreeWalker(section, NodeFilter.SHOW_COMMENT)
+  const comments: Comment[] = []
+
+  while (walker.nextNode()) {
+    comments.push(walker.currentNode as Comment)
+  }
+  comments.forEach((comment) => comment.remove())
+
+  // Lit preserves indentation around empty conditional parts as whitespace-only lines.
+  return section.outerHTML.replace(/\n[ \t]+\n/g, "\n\n")
+}
 
 const text = (element: any) =>
   (element.shadowRoot.querySelector("section")?.textContent ?? "").replace(/\s+/g, " ").trim()
@@ -407,13 +467,6 @@ const bannerEvents = (element: any) => {
   const detail: any[] = []
   element.addEventListener("donation-banner-state", (event: any) => detail.push(event.detail))
   return detail
-}
-
-const settleTask = async (element: any) => {
-  for (let attempt = 0; attempt < 20; attempt++) {
-    await element.updateComplete
-    await new Promise((resolve) => setTimeout(resolve, 5))
-  }
 }
 
 /** A feed item shaped like `donation_campaign_2026`, with the fixture's figures by default. */
@@ -450,16 +503,13 @@ const mountVariant = async (
     element.setAttribute(key, value)
   }
   document.body.appendChild(element)
-  await element.updateComplete
-  if (attributes["news-url"] && attributes["news-id"]) {
-    await settleTask(element)
-  }
+  await elementUpdated(element)
   return element
 }
 
 describe("donation-banner variants", () => {
   describe("default render pinned to upstream/main", () => {
-    it("renders byte-identical markup with no new attributes", async () => {
+    it("preserves the pinned legacy markup with no new attributes", async () => {
       const element = await createBanner()
       expect(markup(element)).toBe(DEFAULT_MARKUP(nextYear()))
     })
@@ -554,6 +604,10 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed()
       )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected feed copy to render"
+      )
 
       expect(text(element)).toContain("Join the 760 people keeping Open Food Facts free.")
       expect(text(element)).toContain("€170,000")
@@ -574,10 +628,14 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed()
       )
+      await waitUntil(
+        () => element.shadowRoot.querySelector("donation-meter"),
+        "Expected feed figures to render"
+      )
       expect(global.fetch).toHaveBeenCalledTimes(1)
 
       element.setAttribute("variant", "bar")
-      await settleTask(element)
+      await elementUpdated(element)
 
       expect(global.fetch).toHaveBeenCalledTimes(1)
     })
@@ -601,6 +659,7 @@ describe("donation-banner variants", () => {
           },
         })
       )
+      await waitUntil(() => text(element).includes("Feed headline"), "Expected feed copy to render")
 
       expect(text(element)).toContain("Feed headline")
       expect(text(element)).toContain("Feed body €47,431 of €170,000")
@@ -615,6 +674,7 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { en: { title: "Feed {constructor} headline", message: "M" } } })
       )
+      await waitUntil(() => text(element).includes("Feed headline"), "Expected feed copy to render")
 
       expect(text(element)).toContain("Feed headline")
       expect(text(element)).not.toContain("function")
@@ -625,6 +685,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { en: { title: 123, message: ["M"], hook: null } } })
+      )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected feed copy to render"
       )
 
       expect(text(element)).toContain("Join the 760 people keeping Open Food Facts free.")
@@ -638,6 +702,7 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { en: { title: "Feed headline", message: "M" } } })
       )
+      await waitUntil(() => text(element).includes("Feed headline"), "Expected feed copy to render")
 
       expect(text(element)).toContain("Feed headline")
       expect(text(element)).toContain("Give €5 a month")
@@ -648,6 +713,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { default: { title: "Default-only headline", message: "M" } } })
+      )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected feed copy to render"
       )
 
       expect(text(element)).not.toContain("Default-only headline")
@@ -665,6 +734,7 @@ describe("donation-banner variants", () => {
           },
         })
       )
+      await waitUntil(() => text(element).includes("EN headline"), "Expected feed copy to render")
 
       expect(text(element)).toContain("EN headline")
       expect(text(element)).not.toContain("Default headline")
@@ -684,6 +754,7 @@ describe("donation-banner variants", () => {
           },
         })
       )
+      await waitUntil(() => text(element).includes("PT-BR title"), "Expected feed copy to render")
       expect(text(element)).toContain("PT-BR title")
     })
 
@@ -694,6 +765,7 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { pt: { title: "PT title", message: "M" } } })
       )
+      await waitUntil(() => text(element).includes("PT title"), "Expected feed copy to render")
       expect(text(element)).toContain("PT title")
     })
 
@@ -704,6 +776,10 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { default: { title: "Default title", message: "M" } } })
       )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected feed copy to render"
+      )
       expect(text(element)).not.toContain("Default title")
       expect(text(element)).toContain("Join the 760 people keeping Open Food Facts free.")
     })
@@ -711,13 +787,16 @@ describe("donation-banner variants", () => {
 
   describe("feed errors and unknown/disabled items", () => {
     it("renders built-in copy with no throw or console.error on a rejected fetch", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => {})
       vi.mocked(global.fetch).mockRejectedValue(new Error("offline"))
       const element = await mountVariant("campaign", {
         "news-url": FEED_URL,
         "news-id": "camp",
         amounts: "3,5,10",
       })
-      await settleTask(element)
+      // Fallback copy is present while loading; let the immediate mock response settle.
+      await nextFrame()
+      await elementUpdated(element)
 
       expect(text(element)).toContain("Join the people keeping Open Food Facts free.")
       expect(element.shadowRoot.querySelector("donation-meter")).toBeNull()
@@ -725,19 +804,18 @@ describe("donation-banner variants", () => {
     })
 
     it("renders built-in copy on a non-JSON body", async () => {
-      vi.mocked(global.fetch).mockResolvedValue({
-        ok: true,
-        status: 200,
-        json: async () => {
-          throw new Error("not json")
-        },
-      } as unknown as Response)
+      vi.spyOn(console, "error").mockImplementation(() => {})
+      const malformedResponse = new Response("not json")
+      vi.spyOn(malformedResponse, "json").mockRejectedValue(new Error("not json"))
+      vi.mocked(global.fetch).mockResolvedValue(malformedResponse)
       const element = await mountVariant("campaign", {
         "news-url": FEED_URL,
         "news-id": "camp",
         amounts: "3,5,10",
       })
-      await settleTask(element)
+      // Fallback copy is present while loading; let the immediate mock response settle.
+      await nextFrame()
+      await elementUpdated(element)
 
       expect(text(element)).toContain("Join the people keeping Open Food Facts free.")
       expect(console.error).not.toHaveBeenCalled()
@@ -747,12 +825,20 @@ describe("donation-banner variants", () => {
       const element = await mountVariant(
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
-        undefined
+        feed()
       )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected the initial feed copy to render"
+      )
+
       vi.mocked(global.fetch).mockResolvedValue({ ok: false, status: 500 } as Response)
       element.setAttribute("news-id", "camp2")
-      await settleTask(element)
+      // Fallback is also shown while loading, so let the immediate HTTP error settle.
+      await nextFrame()
+      await elementUpdated(element)
 
+      expect(global.fetch).toHaveBeenCalledTimes(2)
       expect(text(element)).toContain("Join the people keeping Open Food Facts free.")
     })
 
@@ -762,6 +848,9 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "missing", amounts: "3,5,10" },
         feed()
       )
+      // Fallback copy is present while loading; let the immediate mock response settle.
+      await nextFrame()
+      await elementUpdated(element)
       expect(text(element)).toContain("Join the people keeping Open Food Facts free.")
     })
 
@@ -774,6 +863,9 @@ describe("donation-banner variants", () => {
           tagline_feed: { default: { news: [{ id: "camp" }] } },
         }
       )
+      // Fallback copy is present while loading; let the immediate mock response settle.
+      await nextFrame()
+      await elementUpdated(element)
       expect(text(element)).toContain("Join the people keeping Open Food Facts free.")
     })
 
@@ -782,6 +874,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ enabled: false, start_date: "2000-01-01", end_date: "2001-01-01" })
+      )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected feed copy to render"
       )
       expect(text(element)).toContain("Join the 760 people keeping Open Food Facts free.")
       const meter = element.shadowRoot.querySelector("donation-meter")
@@ -796,6 +892,7 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ count: undefined, translations: { en: { title: "X {count} Y", message: "M" } } })
       )
+      await waitUntil(() => text(element).includes("X Y"), "Expected feed copy to render")
       expect(text(element)).toContain("X Y")
     })
 
@@ -804,6 +901,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ count: undefined })
+      )
+      await waitUntil(
+        () => element.shadowRoot.querySelector("donation-meter"),
+        "Expected feed figures to render"
       )
       const meter = element.shadowRoot.querySelector("donation-meter")
       expect((meter.shadowRoot.textContent as string).replace(/\s+/g, " ")).not.toContain(
@@ -817,6 +918,10 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ end_date: undefined })
       )
+      await waitUntil(
+        () => element.shadowRoot.querySelector("donation-meter"),
+        "Expected feed figures to render"
+      )
       const meter = element.shadowRoot.querySelector("donation-meter")
       expect(meter.shadowRoot.textContent as string).not.toContain("until")
     })
@@ -826,6 +931,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ currency: "12$" })
+      )
+      await waitUntil(
+        () => text(element).includes("Join the 760 people keeping Open Food Facts free."),
+        "Expected the feed copy despite invalid figures"
       )
       expect(element.shadowRoot.querySelector("donation-meter")).toBeNull()
       expect(text(element)).toContain("Give €5 a month")
@@ -901,6 +1010,10 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10", "utm-content": "A" },
         feed()
       )
+      await waitUntil(
+        () => element.shadowRoot.querySelector("donation-meter"),
+        "Expected feed figures to render"
+      )
       const href = element.shadowRoot.querySelector("a.give").getAttribute("href")
       expect(href).toContain("utm_content=A")
     })
@@ -910,6 +1023,10 @@ describe("donation-banner variants", () => {
         "campaign",
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed()
+      )
+      await waitUntil(
+        () => element.shadowRoot.querySelector("donation-meter"),
+        "Expected feed figures to render"
       )
       const href = element.shadowRoot.querySelector("a.give").getAttribute("href")
       expect(href).toContain("utm_content=meter")
@@ -1005,6 +1122,10 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { en: { title: "T", hook: "{amount} a month keeps it that way." } } })
       )
+      await waitUntil(
+        () => text(element).includes("€5 a month keeps it that way."),
+        "Expected feed copy to render"
+      )
       expect(text(element)).toContain("€5 a month keeps it that way.")
 
       const bar = await mountVariant(
@@ -1012,6 +1133,7 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed({ translations: { en: { title: "T", hook: "Feed hook {amount}" } } })
       )
+      await waitUntil(() => text(bar).includes("Feed hook €5"), "Expected feed copy to render")
       expect(text(bar)).toContain("Feed hook €5")
     })
 
@@ -1159,12 +1281,20 @@ describe("donation-banner variants", () => {
         { "news-url": FEED_URL, "news-id": "camp", amounts: "3,5,10" },
         feed()
       )
+      await waitUntil(
+        () => text(dated).includes("Join 760 people keeping this free."),
+        "Expected feed copy to render"
+      )
       expect(text(dated)).toContain("Join 760 people keeping this free.")
       expect(text(dated)).toContain("€5 a month keeps it that way.")
       expect(text(dated)).toContain("Give €5/mo")
       expect(text(dated)).not.toContain("I already donated")
 
       const noTiers = await mountVariant("bar", { "news-url": FEED_URL, "news-id": "camp" }, feed())
+      await waitUntil(
+        () => text(noTiers).includes("€3 a month keeps it that way."),
+        "Expected feed copy to render"
+      )
       expect(text(noTiers)).toContain("€3 a month keeps it that way.")
 
       const plain = await mountVariant("bar")
@@ -1224,6 +1354,223 @@ describe("donation-banner variants", () => {
     })
   })
 
+  describe("classic sheet, panel and bar", () => {
+    const CLASSIC_ASK = [
+      "keeping our database open and available to all,",
+      "remain independent of the food industry,",
+      "support the advancement of public health research.",
+    ]
+
+    const mountClassic = async (variant: string, attributes: Record<string, string> = {}) => {
+      const element = await mountVariant(
+        variant,
+        { "news-url": FEED_URL, "news-id": "camp", "goal-year": "2026", ...attributes },
+        feed()
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      return element
+    }
+
+    beforeEach(() => {
+      vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(48)
+    })
+
+    it("renders nothing and holds no lock or padding until the feed has figures", async () => {
+      document.body.style.overflow = ""
+      document.body.style.paddingBottom = ""
+      for (const variant of ["classic-sheet", "classic-panel", "classic-bar"]) {
+        const element = await mountVariant(variant)
+        expect(text(element), variant).toBe("")
+        expect(document.body.style.overflow, variant).toBe("")
+        expect(document.body.style.paddingBottom, variant).toBe("")
+        element.remove()
+      }
+    })
+
+    it("a feed that resolves after removal locks nothing, and the sheet opens on re-insert", async () => {
+      let resolve!: (response: Response) => void
+      vi.mocked(global.fetch).mockReturnValue(new Promise<Response>((r) => (resolve = r)))
+      const element = await mountVariant("classic-sheet", {
+        "news-url": FEED_URL,
+        "news-id": "camp",
+        "goal-year": "2026",
+      })
+      element.remove()
+      resolve({ ok: true, status: 200, json: async () => feed() } as Response)
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(document.body.style.overflow).toBe("")
+
+      document.body.appendChild(element)
+      expect(document.body.style.overflow).toBe("hidden")
+      element.remove()
+      expect(document.body.style.overflow).toBe("")
+    })
+
+    it("says how much is still missing, highlighted, for the goal year", async () => {
+      for (const variant of ["classic-sheet", "classic-panel", "classic-bar"]) {
+        const element = await mountClassic(variant)
+        expect(text(element), variant).toContain("We still need €122,569 to finish 2026!")
+        expect(element.shadowRoot.querySelector("em").textContent, variant).toBe("€122,569")
+        element.remove()
+      }
+    })
+
+    it("sheet and panel reuse the default banner's intro, three of its bullets, the 8x line and I SUPPORT", async () => {
+      for (const variant of ["classic-sheet", "classic-panel"]) {
+        const element = await mountClassic(variant, { "utm-content": "top:x" })
+        expect(listItems(element), variant).toEqual(CLASSIC_ASK)
+        expect(text(element), variant).toContain(
+          "Your donations fund the day-to-day operations of our non-profit association:"
+        )
+        expect(text(element), variant).toContain("we'd get over 8 times our yearly budget!")
+        const go = element.shadowRoot.querySelector("a.go")
+        expect(go.textContent.trim(), variant).toBe("I SUPPORT")
+        expect(new URL(go.href).searchParams.get("utm_content"), variant).toBe("top:x")
+        expect(meterOf(element), variant).not.toBeNull()
+        element.remove()
+      }
+    })
+
+    it("sheet: modal dialog with a scroll lock; Esc, backdrop and x minimize", async () => {
+      document.body.style.overflow = ""
+      const element = await mountClassic("classic-sheet")
+      const dialog = element.shadowRoot.querySelector('[role="dialog"]')
+      expect(dialog.getAttribute("aria-modal")).toBe("true")
+      expect(element.shadowRoot.activeElement).toBe(dialog)
+      expect(document.body.style.overflow).toBe("hidden")
+      expect(text(element)).not.toContain("Become an Open Food Facts patron")
+
+      const detail = bannerEvents(element)
+      element.shadowRoot.querySelector(".overlay").click()
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
+      element.shadowRoot.querySelector(".close").click()
+      expect(detail).toEqual(Array(3).fill({ action: "minimize", variant: "classic-sheet" }))
+
+      element.remove()
+      expect(document.body.style.overflow).toBe("")
+    })
+
+    it("panel: patron title, no overlay, no lock, no focus move; x minimizes", async () => {
+      document.body.style.overflow = ""
+      const element = await mountClassic("classic-panel")
+      expect(text(element)).toContain("Become an Open Food Facts patron")
+      expect(element.shadowRoot.querySelector(".overlay")).toBeNull()
+      expect(element.shadowRoot.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.body.style.overflow).toBe("")
+      expect(element.shadowRoot.activeElement).toBeNull()
+
+      const detail = bannerEvents(element)
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
+      element.shadowRoot.querySelector(".close").click()
+      expect(detail).toEqual([{ action: "minimize", variant: "classic-panel" }])
+    })
+
+    it("bar: pads the body, x dismisses and removes it, a click is reported", async () => {
+      const element = await mountClassic("classic-bar")
+      expect(element.shadowRoot.querySelector("img")).toBeNull()
+      expect(document.body.style.paddingBottom).toBe("48px")
+
+      const detail = bannerEvents(element)
+      element.shadowRoot.querySelector("a.go").click()
+      element.shadowRoot.querySelector(".close").click()
+      await element.updateComplete
+      expect(detail).toEqual([
+        { action: "click", variant: "classic-bar" },
+        { action: "dismiss", variant: "classic-bar" },
+      ])
+      expect(element.shadowRoot.querySelector(".classic-bar")).toBeNull()
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("once the goal is reached: no headline, the dialog keeps a name, no bar", async () => {
+      const reached = feed({ raised: 170000 })
+      for (const variant of ["classic-sheet", "classic-panel"]) {
+        const element = await mountVariant(
+          variant,
+          { "news-url": FEED_URL, "news-id": "camp" },
+          reached
+        )
+        await waitUntil(() => text(element).includes("I SUPPORT"), "Expected the view")
+        expect(text(element), variant).not.toContain("We still need")
+        const box = element.shadowRoot.querySelector(".classic")
+        expect(box.hasAttribute("aria-labelledby"), variant).toBe(false)
+        expect(box.getAttribute("aria-label"), variant).toBe("Become an Open Food Facts patron")
+        element.remove()
+      }
+      const bar = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        reached
+      )
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      await bar.updateComplete
+      expect(text(bar)).toBe("")
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("bar: drops its page padding when a new item has reached its goal", async () => {
+      const body = {
+        news: { camp: feedItem({}), done: feedItem({ raised: 170000 }) },
+        tagline_feed: { default: { news: [{ id: "camp" }, { id: "done" }] } },
+      }
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        body
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the bar")
+      await waitUntil(() => document.body.style.paddingBottom !== "", "Expected padding")
+      element.setAttribute("news-id", "done")
+      await waitUntil(() => text(element) === "", "Expected no bar")
+      await element.updateComplete
+      expect(document.body.style.paddingBottom).toBe("")
+    })
+
+    it("defaults the goal year to this year", async () => {
+      const element = await mountVariant(
+        "classic-bar",
+        { "news-url": FEED_URL, "news-id": "camp" },
+        feed()
+      )
+      await waitUntil(() => text(element).includes("We still need"), "Expected the headline")
+      expect(text(element)).toContain(`to finish ${new Date().getFullYear()}!`)
+    })
+
+    it("sheet: Tab from the last focusable wraps to the first", async () => {
+      const element = await mountClassic("classic-sheet")
+      const dialog = element.shadowRoot.querySelector('[role="dialog"]') as HTMLElement
+      const focusable = Array.from(dialog.querySelectorAll("button, a[href]")) as HTMLElement[]
+      const last = focusable[focusable.length - 1]
+      last.focus()
+      last.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Tab",
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+        })
+      )
+      expect(element.shadowRoot.activeElement).toBe(focusable[0])
+    })
+
+    it("formats the amount for the page language", async () => {
+      languageCode.set("fr")
+      try {
+        const element = await mountVariant(
+          "classic-bar",
+          { "news-url": FEED_URL, "news-id": "camp" },
+          feed()
+        )
+        await waitUntil(() => element.shadowRoot.querySelector("em"), "Expected the amount")
+        expect(element.shadowRoot.querySelector("em").textContent.replace(/\s/g, " ")).toBe(
+          "122 569 €"
+        )
+      } finally {
+        languageCode.set(DEFAULT_LANGUAGE_CODE)
+      }
+    })
+  })
+
   describe("event shape", () => {
     it("carries variant, bubbles and composed on every action", async () => {
       const element = await mountVariant("strip")
@@ -1241,44 +1588,10 @@ describe("donation-banner variants", () => {
   })
 
   describe("dark mode", () => {
-    it("flips the dark-mode class on the variant root at runtime", async () => {
-      const element = await mountVariant("campaign")
-      expect(element.shadowRoot.querySelector(".campaign").classList.contains("dark-mode")).toBe(
-        false
-      )
-
-      onSchemeChange({ matches: true })
-      await element.updateComplete
-      expect(element.shadowRoot.querySelector(".campaign").classList.contains("dark-mode")).toBe(
-        true
-      )
-
-      onSchemeChange({ matches: false })
-      await element.updateComplete
-      expect(element.shadowRoot.querySelector(".campaign").classList.contains("dark-mode")).toBe(
-        false
-      )
-    })
-
-    it("puts the class where the dark selectors look for it, in all four variants", async () => {
-      // The stylesheet's own dark selectors: `.dark-mode.campaign`, `.dark-mode.strip`,
-      // `.dark-mode .sheet`, `.dark-mode .bar`.
-      const expected: Record<string, string> = {
-        campaign: ".dark-mode.campaign",
-        strip: ".dark-mode.strip",
-        sheet: ".dark-mode .sheet",
-        bar: ".dark-mode .bar",
-      }
-      for (const [variant, selector] of Object.entries(expected)) {
+    it("renders every variant without JavaScript theme classes", async () => {
+      for (const variant of ["campaign", "strip", "sheet", "bar"]) {
         const element = await mountVariant(variant, { amounts: "3,5,10" })
-        expect(element.shadowRoot.querySelector(selector), `${variant} light`).toBeNull()
-
-        onSchemeChange({ matches: true })
-        await element.updateComplete
-        expect(element.shadowRoot.querySelector(selector), `${variant} dark`).not.toBeNull()
-
-        onSchemeChange({ matches: false })
-        await element.updateComplete
+        expect(element.shadowRoot.querySelector(".dark-mode"), variant).toBeNull()
         element.remove()
       }
     })
