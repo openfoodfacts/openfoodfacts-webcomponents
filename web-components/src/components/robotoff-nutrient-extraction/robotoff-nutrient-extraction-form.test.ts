@@ -84,4 +84,22 @@ describe("robotoff-nutrient-extraction-form", () => {
 
     expect(getServingSizeInput(element).value).toBe("")
   })
+
+  it("clears the errors and the nutrient being added when the product changes", async () => {
+    const element = await fixture<RobotoffNutrientExtractionForm>(
+      html`<robotoff-nutrient-extraction-form
+        .insight=${createInsight("first-product")}
+      ></robotoff-nutrient-extraction-form>`
+    )
+    const state = element as unknown as { errors: Record<string, string> }
+    state.errors = { salt_100g: "Invalid value" }
+    element.autocompleteValue = "Calc"
+    await elementUpdated(element)
+
+    element.insight = createInsight("second-product")
+    await elementUpdated(element)
+
+    expect(state.errors).toEqual({})
+    expect(element.autocompleteValue).toBe("")
+  })
 })

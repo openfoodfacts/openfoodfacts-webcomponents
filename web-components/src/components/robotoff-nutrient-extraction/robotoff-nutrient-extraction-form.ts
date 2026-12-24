@@ -334,11 +334,13 @@ export class RobotoffNutrientExtractionForm extends LitElement {
 
   /**
    * Update the form data before rendering when the insight changes,
-   * so the recreated form never shows the values of the previous product.
+   * so the recreated form never shows the values or errors of the previous product.
    */
   override willUpdate(changedProperties: PropertyValues<this>) {
     if (changedProperties.has("insight") && this.insight) {
       this.onUpdateInsight()
+      this.errors = {}
+      this.autocompleteValue = ""
     }
   }
 
