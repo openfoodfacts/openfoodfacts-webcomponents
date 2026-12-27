@@ -156,6 +156,54 @@ describe("folksonomy-editor-row", () => {
       expect(folksonomyApi.addProductProperty).toHaveBeenCalledTimes(1)
     })
 
+    it("preserves value when Enter matches a key suggestion differing only by case", async () => {
+      vi.mocked(folksonomyApi.addProductProperty).mockResolvedValue({
+        key: "Variety",
+        value: "greenskin",
+        version: 1,
+      })
+      const { row, keyAutocomplete, valueAutocomplete } = await mountEmptyRow()
+
+      await typeIntoAutocomplete(keyAutocomplete, "variety")
+      await typeIntoAutocomplete(valueAutocomplete, "greenskin")
+      keyAutocomplete.suggestions = [{ value: "Variety" }, { value: "origin" }]
+      await elementUpdated(keyAutocomplete)
+
+      await pressEnter(getInnerInput(keyAutocomplete))
+      await elementUpdated(row)
+
+      expect(folksonomyApi.addProductProperty).toHaveBeenCalledTimes(1)
+      expect(folksonomyApi.addProductProperty).toHaveBeenCalledWith(
+        "5030075022480",
+        "Variety",
+        "greenskin",
+        1
+      )
+    })
+
+    it("clears value when selecting a different key suggestion", async () => {
+      const { row, keyAutocomplete, valueAutocomplete } = await mountEmptyRow()
+
+      await typeIntoAutocomplete(keyAutocomplete, "variety")
+      await typeIntoAutocomplete(valueAutocomplete, "greenskin")
+      keyAutocomplete.suggestions = [{ value: "variety_extra" }, { value: "origin" }]
+      await elementUpdated(keyAutocomplete)
+
+      const keyInput = getInnerInput(keyAutocomplete)
+      keyInput.dispatchEvent(new Event("focus"))
+      await elementUpdated(keyAutocomplete)
+      keyInput.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, composed: true })
+      )
+      await elementUpdated(keyAutocomplete)
+      await pressEnter(keyInput)
+      await elementUpdated(row)
+
+      expect(folksonomyApi.addProductProperty).not.toHaveBeenCalled()
+      expect(keyAutocomplete.value).toBe("variety_extra")
+      expect(valueAutocomplete.value).toBe("")
+    })
+
     it("selects highlighted value suggestion on Enter without submitting the row", async () => {
       const { row, keyAutocomplete, valueAutocomplete } = await mountEmptyRow()
 
@@ -272,6 +320,30 @@ describe("folksonomy-editor-row", () => {
       await new Promise((resolve) => setTimeout(resolve, 0))
       await elementUpdated(row)
     })
+
+    it("only clears fields that still match the submitted draft after add resolves", async () => {
+      let resolveAdd!: (val: { key: string; value: string; version: number }) => void
+      vi.mocked(folksonomyApi.addProductProperty).mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            resolveAdd = resolve
+          })
+      )
+
+      const { row, keyAutocomplete, valueAutocomplete } = await mountEmptyRow()
+      await typeIntoAutocomplete(keyAutocomplete, "variety")
+      await typeIntoAutocomplete(valueAutocomplete, "greenskin")
+
+      await pressEnter(getInnerInput(valueAutocomplete))
+      await typeIntoAutocomplete(valueAutocomplete, "russet")
+
+      resolveAdd({ key: "variety", value: "greenskin", version: 1 })
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      await elementUpdated(row)
+
+      expect(keyAutocomplete.value).toBe("")
+      expect(valueAutocomplete.value).toBe("russet")
+    })
   })
 
   describe("edit row", () => {
@@ -376,6 +448,19 @@ describe("folksonomy-editor-row", () => {
 
       expect(folksonomyApi.updateProductProperty).not.toHaveBeenCalled()
       expect(folksonomyApi.addProductProperty).not.toHaveBeenCalled()
+    })
+
+    it("does not save on Enter when row switches from edit to view mode", async () => {
+      const row = await mountEditRow()
+      const input = row.shadowRoot!.querySelector<HTMLInputElement>("input.input")!
+
+      row.pageType = "view"
+      await elementUpdated(row)
+
+      await pressEnter(input)
+      await elementUpdated(row)
+
+      expect(folksonomyApi.updateProductProperty).not.toHaveBeenCalled()
     })
   })
 })

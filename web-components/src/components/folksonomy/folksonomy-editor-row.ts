@@ -190,10 +190,13 @@ export class FolksonomyEditorRow extends LitElement {
     if (!hasChanged) {
       return
     }
+    const isCaseOnlyChange = this.keyInput.toLowerCase() === suggestion.toLowerCase()
     this.keyInput = suggestion
     this.key = suggestion
-    this.valueInput = ""
-    this.value = ""
+    if (!isCaseOnlyChange) {
+      this.valueInput = ""
+      this.value = ""
+    }
     this.fetchValuesForKey(suggestion)
   }
 
@@ -221,7 +224,7 @@ export class FolksonomyEditorRow extends LitElement {
    * @private
    */
   private async handleSave() {
-    if (this.isSubmitting) {
+    if (this.pageType !== "edit" || this.isSubmitting) {
       return
     }
 
@@ -296,12 +299,14 @@ export class FolksonomyEditorRow extends LitElement {
       return
     }
 
+    const key = this.keyInput
+    const value = this.valueInput
     this.isSubmitting = true
     try {
       const newProperty = await folksonomyApi.addProductProperty(
         this.productCode,
-        this.keyInput,
-        this.valueInput,
+        key,
+        value,
         this.version
       )
       this.dispatchEvent(
@@ -311,8 +316,12 @@ export class FolksonomyEditorRow extends LitElement {
           composed: true,
         })
       )
-      this.keyInput = ""
-      this.valueInput = ""
+      if (this.keyInput === key) {
+        this.keyInput = ""
+      }
+      if (this.valueInput === value) {
+        this.valueInput = ""
+      }
     } catch (error) {
       console.error("Failed to add custom key and value", error)
     } finally {
