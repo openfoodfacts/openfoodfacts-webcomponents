@@ -102,6 +102,12 @@ export class FolksonomyEditorRow extends LitElement {
    */
   @state() showNewKeyModal = false
 
+  /**
+   * Guards against duplicate concurrent submissions.
+   * @private
+   */
+  private isSubmitting = false
+
   override connectedCallback() {
     super.connectedCallback()
     if (this.pageType === "edit") {
@@ -215,6 +221,11 @@ export class FolksonomyEditorRow extends LitElement {
    * @private
    */
   private async handleSave() {
+    if (this.isSubmitting) {
+      return
+    }
+
+    this.isSubmitting = true
     try {
       const updatedProperty = await folksonomyApi.updateProductProperty(
         this.productCode,
@@ -237,6 +248,8 @@ export class FolksonomyEditorRow extends LitElement {
       )
     } catch (error) {
       console.error("Failed to update property", error)
+    } finally {
+      this.isSubmitting = false
     }
   }
 
@@ -279,26 +292,43 @@ export class FolksonomyEditorRow extends LitElement {
    * @private
    */
   private async addCustomKeyAndValue() {
-    if (this.keyInput && this.valueInput) {
-      try {
-        const newProperty = await folksonomyApi.addProductProperty(
-          this.productCode,
-          this.keyInput,
-          this.valueInput,
-          this.version
-        )
-        this.dispatchEvent(
-          new CustomEvent("add-row", {
-            detail: { key: newProperty.key, value: newProperty.value },
-            bubbles: true,
-            composed: true,
-          })
-        )
-        this.keyInput = ""
-        this.valueInput = ""
-      } catch (error) {
-        console.error("Failed to add custom key and value", error)
-      }
+    if (this.isSubmitting || !this.keyInput || !this.valueInput) {
+      return
+    }
+
+    this.isSubmitting = true
+    try {
+      const newProperty = await folksonomyApi.addProductProperty(
+        this.productCode,
+        this.keyInput,
+        this.valueInput,
+        this.version
+      )
+      this.dispatchEvent(
+        new CustomEvent("add-row", {
+          detail: { key: newProperty.key, value: newProperty.value },
+          bubbles: true,
+          composed: true,
+        })
+      )
+      this.keyInput = ""
+      this.valueInput = ""
+    } catch (error) {
+      console.error("Failed to add custom key and value", error)
+    } finally {
+      this.isSubmitting = false
+    }
+  }
+
+  /**
+   * Handles Enter key submission in the edit value input.
+   * @param e - The keyboard event.
+   * @private
+   */
+  private handleEditKeyDown(e: KeyboardEvent) {
+    if (e.key === "Enter" && !e.isComposing && !e.repeat) {
+      e.preventDefault()
+      this.handleSave()
     }
   }
 
@@ -458,6 +488,7 @@ export class FolksonomyEditorRow extends LitElement {
               show-not-found-option
               not-found-text=${msg("Not found? Create new key {value}")}
               @input-change=${(e: AutocompleteInputChangeEvent) => this.onKeyInput(e)}
+              @input-submit=${this.addCustomKeyAndValue}
               @suggestion-select=${(e: AutocompleteSuggestionSelectEvent) =>
                 this.selectKeySuggestion(e.detail.value)}
             ></autocomplete-input>
@@ -468,6 +499,7 @@ export class FolksonomyEditorRow extends LitElement {
               .value=${this.valueInput}
               .suggestions=${this.valueSuggestions}
               @input-change=${(e: AutocompleteInputChangeEvent) => this.onValueInput(e)}
+              @input-submit=${this.addCustomKeyAndValue}
               @suggestion-select=${(e: AutocompleteSuggestionSelectEvent) =>
                 this.selectValueSuggestion(e.detail.value)}
             ></autocomplete-input>
@@ -509,6 +541,7 @@ export class FolksonomyEditorRow extends LitElement {
                   class="input"
                   .value=${this.tempValue}
                   @input=${this.handleInputChange}
+                  @keydown=${this.handleEditKeyDown}
                 />`
               : this.isUrl(this.value)
                 ? html`

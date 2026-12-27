@@ -52,6 +52,12 @@ export type AutocompleteInputChangeEventDetail = {
 
 export type AutocompleteInputChangeEvent = CustomEvent<AutocompleteInputChangeEventDetail>
 
+export type AutocompleteInputSubmitEventDetail = {
+  value: string
+}
+
+export type AutocompleteInputSubmitEvent = CustomEvent<AutocompleteInputSubmitEventDetail>
+
 export type AutocompleteSuggestionSelectEvent = CustomEvent<AutocompleteSuggestion>
 
 export type AutocompleteSuggestion = {

@@ -2,7 +2,11 @@ import { LitElement, html, css } from "lit"
 import { customElement, property, state } from "lit/decorators.js"
 import { FOLKSONOMY_INPUT } from "../../styles/folksonomy-input"
 import { classMap } from "lit/directives/class-map.js"
-import type { AutocompleteSuggestion, AutocompleteInputChangeEventDetail } from "../../types"
+import type {
+  AutocompleteSuggestion,
+  AutocompleteInputChangeEventDetail,
+  AutocompleteInputSubmitEventDetail,
+} from "../../types"
 import { SAFE_BLUE } from "../../utils/colors"
 import { randomIdGenerator } from "../../utils"
 
@@ -11,6 +15,7 @@ import { randomIdGenerator } from "../../utils"
  * @element autocomplete-input
  * @description A reusable autocomplete input field with suggestions.
  * @fires input-change - Fired when the input value changes.
+ * @fires input-submit - Fired when Enter is pressed without selecting a highlighted suggestion.
  * @fires suggestion-select - Fired when a suggestion is selected.
  */
 @customElement("autocomplete-input")
@@ -231,9 +236,23 @@ export class AutocompleteInput extends LitElement {
       this._inputValue = suggestion.value
     }
     this.showSuggestions = false
+    this.highlightedIndex = -1
     this.dispatchEvent(
       new CustomEvent<AutocompleteSuggestion>("suggestion-select", {
         detail: suggestion,
+        bubbles: true,
+        composed: true,
+      })
+    )
+  }
+
+  /**
+   * Dispatches the "input-submit" event when Enter is pressed without selecting a suggestion.
+   */
+  private dispatchInputSubmit() {
+    this.dispatchEvent(
+      new CustomEvent<AutocompleteInputSubmitEventDetail>("input-submit", {
+        detail: { value: this.value },
         bubbles: true,
         composed: true,
       })
@@ -260,18 +279,34 @@ export class AutocompleteInput extends LitElement {
    */
   private onKeyDown(e: KeyboardEvent) {
     const suggestionsToShow = this.suggestionsWithNotFound
-    if (suggestionsToShow.length === 0) return
 
-    // Do it before check if we show suggestions because we want to be able to
-    if (!this.showSuggestions) {
-      if (e.key === "Enter") {
+    if (e.key === "Enter") {
+      if (e.isComposing || e.repeat) return
+
+      // If dropdown is open and a suggestion is highlighted, select it instead of submitting
+      if (
+        this.showSuggestions &&
+        this.highlightedIndex >= 0 &&
+        suggestionsToShow[this.highlightedIndex]
+      ) {
         e.preventDefault()
+        this.selectSuggestion(suggestionsToShow[this.highlightedIndex])
+        return
+      }
 
-        // return selected Suggestion if it matches the input value
+      e.preventDefault()
+      if (suggestionsToShow.length > 0) {
+        // Return selected suggestion if it matches the input value
         this.selectMatchingSuggestion()
       }
+      this.showSuggestions = false
+      this.highlightedIndex = -1
+      this.dispatchInputSubmit()
       return
     }
+
+    if (suggestionsToShow.length === 0 || !this.showSuggestions) return
+
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault()
@@ -280,17 +315,6 @@ export class AutocompleteInput extends LitElement {
       case "ArrowUp":
         e.preventDefault()
         this.highlightedIndex = Math.max(this.highlightedIndex - 1, -1)
-        break
-      case "Enter":
-        e.preventDefault()
-
-        // If a suggestion is highlighted, select it
-        if (this.highlightedIndex >= 0) {
-          this.selectSuggestion(suggestionsToShow[this.highlightedIndex])
-          // If no suggestion is highlighted, check if the input match exactly with one suggestion
-        } else {
-          this.selectMatchingSuggestion()
-        }
         break
       case "Escape":
         e.preventDefault()
