@@ -1,4 +1,4 @@
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import type { Funding, NewsData, NewsItem } from "../types/news-feed"
 
 /**
