@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.22.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.1...v1.22.0) (2026-12-28)
+
+
+### Features
+
+* publish unbundled ES modules under ./modules ([f80153c](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f80153c10335895dac22140cfdc82e524251f7fe))
+
+
+### Bug Fixes
+
+* import dayjs by package name ([3affabf](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/3affabf3b7c8f2750bdd284caa5ccbbd9a23176f))
+
 ## [1.21.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.0...v1.21.1) (2026-12-28)
 
 
