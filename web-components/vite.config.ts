@@ -7,7 +7,7 @@ import dts from "unplugin-dts/vite"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-const languagesRegex = /src\/localization\/dist\/locales\/(.*)\.ts$/
+const languagesRegex = /src\/localization\/generated\/locales\/(.*)\.ts$/
 
 export default defineConfig({
   build: {
