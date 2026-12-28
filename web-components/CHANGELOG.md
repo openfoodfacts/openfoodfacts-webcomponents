@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.21.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.0...v1.21.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **i18n:** sort targetLocales deterministically in lit-localize.json ([44d3df4](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/44d3df4e60d5bcd70043a711b5fc6b086d04ffc9))
+* publish the Custom Elements Manifest with the package ([824e666](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/824e666664ddbc551e40b8cd1021ba4766d51efe))
+
 ## [1.21.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.20.0...v1.21.0) (2026-12-09)
 
 
