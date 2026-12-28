@@ -20,8 +20,8 @@ export const getLanguageCodes = async () => {
     // flatten array because language_codes is a string with comma separated values
     .flat()
 
-  // remove duplicates
-  return [...new Set(languageCodes)]
+  // remove duplicates and sort for deterministic ordering
+  return [...new Set(languageCodes)].sort()
 }
 
 export const updateLitLocalizeJsonFile = async () => {
