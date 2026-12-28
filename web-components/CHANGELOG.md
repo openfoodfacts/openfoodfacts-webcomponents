@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.22.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.22.0...v1.22.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group across 1 directory with 2 updates ([#847](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/847)) ([565fbae](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/565fbae7c39ede681a129d66d811da204f0febb1))
+* **product-card:** show images that load before hydration ([f348353](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f348353acc848d0d7491b895acf6ac6421cc9554))
+
 ## [1.22.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.1...v1.22.0) (2026-12-28)
 
 
