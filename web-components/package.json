@@ -3,7 +3,7 @@
   "author": "Open Food Facts",
   "license": "LGPL-2.1-or-later",
   "private": false,
-  "version": "1.21.0",
+  "version": "1.22.1",
   "description": "Reusable Web Components for Open Food Facts",
   "type": "module",
   "repository": {
@@ -12,16 +12,22 @@
   },
   "exports": {
     ".": {
+      "types": "./dist/types/off-webcomponents.d.ts",
       "import": "./dist/off-webcomponents.bundled.js",
       "require": "./dist/off-webcomponents.bundled.cjs"
+    },
+    "./modules": {
+      "types": "./dist/types/off-webcomponents.d.ts",
+      "import": "./dist/modules/off-webcomponents.js"
     }
   },
   "types": "dist/types/off-webcomponents.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "custom-elements.json"
   ],
   "scripts": {
-    "build": "npm run translations:build && vite build",
+    "build": "npm run translations:build && vite build && vite build --config vite.bundled.config.ts",
     "build:watch": "vite build --watch",
     "build:doc": "npm run translations:build && npm run analyze && npm x storybook build",
     "clean": "rimraf dist && rimraf my-element.{d.ts,d.ts.map,js,js.map} test/my-element.{d.ts,d.ts.map,js,js.map} test/my-element_test.{d.ts,d.ts.map,js,js.map}",
@@ -35,7 +41,7 @@
     "doc:package": "cp README.md dist/README.md && cp ../LICENSE dist/LICENSE",
     "prepare:package": "rm -rf ./dist && npm run build",
     "publish:package": "npm run prepare:package && npm run doc:package && npm publish --access=public",
-    "prepack": "npm run build",
+    "prepack": "npm run build && npm run analyze",
     "analyze": "cem analyze --litelement --globs \"src/**/*.ts\"",
     "analyze:watch": "cem analyze --litelement --globs \"src/**/*.ts\" --watch",
     "dev": "concurrently \"npm run storybook\" \"npm run analyze:watch\"",
@@ -57,9 +63,16 @@
     "lit"
   ],
   "dependencies": {
+    "@cropper/element-canvas": "^2.0.0",
+    "@cropper/element-crosshair": "^2.0.0",
+    "@cropper/element-handle": "^2.0.0",
+    "@cropper/element-image": "^2.0.0",
+    "@cropper/element-selection": "^2.0.0",
+    "@cropper/element-shade": "^2.0.0",
     "@lit-labs/signals": "^0.3.0",
     "@lit/localize": "^0.12.2",
     "@lit/task": "^1.0.2",
+    "@openfoodfacts/openfoodfacts-nodejs": "^2.0.0-alpha.33",
     "cropperjs": "^2.0.0",
     "dayjs": "^1.11.18",
     "diff": "^9.0.0",
@@ -73,7 +86,6 @@
     "@eslint/js": "^9.39.5",
     "@lit/localize-tools": "^0.8.0",
     "@open-wc/testing": "^5.0.0",
-    "@openfoodfacts/openfoodfacts-nodejs": "^2.0.0-alpha.33",
     "@storybook/addon-a11y": "^10.5.10",
     "@storybook/addon-docs": "^10.5.10",
     "@storybook/addon-vitest": "^10.5.10",

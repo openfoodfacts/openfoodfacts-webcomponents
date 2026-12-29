@@ -4,7 +4,7 @@ import { customElement, property } from "lit/decorators.js"
 import type { NewsData, ProcessedNewsItem } from "../../types/news-feed"
 import { Task } from "@lit/task"
 import { sanitizeHtml } from "../../utils/html"
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import { parseFunding } from "../../utils/funding"
 import "../donation-meter/donation-meter"
 
