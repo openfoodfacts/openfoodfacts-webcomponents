@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import { findFunding, findNewsItem, parseCount, parseFunding } from "./funding"
 import type { NewsData } from "../types/news-feed"
 

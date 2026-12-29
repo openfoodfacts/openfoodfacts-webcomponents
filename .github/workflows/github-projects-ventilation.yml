@@ -23,7 +23,7 @@ on:
       - milestoned
       - demilestoned
 
-  pull_request_target:
+  pull_request:
     types:
     - assigned
     - unassigned
