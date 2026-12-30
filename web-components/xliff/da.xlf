@@ -698,9 +698,9 @@
         <source>No Score Available</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">Ingen score tilgængelig</target>
       </trans-unit>
-      <trans-unit id="sd1aedfb27dd7ef6c">
+      <trans-unit id="sd1aedfb27dd7ef6c" approved="yes">
         <source>You are about to visit an external website. Continue?</source>
-        <target state="needs-translation">You are about to visit an external website. Continue?</target>
+        <target state="final">Du er ved at besøge en ekstern hjemmeside. Vil du fortsætte?</target>
       </trans-unit>
       <trans-unit id="h47db3e6a86aa1671">
         <source>Please <x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>log in<x id="1" equiv-text="&lt;/a&gt;"/> to edit or add properties.</source>
@@ -710,117 +710,117 @@
         <source>Error</source>
         <target state="translated">Fejlmelding</target>
       </trans-unit>
-      <trans-unit id="sd947a599045e9e0e">
+      <trans-unit id="sd947a599045e9e0e" approved="yes">
         <source>Failed to check property conflicts. Please try again.</source>
-        <target state="needs-translation">Failed to check property conflicts. Please try again.</target>
+        <target state="final">Kunne ikke kontrollere egenskabskonflikter. Prøv igen.</target>
       </trans-unit>
       <trans-unit id="s92a0d19a28995530" approved="yes">
         <source>Success</source>
         <target state="final">Vellykket</target>
       </trans-unit>
-      <trans-unit id="s371091f240c17a7e">
+      <trans-unit id="s371091f240c17a7e" approved="yes">
         <source>Property renamed successfully!</source>
-        <target state="needs-translation">Property renamed successfully!</target>
+        <target state="final">Egenskab omdøbt med succes!</target>
       </trans-unit>
-      <trans-unit id="s4603f58131a777bf">
+      <trans-unit id="s4603f58131a777bf" approved="yes">
         <source>Failed to rename property. Please try again.</source>
-        <target state="needs-translation">Failed to rename property. Please try again.</target>
+        <target state="final">Kunne ikke omdøbe egenskaben. Prøv igen.</target>
       </trans-unit>
-      <trans-unit id="s21694d2ab9c0bec5">
+      <trans-unit id="s21694d2ab9c0bec5" approved="yes">
         <source>Property deleted successfully!</source>
-        <target state="needs-translation">Property deleted successfully!</target>
+        <target state="final">Egenskab slettet!</target>
       </trans-unit>
-      <trans-unit id="scf78b75273a6b5fe">
+      <trans-unit id="scf78b75273a6b5fe" approved="yes">
         <source>Failed to delete property. Please try again.</source>
-        <target state="needs-translation">Failed to delete property. Please try again.</target>
+        <target state="final">Kunne ikke slette egenskaben. Prøv venligst igen.</target>
       </trans-unit>
-      <trans-unit id="s71ffcb25fc1c5356">
+      <trans-unit id="s71ffcb25fc1c5356" approved="yes">
         <source>Rename this property</source>
-        <target state="needs-translation">Rename this property</target>
+        <target state="final">Omdøb denne egenskab</target>
       </trans-unit>
       <trans-unit id="s60320a18282b2b33">
         <source>Rename</source>
         <target state="translated">Omdøb</target>
       </trans-unit>
-      <trans-unit id="s6e2a82009cc3dfc7">
+      <trans-unit id="s6e2a82009cc3dfc7" approved="yes">
         <source>Delete this property</source>
-        <target state="needs-translation">Delete this property</target>
+        <target state="final">Slet denne egenskab</target>
       </trans-unit>
-      <trans-unit id="s8bccacf0fc176064">
+      <trans-unit id="s8bccacf0fc176064" approved="yes">
         <source>Rename Property</source>
-        <target state="needs-translation">Rename Property</target>
+        <target state="final">Omdøb egenskab</target>
       </trans-unit>
-      <trans-unit id="s0df37909a355e56f">
+      <trans-unit id="s0df37909a355e56f" approved="yes">
         <source>Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</source>
-        <target state="needs-translation">Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</target>
+        <target state="final">Omdøb egenskaben '<x id="0" equiv-text="${this.renameModalData.property}"/>' til:</target>
       </trans-unit>
-      <trans-unit id="sb550440eeb3f39c5">
+      <trans-unit id="sb550440eeb3f39c5" approved="yes">
         <source>New property name:</source>
-        <target state="needs-translation">New property name:</target>
+        <target state="final">Nyt egenskabsnavn:</target>
       </trans-unit>
-      <trans-unit id="sbb53591e587764b7">
+      <trans-unit id="sbb53591e587764b7" approved="yes">
         <source>Enter new property name...</source>
-        <target state="needs-translation">Enter new property name...</target>
+        <target state="final">Indtast nyt egenskabsnavn...</target>
       </trans-unit>
-      <trans-unit id="s8acd49e96b4ee7d4">
+      <trans-unit id="s8acd49e96b4ee7d4" approved="yes">
         <source>Check Conflicts</source>
-        <target state="needs-translation">Check Conflicts</target>
+        <target state="final">Tjek konflikter</target>
       </trans-unit>
-      <trans-unit id="sd1cfdf0ef29cb6a5">
+      <trans-unit id="sd1cfdf0ef29cb6a5" approved="yes">
         <source>Property Rename Conflicts</source>
-        <target state="needs-translation">Property Rename Conflicts</target>
+        <target state="final">Konflikter ved omdøbning af egenskaber</target>
       </trans-unit>
-      <trans-unit id="sf417737adaa5a8c2">
+      <trans-unit id="sf417737adaa5a8c2" approved="yes">
         <source>Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</source>
-        <target state="needs-translation">Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</target>
+        <target state="final">Omdøbning af '<x id="0" equiv-text="${this.renameModalData.property}"/>' til '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' vil påvirke:</target>
       </trans-unit>
-      <trans-unit id="s14571d0ac58a8b43">
+      <trans-unit id="s14571d0ac58a8b43" approved="yes">
         <source>Products with both properties:</source>
-        <target state="needs-translation">Products with both properties:</target>
+        <target state="final">Produkter med begge egenskaber:</target>
       </trans-unit>
-      <trans-unit id="sb0d459e32656033f">
+      <trans-unit id="sb0d459e32656033f" approved="yes">
         <source>Products with old property only:</source>
-        <target state="needs-translation">Products with old property only:</target>
+        <target state="final">Produkter med kun gamle egenskaber:</target>
       </trans-unit>
-      <trans-unit id="sfa3027dde47305fe">
+      <trans-unit id="sfa3027dde47305fe" approved="yes">
         <source>Products with new property only:</source>
-        <target state="needs-translation">Products with new property only:</target>
+        <target state="final">Produkter med kun nye egenskaber:</target>
       </trans-unit>
-      <trans-unit id="s9e5b8feb0892646e">
+      <trans-unit id="s9e5b8feb0892646e" approved="yes">
         <source>Do you want to proceed with the rename?</source>
-        <target state="needs-translation">Do you want to proceed with the rename?</target>
+        <target state="final">Vil du fortsætte med omdøbningen?</target>
       </trans-unit>
-      <trans-unit id="s97171907a2d1620b">
+      <trans-unit id="s97171907a2d1620b" approved="yes">
         <source>Proceed with Rename</source>
-        <target state="needs-translation">Proceed with Rename</target>
+        <target state="final">Fortsæt med Omdøb</target>
       </trans-unit>
-      <trans-unit id="s712d70fdcc3dd42b">
+      <trans-unit id="s712d70fdcc3dd42b" approved="yes">
         <source>Delete Property</source>
-        <target state="needs-translation">Delete Property</target>
+        <target state="final">Slet egenskab</target>
       </trans-unit>
-      <trans-unit id="sc11b78f2f3173f75">
+      <trans-unit id="sc11b78f2f3173f75" approved="yes">
         <source>Are you sure you want to delete the property '<x id="0" equiv-text="${this.deleteModalProperty}"/>'?</source>
-        <target state="needs-translation">Are you sure you want to delete the property '<x id="0" equiv-text="${this.deleteModalProperty}"/>'?</target>
+        <target state="final">Er du sikker på, at du vil slette egenskaben '<x id="0" equiv-text="${this.deleteModalProperty}"/>'?</target>
       </trans-unit>
-      <trans-unit id="s3b3fe4e829af3e8e">
+      <trans-unit id="s3b3fe4e829af3e8e" approved="yes">
         <source>This action cannot be undone.</source>
-        <target state="needs-translation">This action cannot be undone.</target>
+        <target state="final">Denne handling kan ikke fortrydes.</target>
       </trans-unit>
       <trans-unit id="s091d3d07b5b3076f">
         <source>OK</source>
         <target state="translated">OK</target>
       </trans-unit>
-      <trans-unit id="s72c9c4e6ab4ca7ae">
+      <trans-unit id="s72c9c4e6ab4ca7ae" approved="yes">
         <source>Value replaced successfully!</source>
-        <target state="needs-translation">Value replaced successfully!</target>
+        <target state="final">Værdien er erstattet!</target>
       </trans-unit>
-      <trans-unit id="sdd0eacd725bb2b1d">
+      <trans-unit id="sdd0eacd725bb2b1d" approved="yes">
         <source>Failed to replace value. Please try again.</source>
-        <target state="needs-translation">Failed to replace value. Please try again.</target>
+        <target state="final">Kunne ikke erstatte værdi. Prøv venligst igen.</target>
       </trans-unit>
-      <trans-unit id="sfe87a7a8bed11acf">
+      <trans-unit id="sfe87a7a8bed11acf" approved="yes">
         <source>Value deleted successfully!</source>
-        <target state="needs-translation">Value deleted successfully!</target>
+        <target state="final">Værdi slettet med succes!</target>
       </trans-unit>
       <trans-unit id="sccd2745bdd1087f6">
         <source>Failed to delete value. Please try again.</source>
