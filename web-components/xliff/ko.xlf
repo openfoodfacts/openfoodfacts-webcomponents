@@ -138,9 +138,9 @@
         <source>Suggestion icon</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">제안 아이콘</target>
       </trans-unit>
-      <trans-unit id="sf9aee319a006c9b4">
+      <trans-unit id="sf9aee319a006c9b4" approved="yes">
         <source>Add</source>
-        <target state="translated">추가하기</target>
+        <target state="final">추가</target>
       </trans-unit>
       <trans-unit id="s5666afe5cd0166de">
         <source>Please fix the errors or modify the text before confirming</source>
