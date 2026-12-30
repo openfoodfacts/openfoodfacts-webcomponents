@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.22.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.22.0...v1.22.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group across 1 directory with 2 updates ([#847](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/847)) ([565fbae](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/565fbae7c39ede681a129d66d811da204f0febb1))
+* **product-card:** show images that load before hydration ([f348353](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f348353acc848d0d7491b895acf6ac6421cc9554))
+
+## [1.22.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.1...v1.22.0) (2026-12-28)
+
+
+### Features
+
+* publish unbundled ES modules under ./modules ([f80153c](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f80153c10335895dac22140cfdc82e524251f7fe))
+
+
+### Bug Fixes
+
+* import dayjs by package name ([3affabf](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/3affabf3b7c8f2750bdd284caa5ccbbd9a23176f))
+
+## [1.21.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.0...v1.21.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **i18n:** sort targetLocales deterministically in lit-localize.json ([44d3df4](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/44d3df4e60d5bcd70043a711b5fc6b086d04ffc9))
+* publish the Custom Elements Manifest with the package ([824e666](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/824e666664ddbc551e40b8cd1021ba4766d51efe))
+
 ## [1.21.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.20.0...v1.21.0) (2026-12-09)
 
 

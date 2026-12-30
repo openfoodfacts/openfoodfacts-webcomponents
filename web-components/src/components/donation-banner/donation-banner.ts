@@ -1,5 +1,5 @@
 import { LitElement, html, css, nothing, type PropertyValues } from "lit"
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import { customElement, property, state } from "lit/decorators.js"
 import { localized, msg, str } from "@lit/localize"
 import { Task, TaskStatus } from "@lit/task"

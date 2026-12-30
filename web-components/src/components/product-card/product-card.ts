@@ -409,10 +409,24 @@ export class ProductCard extends LitElement {
         imageUrl !== previousImageUrl ||
         (this.imageFailed && this.product.image_front_url !== previousProduct?.image_front_url)
       ) {
-        this.isImageLoading = Boolean(imageUrl)
+        // Not on the first render: server-rendered markup has to show the image without
+        // JavaScript, and hydration has to match it. `firstUpdated` checks the image.
+        this.isImageLoading = this.hasUpdated && Boolean(imageUrl)
         this.imageFailed = false
       }
     }
+  }
+
+  /**
+   * The image of a server-rendered card can load or fail before hydration attaches the
+   * event listeners, so read its state instead of waiting for an event.
+   */
+  protected override firstUpdated() {
+    const image = this.renderRoot.querySelector<HTMLImageElement>(".product-image")
+    if (!image) return
+
+    if (!image.complete) this.isImageLoading = true
+    else if (image.naturalWidth === 0) this.handleImageError()
   }
 
   /**
