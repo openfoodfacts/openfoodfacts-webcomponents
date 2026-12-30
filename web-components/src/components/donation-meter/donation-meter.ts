@@ -4,6 +4,7 @@ import { customElement, property } from "lit/decorators.js"
 import { localized, msg, str } from "@lit/localize"
 import { Task, TaskStatus } from "@lit/task"
 import { languageCode } from "../../signals/app"
+import { getLocale } from "../../localization"
 import { EventState, EventType } from "../../constants"
 import type { DonationMeterStateEventDetail } from "../../types"
 import type { Funding, NewsData } from "../../types/news-feed"
@@ -223,8 +224,9 @@ export class DonationMeter extends LitElement {
     // dayjs parses the feed's `2027-01-31 23:59:59`, which is not ISO, and reads a
     // date-only string as local time, so the day does not shift west of Greenwich.
     const endDate = this.endDate ? dayjs(this.endDate) : null
+    // The month name must match the language of the text, which is English when there is no translation.
     const day = endDate?.isValid()
-      ? new Intl.DateTimeFormat(this.locale, {
+      ? new Intl.DateTimeFormat(getLocale(), {
           day: "numeric",
           month: this.line === "short" ? "short" : "long",
         }).format(endDate.toDate())
