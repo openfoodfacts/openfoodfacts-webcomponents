@@ -33,6 +33,7 @@
     "clean": "rimraf dist && rimraf my-element.{d.ts,d.ts.map,js,js.map} test/my-element.{d.ts,d.ts.map,js,js.map} test/my-element_test.{d.ts,d.ts.map,js,js.map}",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "translations:update-language-codes": "node scripts/update-language-codes.js",
     "translations:build": "lit-localize build && node scripts/fix-locale-strings.js",
     "translations:extract": "npm run translations:update-language-codes && lit-localize extract",

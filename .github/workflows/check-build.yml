@@ -30,6 +30,11 @@ jobs:
         run: npm run build
         working-directory: ./web-components
 
+      - name: Type check
+        if: failure() || success()
+        run: npm run typecheck
+        working-directory: ./web-components
+
       - name: Run Tests
         if: failure() || success()
         run: npm test
