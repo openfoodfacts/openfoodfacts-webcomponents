@@ -75,7 +75,7 @@
     "@openfoodfacts/openfoodfacts-nodejs": "^2.0.0-alpha.33",
     "cropperjs": "^2.0.0",
     "dayjs": "^1.11.18",
-    "diff": "^9.0.0",
+    "diff": "^10.0.1",
     "dompurify": "^3.2.6",
     "lit": "^3.3.0",
     "marked": "^18.0.3"
