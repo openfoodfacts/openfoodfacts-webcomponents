@@ -72,6 +72,10 @@ export class RobotoffIngredientDetection extends DisplayProductLinkMixin(
   @property({ type: String, attribute: "product-code", reflect: true })
   productCode?: string = undefined
 
+  /** Comma-separated Robotoff campaigns to include in the insight query. */
+  @property({ type: String })
+  campaigns?: string
+
   /**
    * Current index of the insight
    * @type {number}
@@ -124,15 +128,17 @@ export class RobotoffIngredientDetection extends DisplayProductLinkMixin(
    * Handles the asynchronous fetching of insights and updates the component state
    */
   private insightsTask = new Task(this, {
-    task: async ([count, page, productCode]) => {
+    task: async ([count, page, productCode, campaigns], { signal }) => {
       this.insightIds = []
 
       const response = await fetchIngredientsDetectionInsights(productCode, {
         count,
         page,
+        ...(campaigns ? { campaigns } : {}),
         // use _languageCodes instead of languageCodes to get fallback language
         lc: this._languageCodes.join(","),
       })
+      if (signal.aborted) return response
       this.insightIds = response.map((insight) => insight.id)
       this.dispatchIngredientDetectionStateEvent({
         state: this.insightIds.length ? EventState.HAS_DATA : EventState.NO_DATA,
@@ -141,7 +147,13 @@ export class RobotoffIngredientDetection extends DisplayProductLinkMixin(
       return response
     },
     // use languageCode to avoid fallback language
-    args: () => [this.count, this.page, this.productCode, ...this._languageCodes],
+    args: () => [
+      this.count,
+      this.page,
+      this.productCode,
+      this.campaigns?.trim(),
+      ...this._languageCodes,
+    ],
   })
 
   /**
