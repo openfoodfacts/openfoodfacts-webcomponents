@@ -38,9 +38,8 @@ Always reference these instructions first and fallback to search or bash command
   - May show errors on dist/ files (build artifacts) - this is expected and safe to ignore
 
 ### Makefile Commands (Root Level)
-- **KNOWN ISSUE**: Makefile contains typo "prepare:packagen" instead of "prepare:package"
 - Available targets: `make help`
-- `make build` - currently fails due to typo, use npm commands instead
+- `make build` - works, runs `cd web-components && npm run build`
 - `make dev` - works, runs `cd web-components && npm run dev`
 - `make test` - works, runs `cd web-components && npm test`
 
@@ -132,7 +131,7 @@ Always reference these instructions first and fallback to search or bash command
 
 ### Publishing Process
 - Package is published as `@openfoodfacts/openfoodfacts-webcomponents` on npm
-- Manual publishing: `npm run publish:package` (requires npm permissions)
+- Manual publishing: `npm publish` from `web-components/` (requires npm permissions)
 - Automatic publishing on GitHub releases
 
 ## Performance Notes
