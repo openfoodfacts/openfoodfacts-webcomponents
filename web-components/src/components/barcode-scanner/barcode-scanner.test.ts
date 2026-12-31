@@ -2,6 +2,9 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { EventType } from "../../constants"
 import { BarcodeScannerState, type BarcodeScanner } from "./barcode-scanner"
 
+// vi.waitFor polls every 50 ms by default, which was most of this file's runtime
+const waitFor = (assertion: () => void) => vi.waitFor(assertion, { interval: 1 })
+
 type StateDetail = { barcode?: string; state: BarcodeScannerState }
 
 let frames: Array<{ id: number; callback: FrameRequestCallback }>
@@ -34,7 +37,7 @@ const overlay = (element: BarcodeScanner) =>
 
 const startScanning = async (element: BarcodeScanner, states: StateDetail[]) => {
   overlay(element).click()
-  await vi.waitFor(() =>
+  await waitFor(() =>
     expect(states.map((detail) => detail.state)).toContain(BarcodeScannerState.STARTED)
   )
   await element.updateComplete
@@ -102,7 +105,7 @@ describe("barcode-scanner", () => {
 
     overlay(element).click()
     overlay(element).click()
-    await vi.waitFor(() =>
+    await waitFor(() =>
       expect(states.map((detail) => detail.state)).toContain(BarcodeScannerState.STARTED)
     )
 
@@ -143,7 +146,7 @@ describe("barcode-scanner", () => {
     let resolveDetection!: (barcodes: { rawValue: string }[]) => void
     detect.mockReturnValueOnce(new Promise((resolve) => (resolveDetection = resolve)))
     const pendingFrame = runFrames()
-    await vi.waitFor(() => expect(detect).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(detect).toHaveBeenCalledTimes(1))
 
     element.shadowRoot!.querySelector<HTMLElement>(".cta-exit-button button")!.click()
     resolveDetection([{ rawValue: "3017620422003" }])
@@ -159,8 +162,8 @@ describe("barcode-scanner", () => {
     const { element, states } = await createScanner()
 
     overlay(element).click()
-    await vi.waitFor(() => expect(tracks).toHaveLength(1))
-    await vi.waitFor(() => expect(tracks[0].stop).toHaveBeenCalled())
+    await waitFor(() => expect(tracks).toHaveLength(1))
+    await waitFor(() => expect(tracks[0].stop).toHaveBeenCalled())
     await element.updateComplete
 
     await startScanning(element, states)
@@ -176,7 +179,7 @@ describe("barcode-scanner", () => {
     })
 
     overlay(element).click()
-    await vi.waitFor(() =>
+    await waitFor(() =>
       expect(states.map((detail) => detail.state)).toContain(BarcodeScannerState.STARTED)
     )
     await runFrames()
