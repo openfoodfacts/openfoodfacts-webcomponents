@@ -141,3 +141,6 @@ custom-elements.json
 
 *storybook.log
 storybook-static
+
+# copied from the repository root by the "prepack" script
+web-components/LICENSE
