@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import { languageCode } from "../../signals/app"
 
 beforeAll(async () => {

@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { waitUntil } from "@open-wc/testing-helpers"
-import dayjs from "dayjs/esm"
+import dayjs from "dayjs"
 import type { NewsFeed } from "./news-feed"
 
 beforeAll(async () => {
