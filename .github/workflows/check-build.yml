@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
@@ -48,7 +48,10 @@ jobs:
       - name: Check missing translations
         if: failure() || success()
         run: |
-          npm run translations:extract
+          # Run lit-localize extract without fetching live countries.json so
+          # upstream taxonomy changes don't break CI on main or unrelated PRs.
+          # Language code updates are handled by the daily extract-translations.yml workflow.
+          npx lit-localize extract
           if [[ -n $(git status --porcelain xliff/ lit-localize.json) ]]; then
             echo "Translation files are not up-to-date. Please run 'npm run translations:extract' locally and commit the changes."
             git status --porcelain xliff/ lit-localize.json

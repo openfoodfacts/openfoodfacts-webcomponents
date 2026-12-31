@@ -1,5 +1,60 @@
 # Changelog
 
+## [1.22.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.22.0...v1.22.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group across 1 directory with 2 updates ([#847](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/847)) ([565fbae](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/565fbae7c39ede681a129d66d811da204f0febb1))
+* **product-card:** show images that load before hydration ([f348353](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f348353acc848d0d7491b895acf6ac6421cc9554))
+
+## [1.22.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.1...v1.22.0) (2026-12-28)
+
+
+### Features
+
+* publish unbundled ES modules under ./modules ([f80153c](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f80153c10335895dac22140cfdc82e524251f7fe))
+
+
+### Bug Fixes
+
+* import dayjs by package name ([3affabf](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/3affabf3b7c8f2750bdd284caa5ccbbd9a23176f))
+
+## [1.21.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.21.0...v1.21.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **i18n:** sort targetLocales deterministically in lit-localize.json ([44d3df4](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/44d3df4e60d5bcd70043a711b5fc6b086d04ffc9))
+* publish the Custom Elements Manifest with the package ([824e666](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/824e666664ddbc551e40b8cd1021ba4766d51efe))
+
+## [1.21.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.20.0...v1.21.0) (2026-12-09)
+
+
+### Features
+
+* **donation-banner:** classic sheet, panel and bar views ([#860](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/860)) ([089ef5d](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/089ef5d8cd597e52086d06fcffe9bef4a6c2365e))
+
+
+### Bug Fixes
+
+* **deps:** bump dompurify from 3.4.18 to 3.5.0 in /web-components ([b940184](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b940184af20fe63a2ecc7b4aeb6937143bcc9e01))
+
+## [1.20.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.19.0...v1.20.0) (2026-12-01)
+
+
+### Features
+
+* **i18n:** fully translate donation banner across all languages ([#841](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/841)) ([825384f](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/825384f770e38f07c6e749df0bf491fbf0c49a3d))
+* **product-card:** support configurable image loading ([b4ba78a](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/b4ba78a64c2dd197e5c2f83c7e18e592c846aebe))
+
+
+### Bug Fixes
+
+* **deps:** bump the runtime-dependencies group in /web-components with 4 updates ([#818](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/818)) ([1d47422](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/1d47422b89abec58d31a7ef90990769588da1608))
+* **i18n:** complete Italian translations ([2193a85](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/2193a8506c7fbbc206b01d4952fbab1990f31fdb))
+* **mobile-badges:** open app store links in a new tab ([23910ee](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/23910ee1f8c93d4e89cd468d943598b89dbd60b3))
+
 ## [1.19.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.18.3...v1.19.0) (2026-11-01)
 
 

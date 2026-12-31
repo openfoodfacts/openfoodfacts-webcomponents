@@ -720,23 +720,23 @@
       </trans-unit>
       <trans-unit id="s371091f240c17a7e">
         <source>Property renamed successfully!</source>
-        <target state="needs-translation">Property renamed successfully!</target>
+        <target state="translated">プロパティ名は正常に変更されました！</target>
       </trans-unit>
       <trans-unit id="s4603f58131a777bf">
         <source>Failed to rename property. Please try again.</source>
-        <target state="needs-translation">Failed to rename property. Please try again.</target>
+        <target state="translated">プロパティ名の変更に失敗しました。もう一度お試しください。</target>
       </trans-unit>
       <trans-unit id="s21694d2ab9c0bec5">
         <source>Property deleted successfully!</source>
-        <target state="needs-translation">Property deleted successfully!</target>
+        <target state="translated">プロパティは正常に削除されました！</target>
       </trans-unit>
       <trans-unit id="scf78b75273a6b5fe">
         <source>Failed to delete property. Please try again.</source>
-        <target state="needs-translation">Failed to delete property. Please try again.</target>
+        <target state="translated">プロパティの削除に失敗しました。もう一度お試しください。</target>
       </trans-unit>
       <trans-unit id="s71ffcb25fc1c5356">
         <source>Rename this property</source>
-        <target state="needs-translation">Rename this property</target>
+        <target state="translated">プロパティ名を変更</target>
       </trans-unit>
       <trans-unit id="s60320a18282b2b33">
         <source>Rename</source>
@@ -744,47 +744,47 @@
       </trans-unit>
       <trans-unit id="s6e2a82009cc3dfc7">
         <source>Delete this property</source>
-        <target state="needs-translation">Delete this property</target>
+        <target state="translated">プロパティを削除</target>
       </trans-unit>
       <trans-unit id="s8bccacf0fc176064">
         <source>Rename Property</source>
-        <target state="needs-translation">Rename Property</target>
+        <target state="translated">プロパティ名を変更</target>
       </trans-unit>
       <trans-unit id="s0df37909a355e56f">
         <source>Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</source>
-        <target state="needs-translation">Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</target>
+        <target state="translated">プロパティ「<x id="0" equiv-text="${this.renameModalData.property}"/>」の名前を次のように変更：</target>
       </trans-unit>
       <trans-unit id="sb550440eeb3f39c5">
         <source>New property name:</source>
-        <target state="needs-translation">New property name:</target>
+        <target state="translated">新しいプロパティ名：</target>
       </trans-unit>
       <trans-unit id="sbb53591e587764b7">
         <source>Enter new property name...</source>
-        <target state="needs-translation">Enter new property name...</target>
+        <target state="translated">新しいプロパティ名を入力…</target>
       </trans-unit>
       <trans-unit id="s8acd49e96b4ee7d4">
         <source>Check Conflicts</source>
-        <target state="needs-translation">Check Conflicts</target>
+        <target state="translated">競合を確認</target>
       </trans-unit>
       <trans-unit id="sd1cfdf0ef29cb6a5">
         <source>Property Rename Conflicts</source>
-        <target state="needs-translation">Property Rename Conflicts</target>
+        <target state="translated">プロパティ名の変更の競合</target>
       </trans-unit>
       <trans-unit id="sf417737adaa5a8c2">
         <source>Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</source>
-        <target state="needs-translation">Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</target>
+        <target state="translated">「<x id="0" equiv-text="${this.renameModalData.property}"/>」の名前を「<x id="1" equiv-text="${this.renameModalData.newProperty}"/>」に変更すると、以下のものに影響します。</target>
       </trans-unit>
       <trans-unit id="s14571d0ac58a8b43">
         <source>Products with both properties:</source>
-        <target state="needs-translation">Products with both properties:</target>
+        <target state="translated">両方のプロパティを持つ製品:</target>
       </trans-unit>
       <trans-unit id="sb0d459e32656033f">
         <source>Products with old property only:</source>
-        <target state="needs-translation">Products with old property only:</target>
+        <target state="translated">古いプロパティのみを持つ製品:</target>
       </trans-unit>
       <trans-unit id="sfa3027dde47305fe">
         <source>Products with new property only:</source>
-        <target state="needs-translation">Products with new property only:</target>
+        <target state="translated">新しいプロパティのみを持つ製品:</target>
       </trans-unit>
       <trans-unit id="s9e5b8feb0892646e">
         <source>Do you want to proceed with the rename?</source>
@@ -994,10 +994,6 @@
         <source>Fundraiser progress</source>
         <target state="translated">募金の進捗状況</target>
       </trans-unit>
-      <trans-unit id="s8966e013dce8891f" approved="yes">
-        <source>We still need €120,000 to finish 2026!</source>
-        <target state="final">2026年を終えるには、まだ120,000ユーロ必要です！</target>
-      </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8" approved="yes">
         <source>Become an Open Food Facts patron</source>
         <target state="final">Open Food Facts の支援者になってください</target>
@@ -1017,103 +1013,108 @@
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">サポート</target>
+  <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="translated">一番人気</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/月</target>
       </trans-unit>
       <trans-unit id="s6d4996ed9ab0a5ff">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="translated">1回のみ</target>
       </trans-unit>
       <trans-unit id="s7f6106f967a3dac1">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="translated">すでに寄付しました</target>
       </trans-unit>
       <trans-unit id="s1debceb76cf716af">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts は非営利団体です。広告や業界からの資金は一切なく、ボランティアによって 460 万点もの製品データが公開され続けています。<x id="1" equiv-text="${this.currentYear}"/>年にサーバーとエンジニア 1 名の運用を維持するため、<x id="0" equiv-text="${goal}"/>が必要です。今日何かを検索されたなら、月 €3 のご支援で 1 年間無料で維持できます。</target>
       </trans-unit>
       <trans-unit id="saacde229bac011db">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="translated">Open Food Facts は非営利団体です。広告や業界からの資金は一切なく、ボランティアによって 460 万点もの製品データが公開され続けています。今日何かを検索されたなら、月 €3 のご支援で 1 年間無料で維持できます。</target>
       </trans-unit>
       <trans-unit id="sa94fa9a46d59932d">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="translated">フランスでは税額控除の対象となります：<x id="0" equiv-text="${amount}"/> のご寄付で実質のご負担は <x id="1" equiv-text="${net}"/> です。いつでも解約できます。</target>
       </trans-unit>
       <trans-unit id="s10b9db9e66aa9a64">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="translated">いつでも解約できます。</target>
       </trans-unit>
       <trans-unit id="sea6fd3b4b51e554a">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="translated">領収書はメールでお送りします。</target>
       </trans-unit>
       <trans-unit id="s4c5003adba051cb7">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="translated">毎月 <x id="0" equiv-text="${amount}"/> を寄付する</target>
       </trans-unit>
       <trans-unit id="sfed3132eac9cc388">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="translated">月 €3 のご支援で無料を維持できます。</target>
       </trans-unit>
       <trans-unit id="sab56b65357ec6222">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="translated">いつでも解約可能</target>
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">今はしない</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="translated"><x id="0" equiv-text="${amount}"/>/月を寄付する</target>
       </trans-unit>
       <trans-unit id="s8fb2185efea4d4e8">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="translated">目標 <x id="0" equiv-text="${goal}"/> 中の達成額</target>
       </trans-unit>
       <trans-unit id="s8a0df9cb3907a58e">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="translated"><x id="0" equiv-text="${fmtCount}"/> 人のサポーター</target>
       </trans-unit>
       <trans-unit id="sd8a0d0cc52fdaf39">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="translated"><x id="0" equiv-text="${day}"/> まで</target>
       </trans-unit>
       <trans-unit id="s1771e84f035dbfca">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">フランスの読者の皆様へ：Open Food Facts を無料で維持している <x id="0" equiv-text="${count}"/> 人の仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="se3c369c9968fb2a4">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="translated">フランスの読者の皆様へ：Open Food Facts を無料で維持している仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="s3a415c0098b6e01b">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts を無料で維持している <x id="0" equiv-text="${count}"/> 人の仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="s535e4c52764db5ed">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="translated">Open Food Facts を無料で維持している仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="translated">これを無料で維持している <x id="0" equiv-text="${count}"/> 人の仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="s17e22985ab27800e">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="translated">これを無料で維持している仲間に加わりませんか。</target>
       </trans-unit>
       <trans-unit id="sbbbd081f048248b3">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="translated">月 <x id="0" equiv-text="${amount}"/> のご支援で無料を維持できます。</target>
       </trans-unit>
+<trans-unit id="h976c2dcae9887ad8">
+  <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
+  <target state="translated"><x id="1" equiv-text="${year}"/>年を終えるには、まだ<x id="0" equiv-text="${amount}"/>必要です！</target>
+</trans-unit>
     </body>
   </file>
 </xliff>
