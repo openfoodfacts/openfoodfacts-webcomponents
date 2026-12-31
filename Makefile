@@ -29,7 +29,7 @@ version:
 .PHONY: build
 build:
 	@echo "Building package..."
-	cd $(PACKAGE_DIR) && npm run prepare:packagen
+	cd $(PACKAGE_DIR) && npm run build
 
 # Run dev
 .PHONY: dev
@@ -81,7 +81,7 @@ publish:
 	fi
 	
 	# Publish to npm
-	cd $(PACKAGE_DIR) && npm run publish:package
+	cd $(PACKAGE_DIR) && npm publish
 	
 	# Create and push git tag
 	git tag -a "$(VERSION)" -m "Release version $(VERSION)"
