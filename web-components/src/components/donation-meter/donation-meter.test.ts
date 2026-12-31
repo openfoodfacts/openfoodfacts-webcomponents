@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import dayjs from "dayjs"
 import { languageCode } from "../../signals/app"
+import { setLanguageCode } from "../../localization"
 
 beforeAll(async () => {
   Object.defineProperty(window, "matchMedia", {
@@ -303,6 +304,27 @@ describe("donation-meter", () => {
     } finally {
       if (tz === undefined) delete process.env.TZ
       else process.env.TZ = tz
+    }
+  })
+
+  it.each([
+    ["eo", "until January 31"],
+    ["fr", "31 janvier"],
+  ])("writes the end date in the language of the text for %s", async (code, expected) => {
+    vi.spyOn(console, "warn").mockImplementation(() => {})
+    const previous = languageCode.get()
+    try {
+      setLanguageCode(code)
+      const element = document.createElement("donation-meter") as any
+      element.funding = { raised: 47431, goal: 170000, currency: "EUR" }
+      element.line = "long"
+      element.setAttribute("end-date", "2027-01-31 23:59:59")
+      document.body.appendChild(element)
+
+      await vi.waitFor(() => expect(text(element)).toContain(expected))
+    } finally {
+      setLanguageCode(previous)
+      vi.restoreAllMocks()
     }
   })
 
