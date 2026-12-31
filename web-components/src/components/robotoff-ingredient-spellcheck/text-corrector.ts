@@ -26,7 +26,7 @@ import { Breakpoints } from "../../utils/breakpoints"
 
 import "../shared/loading-button"
 import "../shared/text-corrector-highlight"
-import { triggerSubmit } from "../../utils"
+import { isNullOrUndefined, triggerSubmit } from "../../utils"
 import { TextDiffMixin } from "../../mixins/text-diff-mixin"
 
 // key is the index of the change in the groupedChanges array
@@ -884,7 +884,7 @@ export class TextCorrector extends TextDiffMixin(LitElement) {
   renderButtons() {
     const confirmTitle = this.isConfirmDisabled ? this.updateTextMsg : ""
 
-    const isLoading = Boolean(this.loading)
+    const isLoading = !isNullOrUndefined(this.loading)
     const isSuccessLoading = [
       AnnotationAnswer.ACCEPT,
       AnnotationAnswer.ACCEPT_AND_ADD_DATA,
@@ -941,7 +941,7 @@ export class TextCorrector extends TextDiffMixin(LitElement) {
   }
 
   renderSpellCheck() {
-    const isLoading = Boolean(this.loading)
+    const isLoading = !isNullOrUndefined(this.loading)
     return html`
       <div class="text-section">
         <p class="text">${this.renderSpellCheckDiff()}</p>

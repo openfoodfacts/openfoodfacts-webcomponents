@@ -31,7 +31,12 @@ import { ALERT } from "../../styles/alert"
 import type { NutrimentsProductType } from "../../types/openfoodfacts"
 import { GREEN } from "../../utils/colors"
 import { debounceForLit } from "../../utils/debounce"
-import { removeUselessZeros, setValueAndParentsObjectIfNotExists, triggerSubmit } from "../../utils"
+import {
+  isNullOrUndefined,
+  removeUselessZeros,
+  setValueAndParentsObjectIfNotExists,
+  triggerSubmit,
+} from "../../utils"
 import { nutrientsOrderByCountryCode, sortKeysByNutrientsOrder } from "../../signals/openfoodfacts"
 import { countryCode, languageCode } from "../../signals/app"
 
@@ -911,7 +916,7 @@ export class RobotoffNutrientExtractionForm extends LitElement {
    * It will render a submit button.
    */
   renderSubmitRow() {
-    const isLoading = Boolean(this.loading)
+    const isLoading = !isNullOrUndefined(this.loading)
     const isAcceptLoading =
       isLoading &&
       [AnnotationAnswer.ACCEPT, AnnotationAnswer.ACCEPT_AND_ADD_DATA].includes(this.loading!)

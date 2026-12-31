@@ -26,7 +26,7 @@ import {
 } from "../../utils/crop"
 import { EventType } from "../../constants"
 import "../shared/loading-button"
-import { triggerSubmit } from "../../utils"
+import { isNullOrUndefined, triggerSubmit } from "../../utils"
 import "../shared/text-corrector-highlight"
 
 @customElement("robotoff-ingredient-detection-form")
@@ -117,7 +117,7 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    * @returns {boolean} True if loading, false otherwise
    */
   get isLoading() {
-    return Boolean(this.loading) || this.cropMode === ZoomableImage.CropMode.CROP
+    return !isNullOrUndefined(this.loading) || this.cropMode === ZoomableImage.CropMode.CROP
   }
 
   /**
@@ -277,7 +277,7 @@ export class RobotoffIngredientDetectionForm extends LitElement {
    */
   renderCropButtons() {
     if (this.cropMode === ZoomableImage.CropMode.CROP) {
-      const isLoading = Boolean(this.loading)
+      const isLoading = !isNullOrUndefined(this.loading)
       return html`
             <loading-button
               css-classes="button cappucino-button"
