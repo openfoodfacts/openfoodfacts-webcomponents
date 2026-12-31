@@ -1,5 +1,6 @@
-import { LitElement, css, html, nothing } from "lit"
+import { LitElement, css, html, nothing, type PropertyValues } from "lit"
 import { customElement, property, query, state } from "lit/decorators.js"
+import { keyed } from "lit/directives/keyed.js"
 import {
   type NutrientsInsight,
   type NutrientInsightDatum,
@@ -328,6 +329,28 @@ export class RobotoffNutrientExtractionForm extends LitElement {
     super.attributeChangedCallback(name, oldval, newval)
     if (["insight", "nutriments-data"].includes(name)) {
       this.debounceUpdatedInsight()
+    }
+  }
+
+  /**
+   * Update the form data before rendering when the insight changes,
+   * so the recreated form never shows the values or errors of the previous product.
+   */
+  override willUpdate(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("insight") && this.insight) {
+      this.onUpdateInsight()
+      this.errors = {}
+      this.autocompleteValue = ""
+    }
+  }
+
+  /**
+   * The form data is already up to date: cancel the debounced update
+   * started when the insight attribute was reflected.
+   */
+  override updated(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has("insight")) {
+      this.debounceUpdatedInsight.cancel()
     }
   }
 
@@ -1119,16 +1142,21 @@ export class RobotoffNutrientExtractionForm extends LitElement {
    * Render the component.
    */
   override render() {
-    return html`
-      <div class="nutrients-table">
-        <div>${this.renderServingSizeInput()}</div>
-        <div>${this.renderInsightAnnotationSizeSelection()}</div>
+    // Recreate the form for each insight, otherwise values typed for the previous product
+    // are kept in inputs whose bound value did not change (e.g. an empty serving size)
+    return keyed(
+      this.insight?.id,
+      html`
+        <div class="nutrients-table">
+          <div>${this.renderServingSizeInput()}</div>
+          <div>${this.renderInsightAnnotationSizeSelection()}</div>
 
-        <form @submit=${this.onSubmit}>
-          <div class="flex justify-center">${this.renderTable()}</div>
-        </form>
-      </div>
-    `
+          <form @submit=${this.onSubmit}>
+            <div class="flex justify-center">${this.renderTable()}</div>
+          </form>
+        </div>
+      `
+    )
   }
 }
 
