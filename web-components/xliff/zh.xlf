@@ -1065,7 +1065,7 @@
       </trans-unit>
       <trans-unit id="s275772c501fb3b2e">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="translated">暫不</target>
       </trans-unit>
       <trans-unit id="sd95fd198ae0919ff">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
@@ -1095,9 +1095,9 @@
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
         <target state="translated">加入 <x id="0" equiv-text="${count}"/> 位共同维护 Open Food Facts 免费开放的人士。</target>
       </trans-unit>
-      <trans-unit id="s535e4c52764db5ed">
+      <trans-unit id="s535e4c52764db5ed" approved="yes">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="final">加入共同维护 Open Food Facts 免费开放的行列。</target>
       </trans-unit>
       <trans-unit id="s984c3f4ea2027ec3">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
@@ -1114,6 +1114,58 @@
       <trans-unit id="h976c2dcae9887ad8" approved="yes">
         <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
         <target state="final">我們仍需要 <x id="0" equiv-text="${amount}"/>來完成 <x id="1" equiv-text="${year}"/> 年！</target>
+      </trans-unit>
+      <trans-unit id="s4c509885ba8970b9">
+        <source>Searching for suggestions...</source>
+        <target state="needs-translation">Searching for suggestions...</target>
+      </trans-unit>
+      <trans-unit id="s27d275c056860f67">
+        <source>No suggestions found.</source>
+        <target state="needs-translation">No suggestions found.</target>
+      </trans-unit>
+      <trans-unit id="s3ca99ce3f1ca605a">
+        <source>Could not load suggestions.</source>
+        <target state="needs-translation">Could not load suggestions.</target>
+      </trans-unit>
+      <trans-unit id="s2de969afacdaa7a6">
+        <source>Shape</source>
+        <target state="translated">形狀</target>
+      </trans-unit>
+      <trans-unit id="sb19c9290038389c0">
+        <source>Material</source>
+        <target state="translated">材料</target>
+      </trans-unit>
+      <trans-unit id="s493b7d91ffaa32f1">
+        <source>Retry shape suggestions</source>
+        <target state="needs-translation">Retry shape suggestions</target>
+      </trans-unit>
+      <trans-unit id="s6115a51abcde22bb">
+        <source>Retry material suggestions</source>
+        <target state="needs-translation">Retry material suggestions</target>
+      </trans-unit>
+      <trans-unit id="scf96c4bf8006fd23">
+        <source>No packaging parts.</source>
+        <target state="needs-translation">No packaging parts.</target>
+      </trans-unit>
+      <trans-unit id="se8d1dc9b3c5efd07">
+        <source>Packaging part <x id="0" equiv-text="${index + 1}"/></source>
+        <target state="needs-translation">Packaging part <x id="0" equiv-text="${index + 1}"/></target>
+      </trans-unit>
+      <trans-unit id="s2c6c47f92443800e" approved="yes">
+        <source>Number of units</source>
+        <target state="final">單位數</target>
+      </trans-unit>
+      <trans-unit id="sb9e0fc1b28955565">
+        <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>
+        <target state="needs-translation">Remove packaging part <x id="0" equiv-text="${index + 1}"/></target>
+      </trans-unit>
+      <trans-unit id="sea4f08110bb8f15d">
+        <source>Remove</source>
+        <target state="translated">移除</target>
+      </trans-unit>
+      <trans-unit id="s78d76b0a0023c6f4">
+        <source>Add packaging part</source>
+        <target state="needs-translation">Add packaging part</target>
       </trans-unit>
     </body>
   </file>
