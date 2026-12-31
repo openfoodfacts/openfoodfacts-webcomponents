@@ -103,7 +103,7 @@ describe("packaging-input", () => {
     editor.packagings = [{}, {}]
     await elementUpdated(editor)
     const parts = editor.shadowRoot!.querySelectorAll("fieldset")
-    for (const [index, part] of Array.from(parts).entries()) {
+    for (const [index, part] of parts.entries()) {
       expect(part.querySelector("legend")?.textContent?.trim()).toBe(`Packaging part ${index + 1}`)
       const units = part.querySelector("input")!
       expect(units.labels?.[0].textContent?.trim()).toBe("Number of units")
