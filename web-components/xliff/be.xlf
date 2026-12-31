@@ -110,10 +110,6 @@
         <source>Install the app!</source>
         <target state="needs-translation">Install the app!</target>
       </trans-unit>
-      <trans-unit id="h5d824b4954e56ea5">
-        <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
-        <target state="needs-review-translation" state-qualifier="leveraged-mt">Сканіруйце свае <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>штодзённыя<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>прадукты<x id="2" equiv-text="&lt;/span&gt;"/></target>
-      </trans-unit>
       <trans-unit id="s8a8bfd67f2dd2810">
         <source>Download the OFF app with this QR code</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">Спампуйце праграму OFF з дапамогай гэтага QR-кода</target>
@@ -1114,6 +1110,15 @@
 <trans-unit id="h976c2dcae9887ad8">
   <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
   <target state="translated">Нам усё яшчэ патрэбна <x id="0" equiv-text="${amount}"/>, каб завяршыць <x id="1" equiv-text="${year}"/> год!</target>
+</trans-unit>
+<trans-unit id="s43da069fe4a70fde">
+  <source>everyday</source>
+</trans-unit>
+<trans-unit id="scaba6bafa2f8df8e">
+  <source>foods</source>
+</trans-unit>
+<trans-unit id="se5911b0216fe672d">
+  <source>Scan your {everyday} {foods}</source>
 </trans-unit>
     </body>
   </file>
