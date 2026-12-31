@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.23.0](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.22.1...v1.23.0) (2026-12-31)
+
+
+### Features
+
+* **packaging:** add packaging input with shape and material suggestions ([#839](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/839)) ([25f4681](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/25f4681713c81440cd8b509593cea06b0c9403fa))
+
+
+### Bug Fixes
+
+* **barcode-scanner:** stop camera stream leak and endless detection loop ([#827](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/827)) ([3072b64](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/3072b64e0f339b986e3eae90e5028f4497831245))
+* **folksonomy:** remove delete modal from the DOM when it is closed ([#829](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/829)) ([183add4](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/183add42810951c4abb1b5699d0ecd9dd9e90c72))
+* **folksonomy:** use theme colors in the autocomplete dropdown ([#656](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/656)) ([f749994](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/f7499944c68f215452934166f0f1659fd9f0a75c))
+* **signals:** retry nutrients taxonomies loading after failure ([#838](https://github.com/openfoodfacts/openfoodfacts-webcomponents/issues/838)) ([83358c7](https://github.com/openfoodfacts/openfoodfacts-webcomponents/commit/83358c702bc4f3783b310b5cc511886c4fa75a03))
+
 ## [1.22.1](https://github.com/openfoodfacts/openfoodfacts-webcomponents/compare/v1.22.0...v1.22.1) (2026-12-28)
 
 
