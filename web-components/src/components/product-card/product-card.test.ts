@@ -112,4 +112,28 @@ describe("product-card", () => {
     expect(element.shadowRoot?.querySelector(".product-image")).toBeNull()
     expect(element.shadowRoot?.querySelector(".placeholder-image")).not.toBeNull()
   })
+
+  // A server-rendered image can finish before the component listens for its events
+  it.each([
+    { outcome: "loaded", naturalWidth: 100, image: ".product-image" },
+    { outcome: "failed", naturalWidth: 0, image: ".placeholder-image" },
+  ])("handles an image that has already $outcome", async ({ naturalWidth, image }) => {
+    vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(true)
+    vi.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(naturalWidth)
+
+    // The product is there on the first render, as during hydration
+    const product = {
+      code: "1234567890",
+      image_front_small_url: "https://example.com/product.jpg",
+      product_type: "food",
+    }
+    const element = await fixture<ProductCard>(
+      html`<product-card .product=${product}></product-card>`
+    )
+    await elementUpdated(element)
+
+    expect(element.shadowRoot?.querySelector(".loading-ring")).toBeNull()
+    expect(element.shadowRoot?.querySelector(image)).not.toBeNull()
+    vi.restoreAllMocks()
+  })
 })
