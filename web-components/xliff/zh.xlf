@@ -6,37 +6,37 @@
         <source>Loading...</source>
         <target state="translated">載入中...</target>
       </trans-unit>
-      <trans-unit id="s95d23d03f9147581">
+      <trans-unit id="s95d23d03f9147581" approved="yes">
         <source>Unzoom</source>
-        <target state="needs-translation">Unzoom</target>
+        <target state="final">取消縮放</target>
       </trans-unit>
       <trans-unit id="s166bd56d19670a72" approved="yes">
         <source>Zoom</source>
         <target state="final">放大</target>
       </trans-unit>
-      <trans-unit id="s01d2865e3e1d5501">
+      <trans-unit id="s01d2865e3e1d5501" approved="yes">
         <source>Thank you for your assistance!</source>
-        <target state="needs-translation">Thank you for your assistance!</target>
+        <target state="final">感謝你的協助！</target>
       </trans-unit>
-      <trans-unit id="s4e94adf723979402">
+      <trans-unit id="s4e94adf723979402" approved="yes">
         <source>Open Food Facts needs your help with this product.</source>
-        <target state="needs-translation">Open Food Facts needs your help with this product.</target>
+        <target state="final">Open Food Facts 需要你協助處理這項產品。</target>
       </trans-unit>
-      <trans-unit id="s25e94495991e95ba">
+      <trans-unit id="s25e94495991e95ba" approved="yes">
         <source>Thanks for your help! Can you assist with another question?</source>
-        <target state="needs-translation">Thanks for your help! Can you assist with another question?</target>
+        <target state="final">感謝你的協助！你願意再協助回答另一個問題嗎？</target>
       </trans-unit>
       <trans-unit id="s7ce4fd9430e80cea">
         <source>value</source>
         <target state="translated">值 </target>
       </trans-unit>
-      <trans-unit id="s6498dfe4855bb3a7">
+      <trans-unit id="s6498dfe4855bb3a7" approved="yes">
         <source>unit</source>
-        <target state="needs-translation">unit</target>
+        <target state="final">單位</target>
       </trans-unit>
-      <trans-unit id="s59df20feee978e5b">
+      <trans-unit id="s59df20feee978e5b" approved="yes">
         <source>Error: Invalid value.</source>
-        <target state="needs-translation">Error: Invalid value.</target>
+        <target state="final">錯誤：數值無效。</target>
       </trans-unit>
       <trans-unit id="sbd9a0b2293b3cd3c">
         <source>Serving size</source>
@@ -44,95 +44,95 @@
       </trans-unit>
       <trans-unit id="sbb623d6b18d966a0">
         <source>Nutrition facts are displayed on the packaging:</source>
-        <target state="needs-translation">Nutrition facts are displayed on the packaging:</target>
+        <target state="translated">包裝上顯示的營養成分：</target>
       </trans-unit>
       <trans-unit id="se206feec7ec57b28">
         <source>per 100g</source>
         <target state="translated">每 100 克</target>
       </trans-unit>
-      <trans-unit id="sca0c3305aff570b8">
+      <trans-unit id="sca0c3305aff570b8" approved="yes">
         <source>per specified serving "<x id="0" equiv-text="${this._servingSizeValue}"/>"</source>
-        <target state="needs-translation">per specified serving "<x id="0" equiv-text="${this._servingSizeValue}"/>"</target>
+        <target state="final">每份指定份量「<x id="0" equiv-text="${this._servingSizeValue}"/>」</target>
       </trans-unit>
       <trans-unit id="s453188ea728f64da">
         <source>Add a nutrient</source>
         <target state="translated">新增營養</target>
       </trans-unit>
-      <trans-unit id="sc5575e3107f87874">
+      <trans-unit id="sc5575e3107f87874" approved="yes">
         <source>Rotate image to the left</source>
-        <target state="needs-translation">Rotate image to the left</target>
+        <target state="final">將圖片向左旋轉</target>
       </trans-unit>
-      <trans-unit id="se773f50d2a16d481">
+      <trans-unit id="se773f50d2a16d481" approved="yes">
         <source>Rotate image to the right</source>
-        <target state="needs-translation">Rotate image to the right</target>
+        <target state="final">將圖片向右旋轉</target>
       </trans-unit>
-      <trans-unit id="sfc40ea3d5d5aa6f8">
+      <trans-unit id="sfc40ea3d5d5aa6f8" approved="yes">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="final">你的捐款用於支持我們非營利協會的日常運作：</target>
       </trans-unit>
-      <trans-unit id="sd82bc2decefa621b">
+      <trans-unit id="sd82bc2decefa621b" approved="yes">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="final">讓我們獨立於食品產業，</target>
       </trans-unit>
-      <trans-unit id="sb3bdd638a58d30f4">
+      <trans-unit id="sb3bdd638a58d30f4" approved="yes">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="final">凝聚熱心投入的公民力量，</target>
       </trans-unit>
-      <trans-unit id="s100c4928cc74642a">
+      <trans-unit id="s100c4928cc74642a" approved="yes">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="final">支持公共衛生研究的發展。</target>
       </trans-unit>
-      <trans-unit id="s6306a31415aea913">
+      <trans-unit id="s6306a31415aea913" approved="yes">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="final">我支持</target>
       </trans-unit>
-      <trans-unit id="scbab4bd737ba7934">
+      <trans-unit id="scbab4bd737ba7934" approved="yes">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
-        <target state="needs-translation">group photo donation <x id="0" equiv-text="${this.currentYear}"/></target>
+        <target state="final"><x id="0" equiv-text="${this.currentYear}"/> 年團體合照捐款</target>
       </trans-unit>
-      <trans-unit id="s000d98595e959c1e">
+      <trans-unit id="s000d98595e959c1e" approved="yes">
         <source>Get It On Google Play</source>
-        <target state="translated">在 Google Play 取得</target>
+        <target state="final">在 Google Play 取得</target>
       </trans-unit>
       <trans-unit id="s547c12ae169d00bc" approved="yes">
         <source>Available on F-Droid</source>
         <target state="final">可在 F-Droid 下載</target>
       </trans-unit>
-      <trans-unit id="s7124dde792a8faa2">
+      <trans-unit id="s7124dde792a8faa2" approved="yes">
         <source>Android APK</source>
-        <target state="translated">Android APK</target>
+        <target state="final">Android APK</target>
       </trans-unit>
       <trans-unit id="s21e73088de6f26f3" approved="yes">
         <source>Download on the App Store</source>
         <target state="final">App Store 下載</target>
       </trans-unit>
-      <trans-unit id="sc52696641af72b53">
+      <trans-unit id="sc52696641af72b53" approved="yes">
         <source>Install the app!</source>
-        <target state="needs-translation">Install the app!</target>
+        <target state="final">安裝應用程式！</target>
       </trans-unit>
-      <trans-unit id="h5d824b4954e56ea5">
+      <trans-unit id="h5d824b4954e56ea5" approved="yes">
         <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
-        <target state="needs-translation">Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></target>
+        <target state="final">掃描你的<x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>日常<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>食品<x id="2" equiv-text="&lt;/span&gt;"/></target>
       </trans-unit>
-      <trans-unit id="s8a8bfd67f2dd2810">
+      <trans-unit id="s8a8bfd67f2dd2810" approved="yes">
         <source>Download the OFF app with this QR code</source>
-        <target state="needs-translation">Download the OFF app with this QR code</target>
+        <target state="final">掃描此 QR 碼即可下載 OFF 應用程式</target>
       </trans-unit>
-      <trans-unit id="s4bbc7472834a9686">
+      <trans-unit id="s4bbc7472834a9686" approved="yes">
         <source>Your browser does not support barcode scanning.</source>
-        <target state="needs-translation">Your browser does not support barcode scanning.</target>
+        <target state="final">你的瀏覽器不支援條碼掃描。</target>
       </trans-unit>
       <trans-unit id="s5e8250fb85d64c23">
         <source>Close</source>
         <target state="translated">關閉</target>
       </trans-unit>
-      <trans-unit id="s976dfd19ef58a1e1">
+      <trans-unit id="s976dfd19ef58a1e1" approved="yes">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
-        <target state="needs-translation">Click to scan a barcode and find out its details (health, preferences, etc.)</target>
+        <target state="final">點擊即可掃描條碼，查看產品詳細資訊（健康、偏好等）</target>
       </trans-unit>
-      <trans-unit id="sc0520e1732a5c568">
+      <trans-unit id="sc0520e1732a5c568" approved="yes">
         <source>Expand image</source>
-        <target state="needs-translation">Expand image</target>
+        <target state="final">放大圖片</target>
       </trans-unit>
       <trans-unit id="sab56a1d439576fd6">
         <source>Suggestion icon</source>
@@ -256,9 +256,9 @@
         <source>Value</source>
         <target state="translated">值</target>
       </trans-unit>
-      <trans-unit id="s8af61807443f32a4">
+      <trans-unit id="s8af61807443f32a4" approved="yes">
         <source>Actions</source>
-        <target state="needs-translation">Actions</target>
+        <target state="final">操作</target>
       </trans-unit>
       <trans-unit id="seffa8ca49175b5f0">
         <source>Personalized properties</source>
@@ -512,35 +512,35 @@
         <source>Not found? Create new key {value}</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">找不到？建立新密鑰 {value}</target>
       </trans-unit>
-      <trans-unit id="hb28f1f2ec1744ee9">
+      <trans-unit id="hb28f1f2ec1744ee9" approved="yes">
         <source>These properties are created and filed by users for any kind of usages. Feel
                     free to add your own. The properties and values you create
                     <x id="0" equiv-text="&lt;strong&gt;"/>must be factual<x id="1" equiv-text="&lt;/strong&gt;"/>. You can dive into
                     <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>the list of properties already used by the community<x id="3" equiv-text="&lt;/a&gt;"/>
                     or explore the
                     <x id="4" equiv-text="&lt;a href=&quot;${this.propertiesDocumentationUrl}&quot;&gt;"/>properties' documentation and its search engine<x id="5" equiv-text="&lt;/a&gt;"/>.</source>
-        <target state="needs-translation">These properties are created and filed by users for any kind of usages. Feel
-                    free to add your own. The properties and values you create
-                    <x id="0" equiv-text="&lt;strong&gt;"/>must be factual<x id="1" equiv-text="&lt;/strong&gt;"/>. You can dive into
-                    <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>the list of properties already used by the community<x id="3" equiv-text="&lt;/a&gt;"/>
-                    or explore the
-                    <x id="4" equiv-text="&lt;a href=&quot;${this.propertiesDocumentationUrl}&quot;&gt;"/>properties' documentation and its search engine<x id="5" equiv-text="&lt;/a&gt;"/>.</target>
+        <target state="final">這些屬性由使用者為了各種用途而建立並記錄。歡迎
+                    自由新增自己的屬性。你建立的屬性與數值
+                    <x id="0" equiv-text="&lt;strong&gt;"/>必須符合事實<x id="1" equiv-text="&lt;/strong&gt;"/>。你可以深入了解
+                    <x id="2" equiv-text="&lt;a href=&quot;${this.propertiesBaseUrl}&quot;&gt;"/>社群已使用的屬性清單<x id="3" equiv-text="&lt;/a&gt;"/>
+                    或探索
+                    <x id="4" equiv-text="&lt;a href=&quot;${this.propertiesDocumentationUrl}&quot;&gt;"/>屬性的說明文件及其搜尋引擎<x id="5" equiv-text="&lt;/a&gt;"/>。</target>
       </trans-unit>
-      <trans-unit id="h1fbdfea3ad6d664e">
+      <trans-unit id="h1fbdfea3ad6d664e" approved="yes">
         <source>This is brought by the
                     <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine project<x id="1" equiv-text="&lt;/a&gt;"/>. Don't
                     hesitate to participate or give feedback</source>
-        <target state="needs-translation">This is brought by the
-                    <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine project<x id="1" equiv-text="&lt;/a&gt;"/>. Don't
-                    hesitate to participate or give feedback</target>
+        <target state="final">此功能由
+                    <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine 專案<x id="1" equiv-text="&lt;/a&gt;"/>提供。歡迎
+                    參與或提供回饋</target>
       </trans-unit>
       <trans-unit id="s71a5c9f4b68ef4d4">
         <source>Count</source>
         <target state="translated">次數</target>
       </trans-unit>
-      <trans-unit id="s57472465a23b41db">
+      <trans-unit id="s57472465a23b41db" approved="yes">
         <source>Values</source>
-        <target state="translated">價值</target>
+        <target state="final">價值</target>
       </trans-unit>
       <trans-unit id="s74cb3d66f6a668e1">
         <source>Documentation</source>
@@ -574,9 +574,9 @@
         <source>Download CSV</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">下載 CSV</target>
       </trans-unit>
-      <trans-unit id="s255857544a9d5ec0">
+      <trans-unit id="s255857544a9d5ec0" approved="yes">
         <source>Reset</source>
-        <target state="needs-translation">Reset</target>
+        <target state="final">重設</target>
       </trans-unit>
       <trans-unit id="sefaba4adc4ec9219">
         <source>Folksonomy Properties</source>
@@ -698,301 +698,301 @@
         <source>No Score Available</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">無可用分數</target>
       </trans-unit>
-      <trans-unit id="sd1aedfb27dd7ef6c">
+      <trans-unit id="sd1aedfb27dd7ef6c" approved="yes">
         <source>You are about to visit an external website. Continue?</source>
-        <target state="needs-translation">You are about to visit an external website. Continue?</target>
+        <target state="final">你即將前往外部網站。要繼續嗎？</target>
       </trans-unit>
-      <trans-unit id="h47db3e6a86aa1671">
+      <trans-unit id="h47db3e6a86aa1671" approved="yes">
         <source>Please <x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>log in<x id="1" equiv-text="&lt;/a&gt;"/> to edit or add properties.</source>
-        <target state="needs-translation">Please <x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>log in<x id="1" equiv-text="&lt;/a&gt;"/> to edit or add properties.</target>
+        <target state="final">請先<x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>登入<x id="1" equiv-text="&lt;/a&gt;"/>，即可編輯或新增屬性。</target>
       </trans-unit>
       <trans-unit id="s5f343a43e7ea9f91">
         <source>Error</source>
         <target state="translated">錯誤</target>
       </trans-unit>
-      <trans-unit id="sd947a599045e9e0e">
+      <trans-unit id="sd947a599045e9e0e" approved="yes">
         <source>Failed to check property conflicts. Please try again.</source>
-        <target state="needs-translation">Failed to check property conflicts. Please try again.</target>
+        <target state="final">無法檢查屬性衝突，請再試一次。</target>
       </trans-unit>
-      <trans-unit id="s92a0d19a28995530">
+      <trans-unit id="s92a0d19a28995530" approved="yes">
         <source>Success</source>
-        <target state="needs-translation">Success</target>
+        <target state="final">成功</target>
       </trans-unit>
-      <trans-unit id="s371091f240c17a7e">
+      <trans-unit id="s371091f240c17a7e" approved="yes">
         <source>Property renamed successfully!</source>
-        <target state="needs-translation">Property renamed successfully!</target>
+        <target state="final">屬性已成功重新命名！</target>
       </trans-unit>
-      <trans-unit id="s4603f58131a777bf">
+      <trans-unit id="s4603f58131a777bf" approved="yes">
         <source>Failed to rename property. Please try again.</source>
-        <target state="needs-translation">Failed to rename property. Please try again.</target>
+        <target state="final">無法重新命名屬性，請再試一次。</target>
       </trans-unit>
-      <trans-unit id="s21694d2ab9c0bec5">
+      <trans-unit id="s21694d2ab9c0bec5" approved="yes">
         <source>Property deleted successfully!</source>
-        <target state="needs-translation">Property deleted successfully!</target>
+        <target state="final">屬性已成功刪除！</target>
       </trans-unit>
-      <trans-unit id="scf78b75273a6b5fe">
+      <trans-unit id="scf78b75273a6b5fe" approved="yes">
         <source>Failed to delete property. Please try again.</source>
-        <target state="needs-translation">Failed to delete property. Please try again.</target>
+        <target state="final">無法刪除屬性，請再試一次。</target>
       </trans-unit>
-      <trans-unit id="s71ffcb25fc1c5356">
+      <trans-unit id="s71ffcb25fc1c5356" approved="yes">
         <source>Rename this property</source>
-        <target state="needs-translation">Rename this property</target>
+        <target state="final">重新命名此屬性</target>
       </trans-unit>
       <trans-unit id="s60320a18282b2b33">
         <source>Rename</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">重新命名</target>
       </trans-unit>
-      <trans-unit id="s6e2a82009cc3dfc7">
+      <trans-unit id="s6e2a82009cc3dfc7" approved="yes">
         <source>Delete this property</source>
-        <target state="needs-translation">Delete this property</target>
+        <target state="final">刪除此屬性</target>
       </trans-unit>
-      <trans-unit id="s8bccacf0fc176064">
+      <trans-unit id="s8bccacf0fc176064" approved="yes">
         <source>Rename Property</source>
-        <target state="needs-translation">Rename Property</target>
+        <target state="final">重新命名屬性</target>
       </trans-unit>
-      <trans-unit id="s0df37909a355e56f">
+      <trans-unit id="s0df37909a355e56f" approved="yes">
         <source>Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</source>
-        <target state="needs-translation">Rename property '<x id="0" equiv-text="${this.renameModalData.property}"/>' to:</target>
+        <target state="final">將屬性「<x id="0" equiv-text="${this.renameModalData.property}"/>」重新命名為：</target>
       </trans-unit>
-      <trans-unit id="sb550440eeb3f39c5">
+      <trans-unit id="sb550440eeb3f39c5" approved="yes">
         <source>New property name:</source>
-        <target state="needs-translation">New property name:</target>
+        <target state="final">新屬性名稱：</target>
       </trans-unit>
-      <trans-unit id="sbb53591e587764b7">
+      <trans-unit id="sbb53591e587764b7" approved="yes">
         <source>Enter new property name...</source>
-        <target state="needs-translation">Enter new property name...</target>
+        <target state="final">輸入新屬性名稱…</target>
       </trans-unit>
-      <trans-unit id="s8acd49e96b4ee7d4">
+      <trans-unit id="s8acd49e96b4ee7d4" approved="yes">
         <source>Check Conflicts</source>
-        <target state="needs-translation">Check Conflicts</target>
+        <target state="final">檢查衝突</target>
       </trans-unit>
-      <trans-unit id="sd1cfdf0ef29cb6a5">
+      <trans-unit id="sd1cfdf0ef29cb6a5" approved="yes">
         <source>Property Rename Conflicts</source>
-        <target state="needs-translation">Property Rename Conflicts</target>
+        <target state="final">屬性重新命名衝突</target>
       </trans-unit>
-      <trans-unit id="sf417737adaa5a8c2">
+      <trans-unit id="sf417737adaa5a8c2" approved="yes">
         <source>Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</source>
-        <target state="needs-translation">Renaming '<x id="0" equiv-text="${this.renameModalData.property}"/>' to '<x id="1" equiv-text="${this.renameModalData.newProperty}"/>' will affect:</target>
+        <target state="final">將「<x id="0" equiv-text="${this.renameModalData.property}"/>」重新命名為「<x id="1" equiv-text="${this.renameModalData.newProperty}"/>」會影響：</target>
       </trans-unit>
-      <trans-unit id="s14571d0ac58a8b43">
+      <trans-unit id="s14571d0ac58a8b43" approved="yes">
         <source>Products with both properties:</source>
-        <target state="needs-translation">Products with both properties:</target>
+        <target state="final">同時具有兩個屬性的產品：</target>
       </trans-unit>
-      <trans-unit id="sb0d459e32656033f">
+      <trans-unit id="sb0d459e32656033f" approved="yes">
         <source>Products with old property only:</source>
-        <target state="needs-translation">Products with old property only:</target>
+        <target state="final">僅具有舊屬性的產品：</target>
       </trans-unit>
-      <trans-unit id="sfa3027dde47305fe">
+      <trans-unit id="sfa3027dde47305fe" approved="yes">
         <source>Products with new property only:</source>
-        <target state="needs-translation">Products with new property only:</target>
+        <target state="final">僅具有新屬性的產品：</target>
       </trans-unit>
-      <trans-unit id="s9e5b8feb0892646e">
+      <trans-unit id="s9e5b8feb0892646e" approved="yes">
         <source>Do you want to proceed with the rename?</source>
-        <target state="needs-translation">Do you want to proceed with the rename?</target>
+        <target state="final">要繼續重新命名嗎？</target>
       </trans-unit>
-      <trans-unit id="s97171907a2d1620b">
+      <trans-unit id="s97171907a2d1620b" approved="yes">
         <source>Proceed with Rename</source>
-        <target state="needs-translation">Proceed with Rename</target>
+        <target state="final">繼續重新命名</target>
       </trans-unit>
-      <trans-unit id="s712d70fdcc3dd42b">
+      <trans-unit id="s712d70fdcc3dd42b" approved="yes">
         <source>Delete Property</source>
-        <target state="needs-translation">Delete Property</target>
+        <target state="final">刪除屬性</target>
       </trans-unit>
-      <trans-unit id="sc11b78f2f3173f75">
+      <trans-unit id="sc11b78f2f3173f75" approved="yes">
         <source>Are you sure you want to delete the property '<x id="0" equiv-text="${this.deleteModalProperty}"/>'?</source>
-        <target state="needs-translation">Are you sure you want to delete the property '<x id="0" equiv-text="${this.deleteModalProperty}"/>'?</target>
+        <target state="final">確定要刪除屬性「<x id="0" equiv-text="${this.deleteModalProperty}"/>」嗎？</target>
       </trans-unit>
-      <trans-unit id="s3b3fe4e829af3e8e">
+      <trans-unit id="s3b3fe4e829af3e8e" approved="yes">
         <source>This action cannot be undone.</source>
-        <target state="needs-translation">This action cannot be undone.</target>
+        <target state="final">此操作無法復原。</target>
       </trans-unit>
       <trans-unit id="s091d3d07b5b3076f">
         <source>OK</source>
         <target state="translated">好</target>
       </trans-unit>
-      <trans-unit id="s72c9c4e6ab4ca7ae">
+      <trans-unit id="s72c9c4e6ab4ca7ae" approved="yes">
         <source>Value replaced successfully!</source>
-        <target state="needs-translation">Value replaced successfully!</target>
+        <target state="final">數值已成功取代！</target>
       </trans-unit>
-      <trans-unit id="sdd0eacd725bb2b1d">
+      <trans-unit id="sdd0eacd725bb2b1d" approved="yes">
         <source>Failed to replace value. Please try again.</source>
-        <target state="needs-translation">Failed to replace value. Please try again.</target>
+        <target state="final">無法取代數值，請再試一次。</target>
       </trans-unit>
-      <trans-unit id="sfe87a7a8bed11acf">
+      <trans-unit id="sfe87a7a8bed11acf" approved="yes">
         <source>Value deleted successfully!</source>
-        <target state="needs-translation">Value deleted successfully!</target>
+        <target state="final">數值已成功刪除！</target>
       </trans-unit>
-      <trans-unit id="sccd2745bdd1087f6">
+      <trans-unit id="sccd2745bdd1087f6" approved="yes">
         <source>Failed to delete value. Please try again.</source>
-        <target state="needs-translation">Failed to delete value. Please try again.</target>
+        <target state="final">無法刪除數值，請再試一次。</target>
       </trans-unit>
-      <trans-unit id="s88ece9a678e2f106">
+      <trans-unit id="s88ece9a678e2f106" approved="yes">
         <source>Replace Value</source>
-        <target state="needs-translation">Replace Value</target>
+        <target state="final">取代數值</target>
       </trans-unit>
-      <trans-unit id="s3355d65e22e222c9">
+      <trans-unit id="s3355d65e22e222c9" approved="yes">
         <source>Replace all instances of '<x id="0" equiv-text="${this.replaceModalData.value}"/>' with a new value:</source>
-        <target state="needs-translation">Replace all instances of '<x id="0" equiv-text="${this.replaceModalData.value}"/>' with a new value:</target>
+        <target state="final">將所有「<x id="0" equiv-text="${this.replaceModalData.value}"/>」取代為新數值：</target>
       </trans-unit>
-      <trans-unit id="s0d426d718d97d14e">
+      <trans-unit id="s0d426d718d97d14e" approved="yes">
         <source>New value:</source>
-        <target state="needs-translation">New value:</target>
+        <target state="final">新數值：</target>
       </trans-unit>
-      <trans-unit id="se80a1ed3dcab7408">
+      <trans-unit id="se80a1ed3dcab7408" approved="yes">
         <source>Enter new value...</source>
-        <target state="needs-translation">Enter new value...</target>
+        <target state="final">輸入新數值…</target>
       </trans-unit>
-      <trans-unit id="s2a8434b16dc214a3">
+      <trans-unit id="s2a8434b16dc214a3" approved="yes">
         <source>Replace</source>
-        <target state="needs-translation">Replace</target>
+        <target state="final">取代</target>
       </trans-unit>
-      <trans-unit id="s8263352c7a634e7f">
+      <trans-unit id="s8263352c7a634e7f" approved="yes">
         <source>Delete Value</source>
-        <target state="needs-translation">Delete Value</target>
+        <target state="final">刪除數值</target>
       </trans-unit>
-      <trans-unit id="sebe99e3299746177">
+      <trans-unit id="sebe99e3299746177" approved="yes">
         <source>Are you sure you want to delete all instances of the value '<x id="0" equiv-text="${this.deleteModalValue}"/>'?</source>
-        <target state="needs-translation">Are you sure you want to delete all instances of the value '<x id="0" equiv-text="${this.deleteModalValue}"/>'?</target>
+        <target state="final">確定要刪除所有「<x id="0" equiv-text="${this.deleteModalValue}"/>」數值嗎？</target>
       </trans-unit>
-      <trans-unit id="s4b0b53abbd6af54a">
+      <trans-unit id="s4b0b53abbd6af54a" approved="yes">
         <source>Replace this value across all products</source>
-        <target state="needs-translation">Replace this value across all products</target>
+        <target state="final">在所有產品中取代此數值</target>
       </trans-unit>
-      <trans-unit id="sb02836b5e3176cfe">
+      <trans-unit id="sb02836b5e3176cfe" approved="yes">
         <source>Delete this value from all products</source>
-        <target state="needs-translation">Delete this value from all products</target>
+        <target state="final">從所有產品中刪除此數值</target>
       </trans-unit>
-      <trans-unit id="sbf00647c8838c247">
+      <trans-unit id="sbf00647c8838c247" approved="yes">
         <source>Flag an image</source>
-        <target state="needs-translation">Flag an image</target>
+        <target state="final">檢舉圖片</target>
       </trans-unit>
-      <trans-unit id="s3f1427291c349441">
+      <trans-unit id="s3f1427291c349441" approved="yes">
         <source>Flag a search result</source>
-        <target state="needs-translation">Flag a search result</target>
+        <target state="final">檢舉搜尋結果</target>
       </trans-unit>
-      <trans-unit id="s5d027691867d9a4b">
+      <trans-unit id="s5d027691867d9a4b" approved="yes">
         <source>Flag a product</source>
-        <target state="needs-translation">Flag a product</target>
+        <target state="final">檢舉產品</target>
       </trans-unit>
-      <trans-unit id="sba82478b9fa28e99">
+      <trans-unit id="sba82478b9fa28e99" approved="yes">
         <source>Inappropriate</source>
-        <target state="needs-translation">Inappropriate</target>
+        <target state="final">不當內容</target>
       </trans-unit>
-      <trans-unit id="s76cc1c6d9fab3a2d">
+      <trans-unit id="s76cc1c6d9fab3a2d" approved="yes">
         <source>Outdated</source>
-        <target state="needs-translation">Outdated</target>
+        <target state="final">過時</target>
       </trans-unit>
-      <trans-unit id="sd0aac0480b0d2e1a">
+      <trans-unit id="sd0aac0480b0d2e1a" approved="yes">
         <source>Includes Personal Information</source>
-        <target state="needs-translation">Includes Personal Information</target>
+        <target state="final">包含個人資訊</target>
       </trans-unit>
-      <trans-unit id="sfac15b89e0668996">
+      <trans-unit id="sfac15b89e0668996" approved="yes">
         <source>Duplicate</source>
-        <target state="needs-translation">Duplicate</target>
+        <target state="final">重複</target>
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5" approved="yes">
         <source>Other</source>
         <target state="final">其它</target>
       </trans-unit>
-      <trans-unit id="s92f7e81236df966a">
+      <trans-unit id="s92f7e81236df966a" approved="yes">
         <source>Wrong Barcode</source>
-        <target state="needs-translation">Wrong Barcode</target>
+        <target state="final">條碼錯誤</target>
       </trans-unit>
-      <trans-unit id="sa4ed3ae23155d4a5">
+      <trans-unit id="sa4ed3ae23155d4a5" approved="yes">
         <source>Missing Data</source>
-        <target state="needs-translation">Missing Data</target>
+        <target state="final">缺少資料</target>
       </trans-unit>
-      <trans-unit id="s3e878b312b793ad2">
+      <trans-unit id="s3e878b312b793ad2" approved="yes">
         <source>Wrong Data</source>
-        <target state="needs-translation">Wrong Data</target>
+        <target state="final">資料錯誤</target>
       </trans-unit>
-      <trans-unit id="sbb3f654e375fc42a">
+      <trans-unit id="sbb3f654e375fc42a" approved="yes">
         <source>FLAG IMAGE</source>
-        <target state="needs-translation">FLAG IMAGE</target>
+        <target state="final">檢舉圖片</target>
       </trans-unit>
-      <trans-unit id="s4df493c3ade6bff9">
+      <trans-unit id="s4df493c3ade6bff9" approved="yes">
         <source>FLAG SEARCH</source>
-        <target state="needs-translation">FLAG SEARCH</target>
+        <target state="final">檢舉搜尋結果</target>
       </trans-unit>
-      <trans-unit id="sa41d7d40e6d1ad7c">
+      <trans-unit id="sa41d7d40e6d1ad7c" approved="yes">
         <source>FLAG PRODUCT</source>
-        <target state="needs-translation">FLAG PRODUCT</target>
+        <target state="final">檢舉產品</target>
       </trans-unit>
-      <trans-unit id="sfbf30728d115ad08">
+      <trans-unit id="sfbf30728d115ad08" approved="yes">
         <source>Invalid flag type.</source>
-        <target state="needs-translation">Invalid flag type.</target>
+        <target state="final">檢舉類型無效。</target>
       </trans-unit>
-      <trans-unit id="sb1eb1f63600f779e">
+      <trans-unit id="sb1eb1f63600f779e" approved="yes">
         <source>Invalid flavor.</source>
-        <target state="needs-translation">Invalid flavor.</target>
+        <target state="final">無效的檢舉內容。</target>
       </trans-unit>
-      <trans-unit id="sd2aa918fd2068705">
+      <trans-unit id="sd2aa918fd2068705" approved="yes">
         <source>User ID is required to submit a flag. Please log in.</source>
-        <target state="needs-translation">User ID is required to submit a flag. Please log in.</target>
+        <target state="final">送出檢舉需要使用者 ID，請先登入。</target>
       </trans-unit>
-      <trans-unit id="sf8746eab0484d95b">
+      <trans-unit id="sf8746eab0484d95b" approved="yes">
         <source>Image ID is required to flag an image.</source>
-        <target state="needs-translation">Image ID is required to flag an image.</target>
+        <target state="final">檢舉圖片需要圖片 ID。</target>
       </trans-unit>
-      <trans-unit id="sca386b8a0876810a">
+      <trans-unit id="sca386b8a0876810a" approved="yes">
         <source>Failed to submit flag. Please try again later.</source>
-        <target state="needs-translation">Failed to submit flag. Please try again later.</target>
+        <target state="final">檢舉送出失敗，請稍後再試。</target>
       </trans-unit>
-      <trans-unit id="s62d9da7ce0def73c">
+      <trans-unit id="s62d9da7ce0def73c" approved="yes">
         <source>An unexpected error occurred.</source>
-        <target state="needs-translation">An unexpected error occurred.</target>
+        <target state="final">發生未預期的錯誤。</target>
       </trans-unit>
-      <trans-unit id="s45dce293964ced00">
+      <trans-unit id="s45dce293964ced00" approved="yes">
         <source>Thank you for reporting. Your flag has been submitted successfully.</source>
-        <target state="needs-translation">Thank you for reporting. Your flag has been submitted successfully.</target>
+        <target state="final">感謝你的回報，檢舉已成功送出。</target>
       </trans-unit>
-      <trans-unit id="s30c7b1afc9fe65d3">
+      <trans-unit id="s30c7b1afc9fe65d3" approved="yes">
         <source>Image to flag</source>
-        <target state="needs-translation">Image to flag</target>
+        <target state="final">要檢舉的圖片</target>
       </trans-unit>
       <trans-unit id="s39d54c8748d51877">
         <source>Barcode</source>
         <target state="translated">條碼 </target>
       </trans-unit>
-      <trans-unit id="s4fb2e52ef0c61ab3">
+      <trans-unit id="s4fb2e52ef0c61ab3" approved="yes">
         <source>Image ID</source>
-        <target state="needs-translation">Image ID</target>
+        <target state="final">圖片 ID</target>
       </trans-unit>
       <trans-unit id="saa29a2ac03cd9d19">
         <source>Reason</source>
         <target state="translated">原因</target>
       </trans-unit>
-      <trans-unit id="saf84ec86139d349e">
+      <trans-unit id="saf84ec86139d349e" approved="yes">
         <source>Comment</source>
-        <target state="needs-translation">Comment</target>
+        <target state="final">留言</target>
       </trans-unit>
-      <trans-unit id="scbf8442741ae9d1b">
+      <trans-unit id="scbf8442741ae9d1b" approved="yes">
         <source>Optional details</source>
-        <target state="needs-translation">Optional details</target>
+        <target state="final">選填詳細資訊</target>
       </trans-unit>
-      <trans-unit id="se7c56a68f0ecf6e9">
+      <trans-unit id="se7c56a68f0ecf6e9" approved="yes">
         <source>Submitting...</source>
-        <target state="needs-translation">Submitting...</target>
+        <target state="final">送出中…</target>
       </trans-unit>
-      <trans-unit id="sf245e27cbd126b9c">
+      <trans-unit id="sf245e27cbd126b9c" approved="yes">
         <source>Unknown Brand/Quantity</source>
-        <target state="needs-translation">Unknown Brand/Quantity</target>
+        <target state="final">未知品牌／數量</target>
       </trans-unit>
-      <trans-unit id="s6ffdc18b840acf30">
+      <trans-unit id="s6ffdc18b840acf30" approved="yes">
         <source><x id="0" equiv-text="${brands}"/> - <x id="1" equiv-text="${quantity}"/></source>
-        <target state="needs-translation"><x id="0" equiv-text="${brands}"/> - <x id="1" equiv-text="${quantity}"/></target>
+        <target state="final"><x id="0" equiv-text="${brands}"/> - <x id="1" equiv-text="${quantity}"/></target>
       </trans-unit>
-      <trans-unit id="sb18dd702b5f51223">
+      <trans-unit id="sb18dd702b5f51223" approved="yes">
         <source><x id="0" equiv-text="${missing}"/> short</source>
-        <target state="needs-translation"><x id="0" equiv-text="${missing}"/> short</target>
+        <target state="final">尚缺 <x id="0" equiv-text="${missing}"/></target>
       </trans-unit>
-      <trans-unit id="s4e037fb4937e78d2">
+      <trans-unit id="s4e037fb4937e78d2" approved="yes">
         <source>of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">of <x id="0" equiv-text="${goal}"/></target>
+        <target state="final">目標 <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
-      <trans-unit id="sfb6c2292955d4453">
+      <trans-unit id="sfb6c2292955d4453" approved="yes">
         <source>Fundraiser progress</source>
-        <target state="needs-translation">Fundraiser progress</target>
+        <target state="final">募款進度</target>
       </trans-unit>
       <trans-unit id="s4b2638408d2e3aa8">
         <source>Become an Open Food Facts patron</source>
@@ -1002,130 +1002,130 @@
         <source>If every visitor this month clicked on Donate and gave just 1€, we'd get over 8 times our yearly budget!</source>
         <target state="translated">如果本月每位訪客都點擊「贊助」並僅捐款 1 歐元，我們將獲得超過我們年度預算 8 倍的資金！</target>
       </trans-unit>
-      <trans-unit id="s9488434f64291951">
+      <trans-unit id="s9488434f64291951" approved="yes">
         <source>keeping our database open and available to all,</source>
-        <target state="needs-translation">keeping our database open and available to all,</target>
+        <target state="final">讓我們的資料庫保持開放、人人可用，</target>
       </trans-unit>
-      <trans-unit id="s1639c60919d39401">
+      <trans-unit id="s1639c60919d39401" approved="yes">
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
-        <target state="needs-translation">technical infrastructure (website/mobile app) and a small permanent team</target>
+        <target state="final">技術基礎設施（網站／行動應用程式）與一支精簡的常設團隊</target>
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">支援</target>
         <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
-      <trans-unit id="sfaf54e55dd9b80b7">
+      <trans-unit id="sfaf54e55dd9b80b7" approved="yes">
         <source>Most popular</source>
-        <target state="needs-translation">Most popular</target>
+        <target state="final">最受歡迎</target>
       </trans-unit>
       <trans-unit id="sfdff91b6efc539f8">
         <source>/month</source>
-        <target state="needs-translation">/month</target>
+        <target state="translated">/月</target>
       </trans-unit>
-      <trans-unit id="s6d4996ed9ab0a5ff">
+      <trans-unit id="s6d4996ed9ab0a5ff" approved="yes">
         <source>one-time</source>
-        <target state="needs-translation">one-time</target>
+        <target state="final">單次</target>
       </trans-unit>
-      <trans-unit id="s7f6106f967a3dac1">
+      <trans-unit id="s7f6106f967a3dac1" approved="yes">
         <source>I already donated</source>
-        <target state="needs-translation">I already donated</target>
+        <target state="final">我已經捐款了</target>
       </trans-unit>
-      <trans-unit id="s1debceb76cf716af">
+      <trans-unit id="s1debceb76cf716af" approved="yes">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. We need <x id="0" equiv-text="${goal}"/> to run the servers and one engineer in <x id="1" equiv-text="${this.currentYear}"/>. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="final">Open Food Facts 是非營利組織。沒有廣告、不收企業資金，460 萬項產品由志工維護並保持開放。我們需要 <x id="0" equiv-text="${goal}"/> 來運作伺服器，並在 <x id="1" equiv-text="${this.currentYear}"/> 支應一位工程師的費用。如果你今天查過資料，每月 €3 就能讓它維持免費一年。</target>
       </trans-unit>
-      <trans-unit id="saacde229bac011db">
+      <trans-unit id="saacde229bac011db" approved="yes">
         <source>Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</source>
-        <target state="needs-translation">Open Food Facts is a non-profit. No ads, no industry money, 4.6 million products kept open by volunteers. If you looked something up today, €3 a month keeps it free for a year.</target>
+        <target state="final">Open Food Facts 是非營利組織。沒有廣告、不收企業資金，460 萬項產品由志工維護並保持開放。如果你今天查過資料，每月 €3 就能讓它維持免費一年。</target>
       </trans-unit>
-      <trans-unit id="sa94fa9a46d59932d">
+      <trans-unit id="sa94fa9a46d59932d" approved="yes">
         <source>Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</source>
-        <target state="needs-translation">Tax deductible in France: <x id="0" equiv-text="${amount}"/> costs you <x id="1" equiv-text="${net}"/>. Cancel any time.</target>
+        <target state="final">在法國可抵稅：<x id="0" equiv-text="${amount}"/> 實際只需負擔 <x id="1" equiv-text="${net}"/>。可隨時取消。</target>
       </trans-unit>
-      <trans-unit id="s10b9db9e66aa9a64">
+      <trans-unit id="s10b9db9e66aa9a64" approved="yes">
         <source>Cancel any time.</source>
-        <target state="needs-translation">Cancel any time.</target>
+        <target state="final">可隨時取消。</target>
       </trans-unit>
-      <trans-unit id="sea6fd3b4b51e554a">
+      <trans-unit id="sea6fd3b4b51e554a" approved="yes">
         <source>Receipt by email.</source>
-        <target state="needs-translation">Receipt by email.</target>
+        <target state="final">收據將以電子郵件寄送。</target>
       </trans-unit>
-      <trans-unit id="s4c5003adba051cb7">
+      <trans-unit id="s4c5003adba051cb7" approved="yes">
         <source>Give <x id="0" equiv-text="${amount}"/> a month</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/> a month</target>
+        <target state="final">每月捐 <x id="0" equiv-text="${amount}"/></target>
       </trans-unit>
-      <trans-unit id="sfed3132eac9cc388">
+      <trans-unit id="sfed3132eac9cc388" approved="yes">
         <source>€3 a month keeps it that way.</source>
-        <target state="needs-translation">€3 a month keeps it that way.</target>
+        <target state="final">每月 €3，讓它維持下去。</target>
       </trans-unit>
-      <trans-unit id="sab56b65357ec6222">
+      <trans-unit id="sab56b65357ec6222" approved="yes">
         <source>Cancel any time</source>
-        <target state="needs-translation">Cancel any time</target>
+        <target state="final">可隨時取消</target>
       </trans-unit>
-      <trans-unit id="s275772c501fb3b2e">
+      <trans-unit id="s275772c501fb3b2e" approved="yes">
         <source>Not now</source>
-        <target state="needs-translation">Not now</target>
+        <target state="final">先不要</target>
       </trans-unit>
-      <trans-unit id="sd95fd198ae0919ff">
+      <trans-unit id="sd95fd198ae0919ff" approved="yes">
         <source>Give <x id="0" equiv-text="${amount}"/>/mo</source>
-        <target state="needs-translation">Give <x id="0" equiv-text="${amount}"/>/mo</target>
+        <target state="final">每月捐 <x id="0" equiv-text="${amount}"/></target>
       </trans-unit>
-      <trans-unit id="s8fb2185efea4d4e8">
+      <trans-unit id="s8fb2185efea4d4e8" approved="yes">
         <source>raised of <x id="0" equiv-text="${goal}"/></source>
-        <target state="needs-translation">raised of <x id="0" equiv-text="${goal}"/></target>
+        <target state="final">已募得，目標 <x id="0" equiv-text="${goal}"/></target>
       </trans-unit>
-      <trans-unit id="s8a0df9cb3907a58e">
+      <trans-unit id="s8a0df9cb3907a58e" approved="yes">
         <source><x id="0" equiv-text="${fmtCount}"/> supporters</source>
-        <target state="needs-translation"><x id="0" equiv-text="${fmtCount}"/> supporters</target>
+        <target state="final"><x id="0" equiv-text="${fmtCount}"/> 位支持者</target>
       </trans-unit>
-      <trans-unit id="sd8a0d0cc52fdaf39">
+      <trans-unit id="sd8a0d0cc52fdaf39" approved="yes">
         <source>until <x id="0" equiv-text="${day}"/></source>
-        <target state="needs-translation">until <x id="0" equiv-text="${day}"/></target>
+        <target state="final">至 <x id="0" equiv-text="${day}"/> 為止</target>
       </trans-unit>
-      <trans-unit id="s1771e84f035dbfca">
+      <trans-unit id="s1771e84f035dbfca" approved="yes">
         <source>To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="final">給法國讀者：加入 <x id="0" equiv-text="${count}"/> 位支持者，一起讓 Open Food Facts 保持免費。</target>
       </trans-unit>
-      <trans-unit id="se3c369c9968fb2a4">
+      <trans-unit id="se3c369c9968fb2a4" approved="yes">
         <source>To our readers in France: join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">To our readers in France: join the people keeping Open Food Facts free.</target>
+        <target state="final">給法國讀者：加入讓 Open Food Facts 保持免費的行列。</target>
       </trans-unit>
-      <trans-unit id="s3a415c0098b6e01b">
+      <trans-unit id="s3a415c0098b6e01b" approved="yes">
         <source>Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the <x id="0" equiv-text="${count}"/> people keeping Open Food Facts free.</target>
+        <target state="final">加入 <x id="0" equiv-text="${count}"/> 位支持者，一起讓 Open Food Facts 保持免費。</target>
       </trans-unit>
-      <trans-unit id="s535e4c52764db5ed">
+      <trans-unit id="s535e4c52764db5ed" approved="yes">
         <source>Join the people keeping Open Food Facts free.</source>
-        <target state="needs-translation">Join the people keeping Open Food Facts free.</target>
+        <target state="final">加入讓 Open Food Facts 保持免費的行列。</target>
       </trans-unit>
-      <trans-unit id="s984c3f4ea2027ec3">
+      <trans-unit id="s984c3f4ea2027ec3" approved="yes">
         <source>Join <x id="0" equiv-text="${count}"/> people keeping this free.</source>
-        <target state="needs-translation">Join <x id="0" equiv-text="${count}"/> people keeping this free.</target>
+        <target state="final">加入 <x id="0" equiv-text="${count}"/> 位支持者，一起讓它保持免費。</target>
       </trans-unit>
-      <trans-unit id="s17e22985ab27800e">
+      <trans-unit id="s17e22985ab27800e" approved="yes">
         <source>Join the people keeping this free.</source>
-        <target state="needs-translation">Join the people keeping this free.</target>
+        <target state="final">加入讓它保持免費的行列。</target>
       </trans-unit>
-      <trans-unit id="sbbbd081f048248b3">
+      <trans-unit id="sbbbd081f048248b3" approved="yes">
         <source><x id="0" equiv-text="${amount}"/> a month keeps it that way.</source>
-        <target state="needs-translation"><x id="0" equiv-text="${amount}"/> a month keeps it that way.</target>
+        <target state="final">每月 <x id="0" equiv-text="${amount}"/>，讓它維持下去。</target>
       </trans-unit>
-      <trans-unit id="h976c2dcae9887ad8">
+      <trans-unit id="h976c2dcae9887ad8" approved="yes">
         <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
-        <target state="needs-translation">We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</target>
+        <target state="final">我們還需要 <x id="0" equiv-text="${amount}"/> 才能完成 <x id="1" equiv-text="${year}"/>！</target>
       </trans-unit>
-      <trans-unit id="s4c509885ba8970b9">
+      <trans-unit id="s4c509885ba8970b9" approved="yes">
         <source>Searching for suggestions...</source>
-        <target state="needs-translation">Searching for suggestions...</target>
+        <target state="final">正在搜尋建議…</target>
       </trans-unit>
-      <trans-unit id="s27d275c056860f67">
+      <trans-unit id="s27d275c056860f67" approved="yes">
         <source>No suggestions found.</source>
-        <target state="needs-translation">No suggestions found.</target>
+        <target state="final">找不到建議。</target>
       </trans-unit>
-      <trans-unit id="s3ca99ce3f1ca605a">
+      <trans-unit id="s3ca99ce3f1ca605a" approved="yes">
         <source>Could not load suggestions.</source>
-        <target state="needs-translation">Could not load suggestions.</target>
+        <target state="final">無法載入建議。</target>
       </trans-unit>
       <trans-unit id="s2de969afacdaa7a6">
         <source>Shape</source>
@@ -1135,37 +1135,37 @@
         <source>Material</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">材料</target>
       </trans-unit>
-      <trans-unit id="s493b7d91ffaa32f1">
+      <trans-unit id="s493b7d91ffaa32f1" approved="yes">
         <source>Retry shape suggestions</source>
-        <target state="needs-translation">Retry shape suggestions</target>
+        <target state="final">重試形狀建議</target>
       </trans-unit>
-      <trans-unit id="s6115a51abcde22bb">
+      <trans-unit id="s6115a51abcde22bb" approved="yes">
         <source>Retry material suggestions</source>
-        <target state="needs-translation">Retry material suggestions</target>
+        <target state="final">重試材質建議</target>
       </trans-unit>
-      <trans-unit id="scf96c4bf8006fd23">
+      <trans-unit id="scf96c4bf8006fd23" approved="yes">
         <source>No packaging parts.</source>
-        <target state="needs-translation">No packaging parts.</target>
+        <target state="final">沒有包裝元件。</target>
       </trans-unit>
-      <trans-unit id="se8d1dc9b3c5efd07">
+      <trans-unit id="se8d1dc9b3c5efd07" approved="yes">
         <source>Packaging part <x id="0" equiv-text="${index + 1}"/></source>
-        <target state="needs-translation">Packaging part <x id="0" equiv-text="${index + 1}"/></target>
+        <target state="final">包裝元件 <x id="0" equiv-text="${index + 1}"/></target>
       </trans-unit>
       <trans-unit id="s2c6c47f92443800e">
         <source>Number of units</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">單位數量</target>
       </trans-unit>
-      <trans-unit id="sb9e0fc1b28955565">
+      <trans-unit id="sb9e0fc1b28955565" approved="yes">
         <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>
-        <target state="needs-translation">Remove packaging part <x id="0" equiv-text="${index + 1}"/></target>
+        <target state="final">移除包裝元件 <x id="0" equiv-text="${index + 1}"/></target>
       </trans-unit>
       <trans-unit id="sea4f08110bb8f15d">
         <source>Remove</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">消除</target>
       </trans-unit>
-      <trans-unit id="s78d76b0a0023c6f4">
+      <trans-unit id="s78d76b0a0023c6f4" approved="yes">
         <source>Add packaging part</source>
-        <target state="needs-translation">Add packaging part</target>
+        <target state="final">新增包裝元件</target>
       </trans-unit>
     </body>
   </file>
