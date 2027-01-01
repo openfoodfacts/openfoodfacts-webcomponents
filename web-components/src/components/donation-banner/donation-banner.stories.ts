@@ -112,6 +112,18 @@ export const CampaignFrance: Story = {
     ></donation-banner>`,
 }
 
+/** Any other country: named in the headline, no French tax line. */
+export const CampaignMexico: Story = {
+  render: () =>
+    html`<donation-banner
+      variant="campaign"
+      amounts="3,5,10"
+      country="mx"
+      donate-url="https://world.openfoodfacts.org/donate-to-open-food-facts"
+      current-year="2026"
+    ></donation-banner>`,
+}
+
 /** No `news-id`: built-in copy, no figures, no meter. */
 export const CampaignNoFeed: Story = {
   render: () =>
