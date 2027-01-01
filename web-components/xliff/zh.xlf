@@ -66,25 +66,25 @@
         <source>Rotate image to the right</source>
         <target state="final">將圖片向右旋轉</target>
       </trans-unit>
-      <trans-unit id="sfc40ea3d5d5aa6f8">
+      <trans-unit id="sfc40ea3d5d5aa6f8" approved="yes">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="translated">您的捐款資助我們這個非牟利協會的日常運作：</target>
+        <target state="final">您的捐款資助我們這個非牟利協會的日常運作：</target>
       </trans-unit>
-      <trans-unit id="sd82bc2decefa621b">
+      <trans-unit id="sd82bc2decefa621b" approved="yes">
         <source>remain independent of the food industry,</source>
-        <target state="translated">保持獨立於食品業界、</target>
+        <target state="final">保持獨立於食品業界、</target>
       </trans-unit>
-      <trans-unit id="sb3bdd638a58d30f4">
+      <trans-unit id="sb3bdd638a58d30f4" approved="yes">
         <source>engage a community of committed citizens,</source>
-        <target state="translated">凝聚一個熱心公民的社群、</target>
+        <target state="final">凝聚一個熱心公民的社群、</target>
       </trans-unit>
-      <trans-unit id="s100c4928cc74642a">
+      <trans-unit id="s100c4928cc74642a" approved="yes">
         <source>support the advancement of public health research.</source>
-        <target state="translated">推動公共衞生研究的發展。</target>
+        <target state="final">推動公共衞生研究的發展。</target>
       </trans-unit>
-      <trans-unit id="s6306a31415aea913">
+      <trans-unit id="s6306a31415aea913" approved="yes">
         <source>I SUPPORT</source>
-        <target state="translated">我捐助</target>
+        <target state="final">我捐助</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -106,9 +106,9 @@
         <source>Download on the App Store</source>
         <target state="final">於 App Store 下載</target>
       </trans-unit>
-      <trans-unit id="sc52696641af72b53">
+      <trans-unit id="sc52696641af72b53" approved="yes">
         <source>Install the app!</source>
-        <target state="translated">安裝應用程式！</target>
+        <target state="final">安裝應用程式！</target>
       </trans-unit>
       <trans-unit id="h5d824b4954e56ea5" approved="yes">
         <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
@@ -714,9 +714,9 @@
         <source>Failed to check property conflicts. Please try again.</source>
         <target state="final">檢查屬性衝突失敗。請再試一次。</target>
       </trans-unit>
-      <trans-unit id="s92a0d19a28995530">
+      <trans-unit id="s92a0d19a28995530" approved="yes">
         <source>Success</source>
-        <target state="translated">成功</target>
+        <target state="final">成功</target>
       </trans-unit>
       <trans-unit id="s371091f240c17a7e" approved="yes">
         <source>Property renamed successfully!</source>
