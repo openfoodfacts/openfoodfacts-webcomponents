@@ -4,15 +4,15 @@
     <body>
       <trans-unit id="s49730f3d5751a433">
         <source>Loading...</source>
-        <target state="needs-translation">Loading...</target>
+        <target state="translated">Жүктелуде...</target>
       </trans-unit>
       <trans-unit id="s95d23d03f9147581">
         <source>Unzoom</source>
         <target state="needs-translation">Unzoom</target>
       </trans-unit>
-      <trans-unit id="s166bd56d19670a72">
+      <trans-unit id="s166bd56d19670a72" approved="yes">
         <source>Zoom</source>
-        <target state="needs-translation">Zoom</target>
+        <target state="final">Үлкейтілген көрініс</target>
       </trans-unit>
       <trans-unit id="s01d2865e3e1d5501">
         <source>Thank you for your assistance!</source>
@@ -26,9 +26,9 @@
         <source>Thanks for your help! Can you assist with another question?</source>
         <target state="needs-translation">Thanks for your help! Can you assist with another question?</target>
       </trans-unit>
-      <trans-unit id="s7ce4fd9430e80cea">
+      <trans-unit id="s7ce4fd9430e80cea" approved="yes">
         <source>value</source>
-        <target state="needs-translation">value</target>
+        <target state="final">мән</target>
       </trans-unit>
       <trans-unit id="s6498dfe4855bb3a7">
         <source>unit</source>
@@ -46,17 +46,17 @@
         <source>Nutrition facts are displayed on the packaging:</source>
         <target state="needs-translation">Nutrition facts are displayed on the packaging:</target>
       </trans-unit>
-      <trans-unit id="se206feec7ec57b28">
+      <trans-unit id="se206feec7ec57b28" approved="yes">
         <source>per 100g</source>
-        <target state="needs-translation">per 100g</target>
+        <target state="final">100 г-ға</target>
       </trans-unit>
       <trans-unit id="sca0c3305aff570b8">
         <source>per specified serving "<x id="0" equiv-text="${this._servingSizeValue}"/>"</source>
         <target state="needs-translation">per specified serving "<x id="0" equiv-text="${this._servingSizeValue}"/>"</target>
       </trans-unit>
-      <trans-unit id="s453188ea728f64da">
+      <trans-unit id="s453188ea728f64da" approved="yes">
         <source>Add a nutrient</source>
-        <target state="needs-translation">Add a nutrient</target>
+        <target state="final">Қоректік зат қосу</target>
       </trans-unit>
       <trans-unit id="sc5575e3107f87874">
         <source>Rotate image to the left</source>
@@ -68,23 +68,23 @@
       </trans-unit>
       <trans-unit id="sfc40ea3d5d5aa6f8">
         <source>Your donations fund the day-to-day operations of our non-profit association:</source>
-        <target state="needs-translation">Your donations fund the day-to-day operations of our non-profit association:</target>
+        <target state="translated">Сіздің қайырымдылықтарыңыз коммерциялық емес қауымдастығымыздың күнделікті жұмысын қаржыландырады:</target>
       </trans-unit>
       <trans-unit id="sd82bc2decefa621b">
         <source>remain independent of the food industry,</source>
-        <target state="needs-translation">remain independent of the food industry,</target>
+        <target state="translated">тамақ индустриясынан тәуелсіз болып қалу,</target>
       </trans-unit>
       <trans-unit id="sb3bdd638a58d30f4">
         <source>engage a community of committed citizens,</source>
-        <target state="needs-translation">engage a community of committed citizens,</target>
+        <target state="translated">белсенді азаматтар қауымдастығын тарту,</target>
       </trans-unit>
       <trans-unit id="s100c4928cc74642a">
         <source>support the advancement of public health research.</source>
-        <target state="needs-translation">support the advancement of public health research.</target>
+        <target state="translated">қоғамдық денсаулық сақтау саласындағы зерттеулердің дамуын қолдау.</target>
       </trans-unit>
       <trans-unit id="s6306a31415aea913">
         <source>I SUPPORT</source>
-        <target state="needs-translation">I SUPPORT</target>
+        <target state="translated">МЕН ҚОЛДАЙМЫН</target>
       </trans-unit>
       <trans-unit id="scbab4bd737ba7934">
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
@@ -94,21 +94,21 @@
         <source>Get It On Google Play</source>
         <target state="translated">Google Play арқылы алыңыз</target>
       </trans-unit>
-      <trans-unit id="s547c12ae169d00bc">
+      <trans-unit id="s547c12ae169d00bc" approved="yes">
         <source>Available on F-Droid</source>
-        <target state="needs-translation">Available on F-Droid</target>
+        <target state="final">F-Droid-де қолжетімді</target>
       </trans-unit>
-      <trans-unit id="s7124dde792a8faa2">
+      <trans-unit id="s7124dde792a8faa2" approved="yes">
         <source>Android APK</source>
-        <target state="needs-translation">Android APK</target>
+        <target state="final">Android APK</target>
       </trans-unit>
-      <trans-unit id="s21e73088de6f26f3">
+      <trans-unit id="s21e73088de6f26f3" approved="yes">
         <source>Download on the App Store</source>
-        <target state="needs-translation">Download on the App Store</target>
+        <target state="final">App Store дүкенінен жүктеп алу</target>
       </trans-unit>
       <trans-unit id="sc52696641af72b53">
         <source>Install the app!</source>
-        <target state="needs-translation">Install the app!</target>
+        <target state="translated">Қосымшаны орнатыңыз!</target>
       </trans-unit>
       <trans-unit id="h5d824b4954e56ea5">
         <source>Scan your <x id="0" equiv-text="&lt;span class=&quot;everyday&quot;&gt;"/>everyday<x id="1" equiv-text="&lt;/span&gt; &lt;span class=&quot;foods&quot;&gt;"/>foods<x id="2" equiv-text="&lt;/span&gt;"/></source>
@@ -122,9 +122,9 @@
         <source>Your browser does not support barcode scanning.</source>
         <target state="needs-translation">Your browser does not support barcode scanning.</target>
       </trans-unit>
-      <trans-unit id="s5e8250fb85d64c23">
+      <trans-unit id="s5e8250fb85d64c23" approved="yes">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="final">Жабу</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -156,27 +156,27 @@
       </trans-unit>
       <trans-unit id="s417b90913e05bc17">
         <source>Preview</source>
-        <target state="needs-translation">Preview</target>
+        <target state="translated">Алдын ала қарау</target>
       </trans-unit>
       <trans-unit id="s5dd6f12783fca34f">
         <source>Edit ingredients list</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">Ингредиенттер тізімін өңдеу</target>
       </trans-unit>
-      <trans-unit id="s33f85f24c0f5f008">
+      <trans-unit id="s33f85f24c0f5f008" approved="yes">
         <source>Save</source>
-        <target state="needs-translation">Save</target>
+        <target state="final">Сақтау</target>
       </trans-unit>
-      <trans-unit id="s2ceb11be2290bb1b">
+      <trans-unit id="s2ceb11be2290bb1b" approved="yes">
         <source>Cancel</source>
-        <target state="needs-translation">Cancel</target>
+        <target state="final">Бас тарту</target>
       </trans-unit>
-      <trans-unit id="s66413c24dcf680e2">
+      <trans-unit id="s66413c24dcf680e2" approved="yes">
         <source>Skip</source>
-        <target state="needs-translation">Skip</target>
+        <target state="final">Өткізіп жіберу</target>
       </trans-unit>
-      <trans-unit id="s64ef2a6c2dd1d3d1">
+      <trans-unit id="s64ef2a6c2dd1d3d1" approved="yes">
         <source>Edit</source>
-        <target state="needs-translation">Edit</target>
+        <target state="final">Өңдеу</target>
       </trans-unit>
       <trans-unit id="h6bdd1b427aa985a4">
         <source>This tool allows you to correct the ingredients list. You can add, remove or edit
@@ -206,7 +206,7 @@
       </trans-unit>
       <trans-unit id="s67ae6594857a4d57">
         <source>Thanks for your contribution!</source>
-        <target state="needs-translation">Thanks for your contribution!</target>
+        <target state="translated">Үлес қосқаныңыз үшін рақмет!</target>
       </trans-unit>
       <trans-unit id="s061eb5af92512c85">
         <source>Saved! Can you help with another one?</source>
@@ -244,17 +244,17 @@
         <source>New value</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">Жаңа мән</target>
       </trans-unit>
-      <trans-unit id="sb3d4f79d9d8b71e5">
+      <trans-unit id="sb3d4f79d9d8b71e5" approved="yes">
         <source>Submit</source>
-        <target state="needs-translation">Submit</target>
+        <target state="final">Жіберу</target>
       </trans-unit>
       <trans-unit id="s0d5b7fee0311db68">
         <source>Property</source>
-        <target state="needs-translation">Property</target>
+        <target state="translated">Қасиет</target>
       </trans-unit>
-      <trans-unit id="s41f7dca46d3f1b4a">
+      <trans-unit id="s41f7dca46d3f1b4a" approved="yes">
         <source>Value</source>
-        <target state="needs-translation">Value</target>
+        <target state="final">Мән</target>
       </trans-unit>
       <trans-unit id="s8af61807443f32a4">
         <source>Actions</source>
@@ -384,9 +384,9 @@
         <source>Picture</source>
         <target state="needs-translation">Picture</target>
       </trans-unit>
-      <trans-unit id="sbad7d2734149470b">
+      <trans-unit id="sbad7d2734149470b" approved="yes">
         <source>Validate</source>
-        <target state="needs-translation">Validate</target>
+        <target state="final">Растау</target>
       </trans-unit>
       <trans-unit id="se419a9ab36987490">
         <source>Invalidate</source>
@@ -534,13 +534,13 @@
                     <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>Folksonomy Engine жобасы<x id="1" equiv-text="&lt;/a&gt;"/>әкелді.
                     қатысуға немесе пікір білдіруге тартынбаңыз</target>
       </trans-unit>
-      <trans-unit id="s71a5c9f4b68ef4d4">
+      <trans-unit id="s71a5c9f4b68ef4d4" approved="yes">
         <source>Count</source>
-        <target state="needs-translation">Count</target>
+        <target state="final">Саны</target>
       </trans-unit>
-      <trans-unit id="s57472465a23b41db">
+      <trans-unit id="s57472465a23b41db" approved="yes">
         <source>Values</source>
-        <target state="needs-translation">Values</target>
+        <target state="final">Құндылықтар</target>
       </trans-unit>
       <trans-unit id="s74cb3d66f6a668e1">
         <source>Documentation</source>
@@ -576,7 +576,7 @@
       </trans-unit>
       <trans-unit id="s255857544a9d5ec0">
         <source>Reset</source>
-        <target state="needs-translation">Reset</target>
+        <target state="translated">Қалпына келтіру</target>
       </trans-unit>
       <trans-unit id="sefaba4adc4ec9219">
         <source>Folksonomy Properties</source>
@@ -634,9 +634,9 @@
         <source>Grouped Values</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">Топтастырылған мәндер</target>
       </trans-unit>
-      <trans-unit id="s9fc41f789c63b40d">
+      <trans-unit id="s9fc41f789c63b40d" approved="yes">
         <source>Products</source>
-        <target state="needs-translation">Products</target>
+        <target state="final">Өнімдер</target>
       </trans-unit>
       <trans-unit id="s1e00019dc454872d">
         <source>Please provide a property name using the property-name attribute.</source>
@@ -706,9 +706,9 @@
         <source>Please <x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>log in<x id="1" equiv-text="&lt;/a&gt;"/> to edit or add properties.</source>
         <target state="needs-translation">Please <x id="0" equiv-text="&lt;a href=&quot;${this.loginUrl}&quot;&gt;"/>log in<x id="1" equiv-text="&lt;/a&gt;"/> to edit or add properties.</target>
       </trans-unit>
-      <trans-unit id="s5f343a43e7ea9f91">
+      <trans-unit id="s5f343a43e7ea9f91" approved="yes">
         <source>Error</source>
-        <target state="needs-translation">Error</target>
+        <target state="final">Қате</target>
       </trans-unit>
       <trans-unit id="sd947a599045e9e0e">
         <source>Failed to check property conflicts. Please try again.</source>
@@ -716,7 +716,7 @@
       </trans-unit>
       <trans-unit id="s92a0d19a28995530">
         <source>Success</source>
-        <target state="needs-translation">Success</target>
+        <target state="translated">Сәтті</target>
       </trans-unit>
       <trans-unit id="s371091f240c17a7e">
         <source>Property renamed successfully!</source>
@@ -738,9 +738,9 @@
         <source>Rename this property</source>
         <target state="needs-translation">Rename this property</target>
       </trans-unit>
-      <trans-unit id="s60320a18282b2b33">
+      <trans-unit id="s60320a18282b2b33" approved="yes">
         <source>Rename</source>
-        <target state="needs-translation">Rename</target>
+        <target state="final">Атауын өзгерту</target>
       </trans-unit>
       <trans-unit id="s6e2a82009cc3dfc7">
         <source>Delete this property</source>
@@ -806,9 +806,9 @@
         <source>This action cannot be undone.</source>
         <target state="needs-translation">This action cannot be undone.</target>
       </trans-unit>
-      <trans-unit id="s091d3d07b5b3076f">
+      <trans-unit id="s091d3d07b5b3076f" approved="yes">
         <source>OK</source>
-        <target state="needs-translation">OK</target>
+        <target state="final">Жарайды</target>
       </trans-unit>
       <trans-unit id="s72c9c4e6ab4ca7ae">
         <source>Value replaced successfully!</source>
@@ -892,7 +892,7 @@
       </trans-unit>
       <trans-unit id="sc9e494c8346b7cb5">
         <source>Other</source>
-        <target state="needs-translation">Other</target>
+        <target state="translated">Басқа</target>
       </trans-unit>
       <trans-unit id="s92f7e81236df966a">
         <source>Wrong Barcode</source>
@@ -958,9 +958,9 @@
         <source>Image ID</source>
         <target state="needs-translation">Image ID</target>
       </trans-unit>
-      <trans-unit id="saa29a2ac03cd9d19">
+      <trans-unit id="saa29a2ac03cd9d19" approved="yes">
         <source>Reason</source>
-        <target state="needs-translation">Reason</target>
+        <target state="final">Себебі</target>
       </trans-unit>
       <trans-unit id="saf84ec86139d349e">
         <source>Comment</source>
@@ -1010,9 +1010,9 @@
         <source>technical infrastructure (website/mobile app) and a small permanent team</source>
         <target state="translated">техникалық инфрақұрылым (веб-сайт/мобильді қосымша) және шағын тұрақты топ</target>
       </trans-unit>
-      <trans-unit id="s3736464cf8d6fa08">
+      <trans-unit id="s3736464cf8d6fa08" approved="yes">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="final">Қолдау</target>
         <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
@@ -1129,11 +1129,11 @@
       </trans-unit>
       <trans-unit id="s2de969afacdaa7a6">
         <source>Shape</source>
-        <target state="needs-translation">Shape</target>
+        <target state="translated">Пішіні</target>
       </trans-unit>
       <trans-unit id="sb19c9290038389c0">
         <source>Material</source>
-        <target state="needs-translation">Material</target>
+        <target state="translated">Материал</target>
       </trans-unit>
       <trans-unit id="s493b7d91ffaa32f1">
         <source>Retry shape suggestions</source>
@@ -1153,15 +1153,15 @@
       </trans-unit>
       <trans-unit id="s2c6c47f92443800e">
         <source>Number of units</source>
-        <target state="needs-translation">Number of units</target>
+        <target state="translated">Бірліктер саны</target>
       </trans-unit>
       <trans-unit id="sb9e0fc1b28955565">
         <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>
         <target state="needs-translation">Remove packaging part <x id="0" equiv-text="${index + 1}"/></target>
       </trans-unit>
-      <trans-unit id="sea4f08110bb8f15d">
+      <trans-unit id="sea4f08110bb8f15d" approved="yes">
         <source>Remove</source>
-        <target state="needs-translation">Remove</target>
+        <target state="final">Жою</target>
       </trans-unit>
       <trans-unit id="s78d76b0a0023c6f4">
         <source>Add packaging part</source>
