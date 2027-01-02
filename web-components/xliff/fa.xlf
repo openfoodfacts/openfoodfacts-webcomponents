@@ -10,9 +10,9 @@
         <source>Unzoom</source>
         <target state="needs-translation">Unzoom</target>
       </trans-unit>
-      <trans-unit id="s166bd56d19670a72">
+      <trans-unit id="s166bd56d19670a72" approved="yes">
         <source>Zoom</source>
-        <target state="needs-translation">Zoom</target>
+        <target state="final">بزرگ‌نمایی</target>
       </trans-unit>
       <trans-unit id="s01d2865e3e1d5501">
         <source>Thank you for your assistance!</source>
@@ -26,9 +26,9 @@
         <source>Thanks for your help! Can you assist with another question?</source>
         <target state="needs-translation">Thanks for your help! Can you assist with another question?</target>
       </trans-unit>
-      <trans-unit id="s7ce4fd9430e80cea">
+      <trans-unit id="s7ce4fd9430e80cea" approved="yes">
         <source>value</source>
-        <target state="needs-translation">value</target>
+        <target state="final">مقدار</target>
       </trans-unit>
       <trans-unit id="s6498dfe4855bb3a7">
         <source>unit</source>
@@ -40,7 +40,7 @@
       </trans-unit>
       <trans-unit id="sbd9a0b2293b3cd3c">
         <source>Serving size</source>
-        <target state="needs-translation">Serving size</target>
+        <target state="translated">اندازه وعده</target>
       </trans-unit>
       <trans-unit id="sbb623d6b18d966a0">
         <source>Nutrition facts are displayed on the packaging:</source>
@@ -48,7 +48,7 @@
       </trans-unit>
       <trans-unit id="se206feec7ec57b28">
         <source>per 100g</source>
-        <target state="needs-translation">per 100g</target>
+        <target state="translated">در هر 100 گرم</target>
       </trans-unit>
       <trans-unit id="sca0c3305aff570b8">
         <source>per specified serving "<x id="0" equiv-text="${this._servingSizeValue}"/>"</source>
@@ -56,7 +56,7 @@
       </trans-unit>
       <trans-unit id="s453188ea728f64da">
         <source>Add a nutrient</source>
-        <target state="needs-translation">Add a nutrient</target>
+        <target state="translated">افزودن یک ماده مغذی</target>
       </trans-unit>
       <trans-unit id="sc5575e3107f87874">
         <source>Rotate image to the left</source>
@@ -90,17 +90,17 @@
         <source>group photo donation <x id="0" equiv-text="${this.currentYear}"/></source>
         <target state="translated">عکس دسته‌جمعی کمک مالی <x id="0" equiv-text="${this.currentYear}"/></target>
       </trans-unit>
-      <trans-unit id="s000d98595e959c1e">
+      <trans-unit id="s000d98595e959c1e" approved="yes">
         <source>Get It On Google Play</source>
-        <target state="needs-translation">Get It On Google Play</target>
+        <target state="final">دریافت از Google Play</target>
       </trans-unit>
-      <trans-unit id="s547c12ae169d00bc">
+      <trans-unit id="s547c12ae169d00bc" approved="yes">
         <source>Available on F-Droid</source>
-        <target state="needs-translation">Available on F-Droid</target>
+        <target state="final">در دسترس در F-Droid</target>
       </trans-unit>
-      <trans-unit id="s7124dde792a8faa2">
+      <trans-unit id="s7124dde792a8faa2" approved="yes">
         <source>Android APK</source>
-        <target state="needs-translation">Android APK</target>
+        <target state="final">APK برای Android</target>
       </trans-unit>
       <trans-unit id="s21e73088de6f26f3" approved="yes">
         <source>Download on the App Store</source>
@@ -122,9 +122,9 @@
         <source>Your browser does not support barcode scanning.</source>
         <target state="needs-translation">Your browser does not support barcode scanning.</target>
       </trans-unit>
-      <trans-unit id="s5e8250fb85d64c23">
+      <trans-unit id="s5e8250fb85d64c23" approved="yes">
         <source>Close</source>
-        <target state="needs-translation">Close</target>
+        <target state="final">بستن</target>
       </trans-unit>
       <trans-unit id="s976dfd19ef58a1e1">
         <source>Click to scan a barcode and find out its details (health, preferences, etc.)</source>
@@ -156,7 +156,7 @@
       </trans-unit>
       <trans-unit id="s417b90913e05bc17">
         <source>Preview</source>
-        <target state="needs-translation">Preview</target>
+        <target state="translated">پیش‌نمایش</target>
       </trans-unit>
       <trans-unit id="s5dd6f12783fca34f">
         <source>Edit ingredients list</source>
@@ -166,17 +166,17 @@
         <source>Save</source>
         <target state="translated">ذخيره</target>
       </trans-unit>
-      <trans-unit id="s2ceb11be2290bb1b">
+      <trans-unit id="s2ceb11be2290bb1b" approved="yes">
         <source>Cancel</source>
-        <target state="needs-translation">Cancel</target>
+        <target state="final">انصراف</target>
       </trans-unit>
-      <trans-unit id="s66413c24dcf680e2">
+      <trans-unit id="s66413c24dcf680e2" approved="yes">
         <source>Skip</source>
-        <target state="needs-translation">Skip</target>
+        <target state="final">رد کردن</target>
       </trans-unit>
-      <trans-unit id="s64ef2a6c2dd1d3d1">
+      <trans-unit id="s64ef2a6c2dd1d3d1" approved="yes">
         <source>Edit</source>
-        <target state="needs-translation">Edit</target>
+        <target state="final">ویرایش</target>
       </trans-unit>
       <trans-unit id="h6bdd1b427aa985a4">
         <source>This tool allows you to correct the ingredients list. You can add, remove or edit
@@ -206,7 +206,7 @@
       </trans-unit>
       <trans-unit id="s67ae6594857a4d57">
         <source>Thanks for your contribution!</source>
-        <target state="needs-translation">Thanks for your contribution!</target>
+        <target state="translated">از مشارکت شما سپاسگزاریم!</target>
       </trans-unit>
       <trans-unit id="s061eb5af92512c85">
         <source>Saved! Can you help with another one?</source>
@@ -244,17 +244,17 @@
         <source>New value</source>
         <target state="needs-review-translation" state-qualifier="leveraged-mt">ارزش جدید</target>
       </trans-unit>
-      <trans-unit id="sb3d4f79d9d8b71e5">
+      <trans-unit id="sb3d4f79d9d8b71e5" approved="yes">
         <source>Submit</source>
-        <target state="needs-translation">Submit</target>
+        <target state="final">ثبت</target>
       </trans-unit>
       <trans-unit id="s0d5b7fee0311db68">
         <source>Property</source>
-        <target state="needs-translation">Property</target>
+        <target state="translated">ویژگی</target>
       </trans-unit>
-      <trans-unit id="s41f7dca46d3f1b4a">
+      <trans-unit id="s41f7dca46d3f1b4a" approved="yes">
         <source>Value</source>
-        <target state="needs-translation">Value</target>
+        <target state="final">مقدار</target>
       </trans-unit>
       <trans-unit id="s8af61807443f32a4">
         <source>Actions</source>
@@ -384,9 +384,9 @@
         <source>Picture</source>
         <target state="needs-translation">Picture</target>
       </trans-unit>
-      <trans-unit id="sbad7d2734149470b">
+      <trans-unit id="sbad7d2734149470b" approved="yes">
         <source>Validate</source>
-        <target state="needs-translation">Validate</target>
+        <target state="final">تأیید</target>
       </trans-unit>
       <trans-unit id="se419a9ab36987490">
         <source>Invalidate</source>
@@ -534,13 +534,13 @@
                     <x id="0" equiv-text="&lt;a href=&quot;${this.folksonomyEngineUrl}&quot;&gt;"/>موتور فولکسونومی<x id="1" equiv-text="&lt;/a&gt;"/>ارائه شده است.
                     در مشارکت یا ارائه بازخورد دریغ نکنید.</target>
       </trans-unit>
-      <trans-unit id="s71a5c9f4b68ef4d4">
+      <trans-unit id="s71a5c9f4b68ef4d4" approved="yes">
         <source>Count</source>
-        <target state="needs-translation">Count</target>
+        <target state="final">تعداد</target>
       </trans-unit>
-      <trans-unit id="s57472465a23b41db">
+      <trans-unit id="s57472465a23b41db" approved="yes">
         <source>Values</source>
-        <target state="needs-translation">Values</target>
+        <target state="final">ارزش‌ها</target>
       </trans-unit>
       <trans-unit id="s74cb3d66f6a668e1">
         <source>Documentation</source>
@@ -636,7 +636,7 @@
       </trans-unit>
       <trans-unit id="s9fc41f789c63b40d">
         <source>Products</source>
-        <target state="needs-translation">Products</target>
+        <target state="translated">محصولات</target>
       </trans-unit>
       <trans-unit id="s1e00019dc454872d">
         <source>Please provide a property name using the property-name attribute.</source>
@@ -708,7 +708,7 @@
       </trans-unit>
       <trans-unit id="s5f343a43e7ea9f91">
         <source>Error</source>
-        <target state="needs-translation">Error</target>
+        <target state="translated">خطا</target>
       </trans-unit>
       <trans-unit id="sd947a599045e9e0e">
         <source>Failed to check property conflicts. Please try again.</source>
@@ -740,7 +740,7 @@
       </trans-unit>
       <trans-unit id="s60320a18282b2b33">
         <source>Rename</source>
-        <target state="needs-translation">Rename</target>
+        <target state="translated">تغییر نام</target>
       </trans-unit>
       <trans-unit id="s6e2a82009cc3dfc7">
         <source>Delete this property</source>
@@ -960,7 +960,7 @@
       </trans-unit>
       <trans-unit id="saa29a2ac03cd9d19">
         <source>Reason</source>
-        <target state="needs-translation">Reason</target>
+        <target state="translated">دلیل</target>
       </trans-unit>
       <trans-unit id="saf84ec86139d349e">
         <source>Comment</source>
@@ -1012,7 +1012,7 @@
       </trans-unit>
       <trans-unit id="s3736464cf8d6fa08">
         <source>Support</source>
-        <target state="needs-translation">Support</target>
+        <target state="translated">پشتیبانی</target>
         <note from="lit-localize">Button that opens the donation page: give money to support Open Food Facts.</note>
       </trans-unit>
       <trans-unit id="sfaf54e55dd9b80b7">
@@ -1129,11 +1129,11 @@
       </trans-unit>
       <trans-unit id="s2de969afacdaa7a6">
         <source>Shape</source>
-        <target state="needs-translation">Shape</target>
+        <target state="translated">شکل</target>
       </trans-unit>
       <trans-unit id="sb19c9290038389c0">
         <source>Material</source>
-        <target state="needs-translation">Material</target>
+        <target state="translated">جنس</target>
       </trans-unit>
       <trans-unit id="s493b7d91ffaa32f1">
         <source>Retry shape suggestions</source>
@@ -1153,7 +1153,7 @@
       </trans-unit>
       <trans-unit id="s2c6c47f92443800e">
         <source>Number of units</source>
-        <target state="needs-translation">Number of units</target>
+        <target state="translated">تعداد واحد‌ها</target>
       </trans-unit>
       <trans-unit id="sb9e0fc1b28955565">
         <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>
@@ -1161,7 +1161,7 @@
       </trans-unit>
       <trans-unit id="sea4f08110bb8f15d">
         <source>Remove</source>
-        <target state="needs-translation">Remove</target>
+        <target state="translated">حذف</target>
       </trans-unit>
       <trans-unit id="s78d76b0a0023c6f4">
         <source>Add packaging part</source>
