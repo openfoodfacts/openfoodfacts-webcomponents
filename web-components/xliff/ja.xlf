@@ -1115,17 +1115,17 @@
         <source>We still need <x id="0" equiv-text="${amount}"/> to finish <x id="1" equiv-text="${year}"/>!</source>
         <target state="final"><x id="1" equiv-text="${year}"/>年を終えるには、まだ<x id="0" equiv-text="${amount}"/>必要です！</target>
       </trans-unit>
-      <trans-unit id="s4c509885ba8970b9">
+      <trans-unit id="s4c509885ba8970b9" approved="yes">
         <source>Searching for suggestions...</source>
-        <target state="needs-translation">Searching for suggestions...</target>
+        <target state="final">候補を検索しています...</target>
       </trans-unit>
-      <trans-unit id="s27d275c056860f67">
+      <trans-unit id="s27d275c056860f67" approved="yes">
         <source>No suggestions found.</source>
-        <target state="needs-translation">No suggestions found.</target>
+        <target state="final">候補が見つかりませんでした。</target>
       </trans-unit>
-      <trans-unit id="s3ca99ce3f1ca605a">
+      <trans-unit id="s3ca99ce3f1ca605a" approved="yes">
         <source>Could not load suggestions.</source>
-        <target state="needs-translation">Could not load suggestions.</target>
+        <target state="final">候補を読み込めませんでした。</target>
       </trans-unit>
       <trans-unit id="s2de969afacdaa7a6">
         <source>Shape</source>
@@ -1135,37 +1135,37 @@
         <source>Material</source>
         <target state="translated">材質</target>
       </trans-unit>
-      <trans-unit id="s493b7d91ffaa32f1">
+      <trans-unit id="s493b7d91ffaa32f1" approved="yes">
         <source>Retry shape suggestions</source>
-        <target state="needs-translation">Retry shape suggestions</target>
+        <target state="final">形状候補の取得を再試行</target>
       </trans-unit>
-      <trans-unit id="s6115a51abcde22bb">
+      <trans-unit id="s6115a51abcde22bb" approved="yes">
         <source>Retry material suggestions</source>
-        <target state="needs-translation">Retry material suggestions</target>
+        <target state="final">材質候補の取得を再試行</target>
       </trans-unit>
-      <trans-unit id="scf96c4bf8006fd23">
+      <trans-unit id="scf96c4bf8006fd23" approved="yes">
         <source>No packaging parts.</source>
-        <target state="needs-translation">No packaging parts.</target>
+        <target state="final">パッケージ部品がありません。</target>
       </trans-unit>
-      <trans-unit id="se8d1dc9b3c5efd07">
+      <trans-unit id="se8d1dc9b3c5efd07" approved="yes">
         <source>Packaging part <x id="0" equiv-text="${index + 1}"/></source>
-        <target state="needs-translation">Packaging part <x id="0" equiv-text="${index + 1}"/></target>
+        <target state="final">パッケージ部品 <x id="0" equiv-text="${index + 1}"/></target>
       </trans-unit>
       <trans-unit id="s2c6c47f92443800e">
         <source>Number of units</source>
         <target state="translated">ユニット数</target>
       </trans-unit>
-      <trans-unit id="sb9e0fc1b28955565">
+      <trans-unit id="sb9e0fc1b28955565" approved="yes">
         <source>Remove packaging part <x id="0" equiv-text="${index + 1}"/></source>
-        <target state="needs-translation">Remove packaging part <x id="0" equiv-text="${index + 1}"/></target>
+        <target state="final">パッケージ部品 <x id="0" equiv-text="${index + 1}"/> を削除</target>
       </trans-unit>
       <trans-unit id="sea4f08110bb8f15d">
         <source>Remove</source>
         <target state="translated">削除する</target>
       </trans-unit>
-      <trans-unit id="s78d76b0a0023c6f4">
+      <trans-unit id="s78d76b0a0023c6f4" approved="yes">
         <source>Add packaging part</source>
-        <target state="needs-translation">Add packaging part</target>
+        <target state="final">パッケージ部品を追加</target>
       </trans-unit>
     </body>
   </file>
