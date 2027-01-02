@@ -260,6 +260,7 @@ export class NutriPatrolFlagForm extends LitElement {
   private dialog!: HTMLDialogElement
 
   private client = new NutriPatrol(globalThis.fetch)
+  private submissionId = 0
   private autoCloseTimer?: ReturnType<typeof setTimeout>
 
   private get modalTitle(): string {
@@ -314,6 +315,7 @@ export class NutriPatrolFlagForm extends LitElement {
         }
         this.resetForm()
       } else {
+        this.invalidateSubmission()
         this.dialog?.close()
       }
     }
@@ -335,16 +337,18 @@ export class NutriPatrolFlagForm extends LitElement {
   private handleClose() {
     if (!this.open) return
 
-    if (this.autoCloseTimer) {
-      clearTimeout(this.autoCloseTimer)
-      this.autoCloseTimer = undefined
-    }
     this.open = false
     this.dispatchEvent(new CustomEvent("close", { bubbles: true, composed: true }))
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback()
+    this.invalidateSubmission()
+  }
+
+  private invalidateSubmission() {
+    this.submissionId++
+    this.loading = false
     if (this.autoCloseTimer) {
       clearTimeout(this.autoCloseTimer)
       this.autoCloseTimer = undefined
@@ -374,6 +378,7 @@ export class NutriPatrolFlagForm extends LitElement {
       return
     }
 
+    const submissionId = ++this.submissionId
     this.loading = true
     this.error = null
 
@@ -399,6 +404,7 @@ export class NutriPatrolFlagForm extends LitElement {
     try {
       // Temporary bypass until the SDK version is bumped and types align
       const { error } = await this.client.createFlag(payload)
+      if (submissionId !== this.submissionId) return
       if (error) {
         console.error("Failed to create flag:", error)
         this.error = msg("Failed to submit flag. Please try again later.")
@@ -408,10 +414,11 @@ export class NutriPatrolFlagForm extends LitElement {
         this.autoCloseTimer = setTimeout(() => this.handleClose(), 3000)
       }
     } catch (err) {
+      if (submissionId !== this.submissionId) return
       console.error("Flag API submission error:", err)
       this.error = msg("An unexpected error occurred.")
     } finally {
-      this.loading = false
+      if (submissionId === this.submissionId) this.loading = false
     }
   }
 
